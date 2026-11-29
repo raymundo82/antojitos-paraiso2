@@ -26,7 +26,7 @@
             --hero-bg: #1e1e1e;
         }
         
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); padding-bottom: 110px; transition: background-color 0.3s, color 0.3s; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); padding-bottom: 135px; transition: background-color 0.3s, color 0.3s; }
         
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         .animate { animation: fadeInUp 0.6s ease-out forwards; }
@@ -41,10 +41,11 @@
         .container { max-width: 600px; margin: 0 auto; padding: 15px; }
         
         .hero-card { background: var(--hero-bg); border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 8px 15px rgba(0,0,0,0.1); margin-bottom: 20px; border: 2px solid var(--amarillo); position: relative; overflow: hidden; transition: background-color 0.3s; }
-        .hero-card::before { content: "🔥 OFERTA DEL DÍA 🔥"; position: absolute; top: 0; left: 0; right: 0; background: var(--amarillo); color: var(--rojo); font-weight: 900; font-size: 14px; padding: 5px; }
+        .hero-card::before { content: "🟢 ¡YA ESTAMOS VENDIENDO! 🔥"; position: absolute; top: 0; left: 0; right: 0; background: var(--amarillo); color: var(--rojo); font-weight: 900; font-size: 14px; padding: 5px; }
         .hero-card h2 { margin: 25px 0 10px 0; font-size: 24px; color: var(--text-main); text-transform: uppercase; }
-        .hero-card .highlight { color: var(--rojo); font-size: 18px; font-weight: bold; margin-bottom: 5px; }
-        .hero-card .location { font-size: 13px; color: var(--text-sec); margin-bottom: 15px; background: var(--border-color); padding: 5px; border-radius: 5px; display: block; text-decoration: none;}
+        .hero-card .highlight { color: #2e7d32; font-size: 17px; font-weight: 900; margin-bottom: 8px; background: #e8f5e9; padding: 6px 10px; border-radius: 8px; display: inline-block; }
+        [data-theme="dark"] .hero-card .highlight { color: #81c784; background: #1b3820; }
+        .hero-card .location { font-size: 13px; color: var(--text-sec); margin-bottom: 15px; background: var(--border-color); padding: 6px; border-radius: 5px; display: block; text-decoration: none;}
         
         .btn-wa { display: block; width: 100%; border: none; cursor: pointer; background-color: var(--verde-wa); color: white; text-decoration: none; padding: 16px; border-radius: 10px; font-weight: 900; font-size: 17px; text-align: center; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); text-transform: uppercase; box-sizing: border-box; }
         .btn-wa span { display: block; font-size: 12px; font-weight: normal; margin-top: 5px; text-transform: none; }
@@ -72,9 +73,9 @@
         .delivery-banner p { margin: 5px 0; font-size: 15px; font-weight: bold; color: #212121; } 
         .delivery-banner .address { font-size: 13px; color: #444; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.8); padding: 8px; border-radius: 5px; display: block; text-decoration: none;}
         
-        .cart-btn { position: fixed; bottom: 20px; right: 20px; background: var(--rojo); color: white; border: none; width: 65px; height: 65px; border-radius: 50%; font-size: 28px; box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5); z-index: 1001; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: transform 0.2s; }
+        .cart-btn { position: fixed; bottom: 85px; right: 20px; background: var(--rojo); color: white; border: none; width: 62px; height: 62px; border-radius: 50%; font-size: 26px; box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5); z-index: 1001; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: transform 0.2s; }
         .cart-btn:active { transform: scale(0.9); }
-        .cart-count { position: absolute; top: -5px; right: -5px; background: var(--amarillo); color: var(--rojo); font-size: 16px; font-weight: 900; width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid white; }
+        .cart-count { position: absolute; top: -5px; right: -5px; background: var(--amarillo); color: var(--rojo); font-size: 15px; font-weight: 900; width: 26px; height: 26px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid white; }
 
         .cart-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: flex-end; }
         .cart-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 20px; box-sizing: border-box; max-height: 85vh; overflow-y: auto; position: relative; }
@@ -85,7 +86,6 @@
         .cart-total { text-align: right; font-size: 20px; font-weight: 900; margin: 15px 0; color: var(--rojo); }
         .close-cart { position: absolute; top: 15px; right: 15px; background: transparent; border: none; font-size: 24px; color: var(--text-main); cursor: pointer; }
 
-        /* Estilos para opciones de entrega */
         .delivery-options { background: var(--border-color); padding: 12px; border-radius: 10px; margin-top: 15px; text-align: left; }
         .delivery-options label { display: block; font-weight: bold; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: var(--text-main); }
         .address-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; margin-top: 5px; background: var(--card-bg); color: var(--text-main); }
@@ -101,7 +101,7 @@
 
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
 
-    <div class="top-bar">⚡ ¡HAZ TU PEDIDO AHORA Y RECIBE CALIENTITO! ⚡</div>
+    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • PIDAN YA CALIENTITO ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -111,11 +111,11 @@
     <div class="container">
         
         <div class="hero-card animate">
-            <h2>¡PIDE TU ANTOJITO!</h2>
-            <div class="highlight">🕒 VENTA A PARTIR DE LAS 6:00 PM</div>
+            <h2>¡YA ESTAMOS VENDIENDO!</h2>
+            <div class="highlight">🟢 DISPONIBLE AHORA MISMO</div>
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Atoles y Buñuelos en Col. Paraíso 2 (Ver mapa)</a>
             
-            <a href="https://wa.me/526151110223?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
+            <a href="https://wa.me/526151110223?text=Hola,%20ya%20vi%20que%20están%20vendiendo%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
                 <span>615 111 0223</span>
             </a>
