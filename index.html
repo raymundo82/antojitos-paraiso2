@@ -154,17 +154,20 @@
             </div>
         </div>
 
-        <!-- Lugar 3: Empanadas de Carne Molida -->
-        <div class="product-card animate">
-            <div class="tag">⭐ RECOMENDADAS</div>
-            <img src="empanadas.jpg" alt="Empanadas de Carne Molida" class="product-img">
+        <!-- Lugar 3: Empanadas de Carne Molida (AGOTADAS) -->
+        <div class="product-card animate" style="opacity: 0.7;">
+            <div class="tag" style="background: #757575;">🚫 AGOTADAS</div>
+            <img src="empanadas.jpg" alt="Empanadas de Carne Molida" class="product-img" style="filter: grayscale(80%);">
             <div class="product-info">
                 <h3>🥟 Empanadas de Carne Molida</h3>
                 <div class="price-box">
-                    <span class="price">4 x $60</span>
+                    <span class="price" style="color: #757575; text-decoration: line-through;">4 x $60</span>
                     <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">4 empanadas con su lechuga, queso, crema y salsa</span>
                 </div>
-                <button onclick="addToCart('4 Empanadas de Carne Molida (con lechuga, queso, crema y salsa)', 60)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+                <!-- Botón deshabilitado -->
+                <button class="btn-small" style="width: 100%; background: #9e9e9e; cursor: not-allowed; border: none;" disabled>
+                    🚫 AGOTADO POR HOY
+                </button>
             </div>
         </div>
 
@@ -323,28 +326,4 @@
             }
 
             let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar:%0A%0A";
-            let total = 0;
-            
-            cart.forEach(item => {
-                message += `▪️ ${item.qty}x ${item.name} ($${item.price * item.qty})%0A`;
-                total += item.price * item.qty;
-            });
-            
-            message += `%0A*Total a pagar: $${total}*%0A`;
-
-            if (deliveryType === 'domicilio') {
-                message += `🛵 *Entrega:* Envío gratis solo en la colonia Paraíso 2%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
-            } else if (deliveryType === 'punto_medio') {
-                message += `🤝 *Entrega:* Punto medio en la entrada principal del Paraíso%0A`;
-            } else {
-                message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
-            }
-
-            message += `%0A¿Me confirman disponibilidad?`;
-
-            const phone = "526151110223";
-            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }
-    </script>
-</body>
-</html>
+            let total = 0
