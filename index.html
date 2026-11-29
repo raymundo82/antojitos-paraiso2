@@ -45,7 +45,6 @@
         .hero-card h2 { margin: 25px 0 10px 0; font-size: 24px; color: var(--text-main); text-transform: uppercase; }
         .hero-card .highlight { color: #2e7d32; font-size: 17px; font-weight: 900; margin-bottom: 8px; background: #e8f5e9; padding: 6px 10px; border-radius: 8px; display: inline-block; }
         [data-theme="dark"] .hero-card .highlight { color: #81c784; background: #1b3820; }
-        .hero-card .shipping-note { font-size: 13px; font-weight: bold; color: var(--text-main); margin-bottom: 8px; }
         .hero-card .location { font-size: 13px; color: var(--text-sec); margin-bottom: 15px; background: var(--border-color); padding: 6px; border-radius: 5px; display: block; text-decoration: none;}
         
         .btn-wa { display: block; width: 100%; border: none; cursor: pointer; background-color: var(--verde-wa); color: white; text-decoration: none; padding: 16px; border-radius: 10px; font-weight: 900; font-size: 17px; text-align: center; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); text-transform: uppercase; box-sizing: border-box; }
@@ -114,8 +113,7 @@
         <div class="hero-card animate">
             <h2>¡YA ESTAMOS VENDIENDO!</h2>
             <div class="highlight">🟢 DISPONIBLE AHORA MISMO</div>
-            <div class="shipping-note">🛵 Col. Paraíso 2: Envío gratis • 🚗 Alrededores: +$15</div>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Col. Paraíso 2 y alrededores (Ver mapa)</a>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Atoles y Buñuelos en Col. Paraíso 2 (Ver mapa)</a>
             
             <a href="https://wa.me/526151110223?text=Hola,%20ya%20vi%20que%20están%20vendiendo%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
@@ -191,9 +189,9 @@
         </div>
 
         <div class="delivery-banner animate">
-            <h3>🛵 ENVÍO EN COL. PARAÍSO 2: ¡GRATIS!</h3>
-            <p>Alrededores: +$15 extras</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 Recoge sin costo en: Col. Paraíso 2, poste 11 (Ver ruta)</a>
+            <h3>🛵 ¡ENVÍO GRATIS!</h3>
+            <p>Válido SOLO en Col. Paraíso 2</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 (Toca para ver ruta)</a>
         </div>
 
     </div>
@@ -211,18 +209,14 @@
             
             <div id="deliverySection" class="delivery-options" style="display: none;">
                 <label>
-                    <input type="radio" name="deliveryType" value="paraiso2" checked onchange="updateCartUI()"> 
-                    🛵 Envío en Col. Paraíso 2 (Gratis)
-                </label>
-                <label>
-                    <input type="radio" name="deliveryType" value="alrededores" onchange="updateCartUI()"> 
-                    🚗 Envío a alrededores (+$15)
+                    <input type="radio" name="deliveryType" value="domicilio" checked onchange="toggleAddressBox()"> 
+                    🛵 Envío a domicilio (Solo Col. Paraíso 2)
                 </label>
                 <div id="addressBox">
-                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, colonia, número o referencia...">
+                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia...">
                 </div>
                 <label style="margin-top: 10px; margin-bottom: 0;">
-                    <input type="radio" name="deliveryType" value="recoger" onchange="updateCartUI()"> 
+                    <input type="radio" name="deliveryType" value="recoger" onchange="toggleAddressBox()"> 
                     📍 Paso a recoger (Poste 11, mano izquierda)
                 </label>
             </div>
@@ -265,12 +259,6 @@
             if (navigator.vibrate) navigator.vibrate(50); 
         }
 
-        function getDeliveryFee() {
-            const selected = document.querySelector('input[name="deliveryType"]:checked');
-            if (!selected) return 0;
-            return selected.value === 'alrededores' ? 15 : 0;
-        }
-
         function updateCartUI() {
             const count = cart.reduce((total, item) => total + item.qty, 0);
             document.getElementById('cartCount').innerText = count;
@@ -280,55 +268,30 @@
             const deliverySec = document.getElementById('deliverySection');
             list.innerHTML = '';
             
-            let subtotal = 0;
+            let totalPrice = 0;
 
             if(cart.length === 0) {
                 list.innerHTML = '<p style="text-align:center; color:#777;">Tu carrito está vacío. ¡Agrega algo rico!</p>';
                 document.getElementById('checkoutBtn').style.display = 'none';
                 deliverySec.style.display = 'none';
-                totalEl.innerText = 'Total: $0';
-                return;
-            }
-
-            document.getElementById('checkoutBtn').style.display = 'block';
-            deliverySec.style.display = 'block';
-
-            cart.forEach((item, index) => {
-                subtotal += item.price * item.qty;
-                list.innerHTML += `
-                    <div class="cart-item">
-                        <span>${item.name}</span>
-                        <div class="cart-item-controls">
-                            <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
-                            <span>${item.qty}</span>
-                            <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
-                            <span style="color:var(--rojo); width:50px; text-align:right;">$${item.price * item.qty}</span>
+            } else {
+                document.getElementById('checkoutBtn').style.display = 'block';
+                deliverySec.style.display = 'block';
+                cart.forEach((item, index) => {
+                    totalPrice += item.price * item.qty;
+                    list.innerHTML += `
+                        <div class="cart-item">
+                            <span>${item.name}</span>
+                            <div class="cart-item-controls">
+                                <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                                <span style="color:var(--rojo); width:50px; text-align:right;">$${item.price * item.qty}</span>
+                            </div>
                         </div>
-                    </div>
-                `;
-            });
-
-            const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
-            const fee = getDeliveryFee();
-            document.getElementById('addressBox').style.display = deliveryType === 'recoger' ? 'none' : 'block';
-
-            if (deliveryType === 'alrededores') {
-                list.innerHTML += `
-                    <div class="cart-item" style="color: var(--text-sec); font-size: 14px;">
-                        <span>🚗 Envío a alrededores</span>
-                        <span style="color:var(--rojo); width:50px; text-align:right;">+$15</span>
-                    </div>
-                `;
-            } else if (deliveryType === 'paraiso2') {
-                list.innerHTML += `
-                    <div class="cart-item" style="color: var(--text-sec); font-size: 14px;">
-                        <span>🛵 Envío en Col. Paraíso 2</span>
-                        <span style="color:#2e7d32; width:50px; text-align:right;">Gratis</span>
-                    </div>
-                `;
+                    `;
+                });
             }
-
-            const totalPrice = subtotal + fee;
             totalEl.innerText = `Total: $${totalPrice}`;
         }
 
@@ -345,43 +308,37 @@
             modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
         }
 
+        function toggleAddressBox() {
+            const type = document.querySelector('input[name="deliveryType"]:checked').value;
+            document.getElementById('addressBox').style.display = type === 'domicilio' ? 'block' : 'none';
+        }
+
         function checkout() {
             if (cart.length === 0) return;
             
             const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
             const address = document.getElementById('customerAddress').value.trim();
 
-            if (deliveryType !== 'recoger' && address === '') {
-                alert('Por favor escribe tu dirección o referencia para llevarte tu pedido.');
+            if (deliveryType === 'domicilio' && address === '') {
+                alert('Por favor escribe tu dirección o referencia en Col. Paraíso 2 para llevarte tu pedido.');
                 document.getElementById('customerAddress').focus();
                 return;
             }
 
             let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar:%0A%0A";
-            let subtotal = 0;
+            let total = 0;
             
             cart.forEach(item => {
                 message += `▪️ ${item.qty}x ${item.name} ($${item.price * item.qty})%0A`;
-                subtotal += item.price * item.qty;
+                total += item.price * item.qty;
             });
+            
+            message += `%0A*Total a pagar: $${total}*%0A`;
 
-            const fee = getDeliveryFee();
-            const total = subtotal + fee;
-
-            if (deliveryType === 'paraiso2') {
-                message += `🛵 *Entrega:* Envío en Col. Paraíso 2 (Gratis)%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
-            } else if (deliveryType === 'alrededores') {
-                message += `🚗 *Envío a alrededores:* +$15%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
+            if (deliveryType === 'domicilio') {
+                message += `🛵 *Entrega:* A domicilio%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
             } else {
                 message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
             }
 
-            message += `%0A*Total a pagar: $${total}*%0A`;
-            message += `%0A¿Me confirman disponibilidad?`;
-
-            const phone = "526151110223";
-            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }
-    </script>
-</body>
-</html>
+            message += `%0A¿Me confi
