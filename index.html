@@ -88,7 +88,7 @@
 
         .delivery-options { background: var(--border-color); padding: 12px; border-radius: 10px; margin-top: 15px; text-align: left; }
         .delivery-options label { display: block; font-weight: bold; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: var(--text-main); }
-        .address-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; margin-top: 5px; background: var(--card-bg); color: var(--text-main); }
+        .address-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; margin-top: 5px; margin-bottom: 10px; background: var(--card-bg); color: var(--text-main); }
 
         @media (max-width: 400px) {
             .product-card { flex-direction: column; align-items: stretch; }
@@ -113,7 +113,7 @@
         <div class="hero-card animate">
             <h2>¡YA ESTAMOS VENDIENDO!</h2>
             <div class="highlight">🟢 DISPONIBLE AHORA MISMO</div>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Atoles y Buñuelos en Col. Paraíso 2 (Ver mapa)</a>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Envío gratis solo en la colonia Paraíso 2 • Punto medio en entrada principal (Ver mapa)</a>
             
             <a href="https://wa.me/526151110223?text=Hola,%20ya%20vi%20que%20están%20vendiendo%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
@@ -122,9 +122,50 @@
             <div class="trust-badge">✅ Pago en efectivo o transferencia</div>
         </div>
 
-        <!-- Producto 1: Atole -->
+        <!-- Lugar 1: Pescado Frito -->
         <div class="product-card animate">
-            <div class="tag hot">🔥 MÁS VENDIDO</div>
+            <div class="tag hot">🐟 NUEVO</div>
+            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
+            <div class="product-info">
+                <h3>🐟 Pescado Frito</h3>
+                <div class="price-box">
+                    <span class="price">$90</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
+                </div>
+                <button onclick="addToCart('Pescado Frito (con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano)', 90)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+            </div>
+        </div>
+
+        <!-- Lugar 2: Tortillas Hechas a Mano -->
+        <div class="product-card animate">
+            <div class="tag hot">🔥 MÁS VENDIDAS</div>
+            <img src="tortillas.jpg" alt="Tortillas Hechas a Mano" class="product-img">
+            <div class="product-info">
+                <h3>🫓 Tortillas Hechas a Mano</h3>
+                <div class="price-box">
+                    <span class="price">$3</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Cada pieza</span>
+                </div>
+                <button onclick="addToCart('Tortilla Hecha a Mano', 3)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+            </div>
+        </div>
+
+        <!-- Lugar 3: Empanadas de Carne Molida -->
+        <div class="product-card animate">
+            <div class="tag">⭐ RECOMENDADAS</div>
+            <img src="empanadas.jpg" alt="Empanadas de Carne Molida" class="product-img">
+            <div class="product-info">
+                <h3>🥟 Empanadas de Carne Molida</h3>
+                <div class="price-box">
+                    <span class="price">4 x $60</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">4 empanadas con su lechuga, queso, crema y salsa</span>
+                </div>
+                <button onclick="addToCart('4 Empanadas de Carne Molida (con lechuga, queso, crema y salsa)', 60)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+            </div>
+        </div>
+
+        <!-- Lugar 4: Atole -->
+        <div class="product-card animate">
             <img src="atole.jpg" alt="Atole de Avena" class="product-img">
             <div class="product-info">
                 <h3>🥣 Atole de Avena</h3>
@@ -135,9 +176,8 @@
             </div>
         </div>
 
-        <!-- Producto 2: Buñuelos -->
+        <!-- Lugar 5: Buñuelos -->
         <div class="product-card animate">
-            <div class="tag">⭐ RECOMENDADO</div>
             <img src="bunuelos.jpg" alt="Buñuelos Azucarados" class="product-img">
             <div class="product-info">
                 <h3>🥯 Buñuelos Azucarados</h3>
@@ -149,7 +189,7 @@
             </div>
         </div>
 
-        <!-- Producto 3: Champurrado -->
+        <!-- Lugar 6: Champurrado -->
         <div class="product-card animate">
             <img src="champurrado.jpg" alt="Champurrado" class="product-img">
             <div class="product-info">
@@ -161,37 +201,10 @@
             </div>
         </div>
 
-        <!-- Producto 4: Empanadas de Pollo -->
-        <div class="product-card animate">
-            <div class="tag hot">🥟 NUEVO</div>
-            <img src="empanadas.jpg" alt="Empanadas de Pollo" class="product-img">
-            <div class="product-info">
-                <h3>🥟 Empanadas de Pollo</h3>
-                <div class="price-box">
-                    <span class="price">$60</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">4 piezas</span>
-                </div>
-                <button onclick="addToCart('Empanadas de Pollo (4 pzas)', 60)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
-            </div>
-        </div>
-
-        <!-- Producto 5: Tortillas -->
-        <div class="product-card animate">
-            <img src="tortillas.jpg" alt="Tortillas" class="product-img">
-            <div class="product-info">
-                <h3>🫓 Tortillas</h3>
-                <div class="price-box">
-                    <span class="price">$3</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Cada pieza</span>
-                </div>
-                <button onclick="addToCart('Tortilla', 3)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
-            </div>
-        </div>
-
         <div class="delivery-banner animate">
-            <h3>🛵 ¡ENVÍO GRATIS!</h3>
-            <p>Válido SOLO en Col. Paraíso 2</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 (Toca para ver ruta)</a>
+            <h3>🛵 ¡ENVÍO GRATIS SOLO EN LA COLONIA PARAÍSO 2!</h3>
+            <p>También punto medio en la entrada principal del Paraíso</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 O recoge en: Col. Paraíso 2, poste 11 (Toca para ver ruta)</a>
         </div>
 
     </div>
@@ -210,12 +223,16 @@
             <div id="deliverySection" class="delivery-options" style="display: none;">
                 <label>
                     <input type="radio" name="deliveryType" value="domicilio" checked onchange="toggleAddressBox()"> 
-                    🛵 Envío a domicilio (Solo Col. Paraíso 2)
+                    🛵 Envío gratis solo en la colonia Paraíso 2
                 </label>
                 <div id="addressBox">
-                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia...">
+                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia en Col. Paraíso 2...">
                 </div>
-                <label style="margin-top: 10px; margin-bottom: 0;">
+                <label>
+                    <input type="radio" name="deliveryType" value="punto_medio" onchange="toggleAddressBox()"> 
+                    🤝 Punto medio: Entrada principal del Paraíso
+                </label>
+                <label style="margin-bottom: 0;">
                     <input type="radio" name="deliveryType" value="recoger" onchange="toggleAddressBox()"> 
                     📍 Paso a recoger (Poste 11, mano izquierda)
                 </label>
@@ -320,7 +337,7 @@
             const address = document.getElementById('customerAddress').value.trim();
 
             if (deliveryType === 'domicilio' && address === '') {
-                alert('Por favor escribe tu dirección o referencia en Col. Paraíso 2 para llevarte tu pedido.');
+                alert('Por favor escribe tu dirección o referencia en la colonia Paraíso 2 para llevarte tu pedido.');
                 document.getElementById('customerAddress').focus();
                 return;
             }
@@ -336,9 +353,18 @@
             message += `%0A*Total a pagar: $${total}*%0A`;
 
             if (deliveryType === 'domicilio') {
-                message += `🛵 *Entrega:* A domicilio%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
+                message += `🛵 *Entrega:* Envío gratis solo en la colonia Paraíso 2%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
+            } else if (deliveryType === 'punto_medio') {
+                message += `🤝 *Entrega:* Punto medio en la entrada principal del Paraíso%0A`;
             } else {
                 message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
             }
 
-            message += `%0A¿Me confi
+            message += `%0A¿Me confirman disponibilidad?`;
+
+            const phone = "526151110223";
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
