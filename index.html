@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antojitos Paraíso 2 - ¡Pide Ya!</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+            --text-main: #212121;
+            --text-sec: #555555;
+            --border-color: #eeeeee;
+            --hero-bg: #ffffff;
+            --rojo: #E53935;
+            --amarillo: #FFD54F;
+            --verde-wa: #25D366;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f4f4f4;
+            --text-sec: #b3b3b3;
+            --border-color: #333333;
+            --hero-bg: #1e1e1e;
+        }
+        
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); padding-bottom: 110px; transition: background-color 0.3s, color 0.3s; }
+        
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate { animation: fadeInUp 0.6s ease-out forwards; }
+
+        .theme-toggle { position: fixed; top: 15px; right: 15px; background: var(--card-bg); border: 2px solid var(--border-color); color: var(--text-main); font-size: 24px; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1000; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        .top-bar { background: var(--rojo); color: white; text-align: center; padding: 10px; font-size: 14px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; }
+        .header { text-align: center; padding: 20px; background: var(--card-bg); border-bottom: 3px solid var(--rojo); transition: background-color 0.3s; }
+        .header h1 { color: var(--rojo); margin: 0; font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: -1px; }
+        .header p { margin: 5px 0 0 0; font-size: 14px; color: var(--text-sec); font-weight: bold; }
+        
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+        
+        .hero-card { background: var(--hero-bg); border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 8px 15px rgba(0,0,0,0.1); margin-bottom: 20px; border: 2px solid var(--amarillo); position: relative; overflow: hidden; transition: background-color 0.3s; }
+        .hero-card::before { content: "🔥 OFERTA DEL DÍA 🔥"; position: absolute; top: 0; left: 0; right: 0; background: var(--amarillo); color: var(--rojo); font-weight: 900; font-size: 14px; padding: 5px; }
+        .hero-card h2 { margin: 25px 0 10px 0; font-size: 24px; color: var(--text-main); text-transform: uppercase; }
+        .hero-card .highlight { color: var(--rojo); font-size: 18px; font-weight: bold; margin-bottom: 5px; }
+        .hero-card .location { font-size: 13px; color: var(--text-sec); margin-bottom: 15px; background: var(--border-color); padding: 5px; border-radius: 5px; display: block; text-decoration: none;}
+        
+        .btn-wa { display: block; width: 100%; border: none; cursor: pointer; background-color: var(--verde-wa); color: white; text-decoration: none; padding: 16px; border-radius: 10px; font-weight: 900; font-size: 17px; text-align: center; box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4); text-transform: uppercase; box-sizing: border-box; }
+        .btn-wa span { display: block; font-size: 12px; font-weight: normal; margin-top: 5px; text-transform: none; }
+
+        .trust-badge { margin-top: 15px; font-size: 12px; color: var(--text-sec); font-weight: bold; background: var(--border-color); display: inline-block; padding: 5px 10px; border-radius: 20px; }
+
+        .tag { position: absolute; top: 10px; left: 0; background: var(--rojo); color: white; padding: 5px 12px 5px 8px; font-size: 12px; font-weight: bold; border-radius: 0 5px 5px 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); z-index: 10; }
+        .tag.hot { background: #FF5722; }
+
+        .product-card { background: var(--card-bg); border-radius: 12px; display: flex; align-items: center; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
+        .product-img { width: 130px; height: 130px; object-fit: cover; border-right: 3px solid var(--amarillo); }
+        .product-info { padding: 12px 15px; flex: 1; }
+        .product-info h3 { margin: 0 0 5px 0; font-size: 16px; color: var(--text-main); text-transform: uppercase; font-weight: 800; }
+        .product-info .price-box { margin-bottom: 8px; }
+        .product-info .price { color: var(--rojo); font-size: 22px; font-weight: 900; display: inline-block; }
+        
+        .button-group { display: flex; gap: 8px; margin-top: 5px; }
+        
+        .btn-small { background: var(--rojo); color: white; text-decoration: none; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: bold; text-align: center; text-transform: uppercase; border: none; cursor: pointer; flex: 1; transition: transform 0.1s; }
+        .btn-small:active { transform: scale(0.95); }
+        .btn-small span { margin-right: 3px; }
+
+        .delivery-banner { background: var(--amarillo); border: 3px dashed var(--rojo); border-radius: 12px; padding: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        .delivery-banner h3 { margin: 0; color: var(--rojo); font-size: 22px; font-weight: 900; text-transform: uppercase; }
+        .delivery-banner p { margin: 5px 0; font-size: 15px; font-weight: bold; color: #212121; } 
+        .delivery-banner .address { font-size: 13px; color: #444; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.8); padding: 8px; border-radius: 5px; display: block; text-decoration: none;}
+        
+        .cart-btn { position: fixed; bottom: 20px; right: 20px; background: var(--rojo); color: white; border: none; width: 65px; height: 65px; border-radius: 50%; font-size: 28px; box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5); z-index: 1001; cursor: pointer; display: flex; justify-content: center; align-items: center; transition: transform 0.2s; }
+        .cart-btn:active { transform: scale(0.9); }
+        .cart-count { position: absolute; top: -5px; right: -5px; background: var(--amarillo); color: var(--rojo); font-size: 16px; font-weight: 900; width: 28px; height: 28px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid white; }
+
+        .cart-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); z-index: 2000; display: none; justify-content: center; align-items: flex-end; }
+        .cart-content { background: var(--card-bg); width: 100%; max-width: 600px; border-radius: 20px 20px 0 0; padding: 20px; box-sizing: border-box; max-height: 85vh; overflow-y: auto; position: relative; }
+        .cart-content h3 { margin-top: 0; color: var(--rojo); text-align: center; font-size: 22px; text-transform: uppercase;}
+        .cart-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding: 10px 0; color: var(--text-main); font-weight: bold;}
+        .cart-item-controls { display: flex; align-items: center; gap: 10px; }
+        .qty-btn { background: var(--border-color); color: var(--text-main); border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+        .cart-total { text-align: right; font-size: 20px; font-weight: 900; margin: 15px 0; color: var(--rojo); }
+        .close-cart { position: absolute; top: 15px; right: 15px; background: transparent; border: none; font-size: 24px; color: var(--text-main); cursor: pointer; }
+
+        /* Estilos para opciones de entrega */
+        .delivery-options { background: var(--border-color); padding: 12px; border-radius: 10px; margin-top: 15px; text-align: left; }
+        .delivery-options label { display: block; font-weight: bold; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: var(--text-main); }
+        .address-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; margin-top: 5px; background: var(--card-bg); color: var(--text-main); }
+
+        @media (max-width: 400px) {
+            .product-card { flex-direction: column; align-items: stretch; }
+            .product-img { width: 100%; height: 180px; border-right: none; border-bottom: 3px solid var(--amarillo); }
+            .product-info { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+
+    <div class="top-bar">⚡ ¡HAZ TU PEDIDO AHORA Y RECIBE CALIENTITO! ⚡</div>
+
+    <div class="header">
+        <h1>☕ Antojitos Paraíso 2</h1>
+        <p>⭐ Sabor 100% Casero • Recién Hecho ⭐</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="hero-card animate">
+            <h2>¡PIDE TU ANTOJITO!</h2>
+            <div class="highlight">🕒 VENTA A PARTIR DE LAS 6:00 PM</div>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location">📍 Atoles y Buñuelos en Col. Paraíso 2 (Ver mapa)</a>
+            
+            <a href="https://wa.me/526151110223?text=Hola,%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
+                📱 ORDENAR POR WHATSAPP
+                <span>615 111 0223</span>
+            </a>
+            <div class="trust-badge">✅ Pago en efectivo o transferencia</div>
+        </div>
+
+        <!-- Producto 1: Atole -->
+        <div class="product-card animate">
+            <div class="tag hot">🔥 MÁS VENDIDO</div>
+            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
+            <div class="product-info">
+                <h3>🥣 Atole de Avena</h3>
+                <div class="button-group">
+                    <button onclick="addToCart('Atole de Avena (Vaso)', 20)" class="btn-small"><span>🛒</span> Vaso $20</button>
+                    <button onclick="addToCart('Atole de Avena (Litro)', 40)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $40</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Producto 2: Buñuelos -->
+        <div class="product-card animate">
+            <div class="tag">⭐ RECOMENDADO</div>
+            <img src="bunuelos.jpg" alt="Buñuelos Azucarados" class="product-img">
+            <div class="product-info">
+                <h3>🥯 Buñuelos Azucarados</h3>
+                <div class="price-box">
+                    <span class="price">$10</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Cada pieza</span>
+                </div>
+                <button onclick="addToCart('Buñuelo Azucarado', 10)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+            </div>
+        </div>
+
+        <!-- Producto 3: Champurrado -->
+        <div class="product-card animate">
+            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
+            <div class="product-info">
+                <h3>☕ Champurrado</h3>
+                <div class="button-group">
+                    <button onclick="addToCart('Champurrado (Vaso)', 25)" class="btn-small"><span>🛒</span> Vaso $25</button>
+                    <button onclick="addToCart('Champurrado (Litro)', 45)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $45</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="delivery-banner animate">
+            <h3>🛵 ¡ENVÍO GRATIS!</h3>
+            <p>Válido SOLO en Col. Paraíso 2</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 (Toca para ver ruta)</a>
+        </div>
+
+    </div>
+
+    <button class="cart-btn" onclick="toggleCart()">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <button class="close-cart" onclick="toggleCart()">✖</button>
+            <h3>Tu Pedido 🛍️</h3>
+            <div id="cartItemsList"></div>
+            
+            <div id="deliverySection" class="delivery-options" style="display: none;">
+                <label>
+                    <input type="radio" name="deliveryType" value="domicilio" checked onchange="toggleAddressBox()"> 
+                    🛵 Envío a domicilio (Solo Col. Paraíso 2)
+                </label>
+                <div id="addressBox">
+                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia...">
+                </div>
+                <label style="margin-top: 10px; margin-bottom: 0;">
+                    <input type="radio" name="deliveryType" value="recoger" onchange="toggleAddressBox()"> 
+                    📍 Paso a recoger (Poste 11, mano izquierda)
+                </label>
+            </div>
+
+            <div class="cart-total" id="cartTotal">Total: $0</div>
+            <button class="btn-wa" onclick="checkout()" id="checkoutBtn">
+                ✅ CONFIRMAR Y ENVIAR A WHATSAPP
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggleBtn.innerText = '☀️';
+        }
+        function toggleTheme() {
+            if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggleBtn.innerText = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggleBtn.innerText = '☀️';
+            }
+        }
+
+        let cart = [];
+
+        function addToCart(name, price) {
+            let existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ name: name, price: price, qty: 1 });
+            }
+            updateCartUI();
+            if (navigator.vibrate) navigator.vibrate(50); 
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((total, item) => total + item.qty, 0);
+            document.getElementById('cartCount').innerText = count;
+            
+            const list = document.getElementById('cartItemsList');
+            const totalEl = document.getElementById('cartTotal');
+            const deliverySec = document.getElementById('deliverySection');
+            list.innerHTML = '';
+            
+            let totalPrice = 0;
+
+            if(cart.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#777;">Tu carrito está vacío. ¡Agrega algo rico!</p>';
+                document.getElementById('checkoutBtn').style.display = 'none';
+                deliverySec.style.display = 'none';
+            } else {
+                document.getElementById('checkoutBtn').style.display = 'block';
+                deliverySec.style.display = 'block';
+                cart.forEach((item, index) => {
+                    totalPrice += item.price * item.qty;
+                    list.innerHTML += `
+                        <div class="cart-item">
+                            <span>${item.name}</span>
+                            <div class="cart-item-controls">
+                                <button class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+                                <span>${item.qty}</span>
+                                <button class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+                                <span style="color:var(--rojo); width:50px; text-align:right;">$${item.price * item.qty}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            totalEl.innerText = `Total: $${totalPrice}`;
+        }
+
+        function changeQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleAddressBox() {
+            const type = document.querySelector('input[name="deliveryType"]:checked').value;
+            document.getElementById('addressBox').style.display = type === 'domicilio' ? 'block' : 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if (deliveryType === 'domicilio' && address === '') {
+                alert('Por favor escribe tu dirección o referencia en Col. Paraíso 2 para llevarte tu pedido.');
+                document.getElementById('customerAddress').focus();
+                return;
+            }
+
+            let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar:%0A%0A";
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `▪️ ${item.qty}x ${item.name} ($${item.price * item.qty})%0A`;
+                total += item.price * item.qty;
+            });
+            
+            message += `%0A*Total a pagar: $${total}*%0A`;
+
+            if (deliveryType === 'domicilio') {
+                message += `🛵 *Entrega:* A domicilio%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
+            } else {
+                message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
+            }
+
+            message += `%0A¿Me confirman disponibilidad?`;
+
+            const phone = "526151110223";
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
