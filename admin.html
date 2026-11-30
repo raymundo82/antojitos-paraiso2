@@ -36,8 +36,34 @@
         .input-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
         .input-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: white; box-sizing: border-box; }
         
-        /* Input de archivo estilizado */
-        .file-input { background: #334155 !important; border: 1px dashed #94a3b8 !important; cursor: pointer; }
+        /* Input de archivo estilizado (Botón bonito) */
+        .file-input { 
+            background: var(--bg) !important; 
+            border: 1px dashed #94a3b8 !important; 
+            cursor: pointer; 
+            color: white;
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+        }
+        
+        /* Aquí está la magia para que el botón se vea azul */
+        .file-input::file-selector-button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+        
+        .file-input::file-selector-button:hover {
+            background: #2563eb;
+        }
+
         .image-preview { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
 
         .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
@@ -113,7 +139,6 @@
             list.innerHTML = '';
             
             products.forEach((p, index) => {
-                // Si el producto tiene imagen, la mostramos. Si no, mostramos un cuadro gris.
                 const imgHTML = p.image 
                     ? `<img src="${p.image}" class="product-thumb">` 
                     : `<div class="product-thumb"></div>`;
@@ -149,7 +174,7 @@
             if (file) {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    currentBase64Image = e.target.result; // Aquí guardamos la foto
+                    currentBase64Image = e.target.result;
                     const preview = document.getElementById('imagePreview');
                     preview.src = currentBase64Image;
                     preview.style.display = 'block';
@@ -184,7 +209,7 @@
                 name: name,
                 price: price,
                 available: true,
-                image: currentBase64Image // Guardamos la foto convertida
+                image: currentBase64Image
             });
 
             closeModal();
