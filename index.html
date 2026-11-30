@@ -323,4 +323,50 @@
         }
 
         function toggleCart() {
-            const modal = 
+            const modal = document.getElementById('cartModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function toggleAddressBox() {
+            const type = document.querySelector('input[name="deliveryType"]:checked').value;
+            document.getElementById('addressBox').style.display = type === 'domicilio' ? 'block' : 'none';
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if (deliveryType === 'domicilio' && address === '') {
+                alert('Por favor escribe tu dirección o referencia en la colonia Paraíso 2 para llevarte tu pedido.');
+                document.getElementById('customerAddress').focus();
+                return;
+            }
+
+            let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar:%0A%0A";
+            let total = 0;
+            
+            cart.forEach(item => {
+                message += `▪️ ${item.qty}x ${item.name} ($${item.price * item.qty})%0A`;
+                total += item.price * item.qty;
+            });
+            
+            message += `%0A*Total a pagar: $${total}*%0A`;
+
+            if (deliveryType === 'domicilio') {
+                message += `🛵 *Entrega:* Envío gratis solo en la colonia Paraíso 2%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
+            } else if (deliveryType === 'punto_medio') {
+                message += `🤝 *Entrega:* Punto medio en la entrada principal del Paraíso%0A`;
+            } else {
+                message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
+            }
+
+            message += `%0A¿Me confirman disponibilidad?`;
+
+            const phone = "526151110223";
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
