@@ -17,22 +17,30 @@
         .section-header h3 { margin: 0; }
         .btn-add { background: var(--primary); color: white; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 14px; }
 
-        .product-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 12px 0; }
-        .product-info { display: flex; flex-direction: column; gap: 4px; }
+        /* Estilos de los productos en la lista */
+        .product-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding: 12px 0; gap: 10px; }
+        .product-info { display: flex; align-items: center; gap: 10px; flex: 1; }
+        .product-thumb { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; background: #334155; }
+        .product-details { display: flex; flex-direction: column; gap: 4px; }
         .product-price { font-size: 12px; color: #94a3b8; }
         
-        .btn { padding: 8px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; color: white; font-size: 12px; }
+        .btn { padding: 8px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; color: white; font-size: 12px; white-space: nowrap; }
         .btn-green { background: var(--success); }
         .btn-red { background: var(--danger); }
 
-        /* Estilos del Modal (Ventana emergente) */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000; }
-        .modal-content { background: var(--card); padding: 20px; border-radius: 12px; width: 90%; max-width: 400px; border: 1px solid var(--border); }
+        /* Estilos del Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); justify-content: center; align-items: center; z-index: 1000; padding: 20px; box-sizing: border-box; }
+        .modal-content { background: var(--card); padding: 20px; border-radius: 12px; width: 100%; max-width: 400px; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
         .modal-content h2 { margin-top: 0; font-size: 18px; margin-bottom: 15px; }
         .input-group { margin-bottom: 15px; }
         .input-group label { display: block; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
         .input-group input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: white; box-sizing: border-box; }
-        .modal-buttons { display: flex; gap: 10px; }
+        
+        /* Input de archivo estilizado */
+        .file-input { background: #334155 !important; border: 1px dashed #94a3b8 !important; cursor: pointer; }
+        .image-preview { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-top: 10px; display: none; }
+
+        .modal-buttons { display: flex; gap: 10px; margin-top: 20px; }
         .btn-save { background: var(--success); flex: 1; padding: 12px; }
         .btn-cancel { background: #475569; flex: 1; padding: 12px; }
     </style>
@@ -63,14 +71,23 @@
     <div class="modal" id="productModal">
         <div class="modal-content">
             <h2>Agregar Nuevo Producto</h2>
+            
             <div class="input-group">
                 <label>Nombre del producto</label>
                 <input type="text" id="newName" placeholder="Ej. Pescado Frito">
             </div>
+            
             <div class="input-group">
                 <label>Precio ($)</label>
                 <input type="number" id="newPrice" placeholder="Ej. 90">
             </div>
+
+            <div class="input-group">
+                <label>Foto del producto</label>
+                <input type="file" id="newImage" accept="image/*" class="file-input" onchange="previewImage(event)">
+                <img id="imagePreview" class="image-preview">
+            </div>
+
             <div class="modal-buttons">
                 <button class="btn btn-cancel" onclick="closeModal()">Cancelar</button>
                 <button class="btn btn-save" onclick="saveProduct()">Guardar</button>
@@ -79,13 +96,15 @@
     </div>
 
     <script>
-        // Datos de prueba
-        let products = [
-            { name: "Pescado Frito", price: 90, available: true },
-            { name: "Tortillas", price: 3, available: true },
-            { name: "Buñuelos", price: 10, available: true },
-            { name: "Empanadas", price: 60, available: false }
+        // Cargar productos del almacenamiento local o usar los de prueba
+        let products = JSON.parse(localStorage.getItem('adminProducts')) || [
+            { name: "Pescado Frito", price: 90, available: true, image: "" },
+            { name: "Tortillas", price: 3, available: true, image: "" },
+            { name: "Buñuelos", price: 10, available: true, image: "" },
+            { name: "Empanadas", price: 60, available: false, image: "" }
         ];
+
+        let currentBase64Image = "";
 
         document.getElementById('visits').innerText = Math.floor(Math.random() * 150) + 30;
 
@@ -94,18 +113,29 @@
             list.innerHTML = '';
             
             products.forEach((p, index) => {
+                // Si el producto tiene imagen, la mostramos. Si no, mostramos un cuadro gris.
+                const imgHTML = p.image 
+                    ? `<img src="${p.image}" class="product-thumb">` 
+                    : `<div class="product-thumb"></div>`;
+
                 list.innerHTML += `
                     <div class="product-row">
                         <div class="product-info">
-                            <span>${p.name}</span>
-                            <span class="product-price">$${p.price}</span>
+                            ${imgHTML}
+                            <div class="product-details">
+                                <span style="font-weight:bold;">${p.name}</span>
+                                <span class="product-price">$${p.price}</span>
+                            </div>
                         </div>
                         <button class="btn ${p.available ? 'btn-red' : 'btn-green'}" onclick="toggle(${index})">
-                            ${p.available ? 'Marcar Agotado' : 'Marcar Disponible'}
+                            ${p.available ? 'Agotar' : 'Activar'}
                         </button>
                     </div>
                 `;
             });
+
+            // Guardar en la memoria del celular para que no se borren al recargar
+            localStorage.setItem('adminProducts', JSON.stringify(products));
         }
 
         function toggle(index) {
@@ -113,7 +143,21 @@
             render();
         }
 
-        // Funciones para la ventana emergente (Modal)
+        // --- Lógica para subir la imagen ---
+        function previewImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentBase64Image = e.target.result; // Aquí guardamos la foto
+                    const preview = document.getElementById('imagePreview');
+                    preview.src = currentBase64Image;
+                    preview.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
         function openModal() {
             document.getElementById('productModal').style.display = 'flex';
         }
@@ -122,6 +166,9 @@
             document.getElementById('productModal').style.display = 'none';
             document.getElementById('newName').value = '';
             document.getElementById('newPrice').value = '';
+            document.getElementById('newImage').value = '';
+            document.getElementById('imagePreview').style.display = 'none';
+            currentBase64Image = "";
         }
 
         function saveProduct() {
@@ -129,23 +176,21 @@
             const price = document.getElementById('newPrice').value;
 
             if (name === '' || price === '') {
-                alert('Por favor llena todos los campos');
+                alert('Por favor llena el nombre y el precio');
                 return;
             }
 
-            // Agregar el producto a la lista
             products.push({
                 name: name,
                 price: price,
-                available: true
+                available: true,
+                image: currentBase64Image // Guardamos la foto convertida
             });
 
-            // Cerrar ventana y actualizar pantalla
             closeModal();
             render();
         }
 
-        // Iniciar la app
         render();
     </script>
 </body>
