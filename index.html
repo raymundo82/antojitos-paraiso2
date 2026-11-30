@@ -126,9 +126,35 @@
             <div class="trust-badge">✅ Pago en efectivo o transferencia</div>
         </div>
 
-        <!-- Lugar 1: Pescado Frito -->
+        <!-- 1. Atole de Avena -->
         <div class="product-card animate">
-            <div class="tag hot">🐟 NUEVO</div>
+            <div class="tag hot">🔥 CALIENTITO</div>
+            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
+            <div class="product-info">
+                <h3>🥣 Atole de Avena</h3>
+                <div class="button-group">
+                    <button onclick="addToCart('Atole de Avena (Vaso)', 20)" class="btn-small"><span>🛒</span> Vaso $20</button>
+                    <button onclick="addToCart('Atole de Avena (Litro)', 40)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $40</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Champurrado -->
+        <div class="product-card animate">
+            <div class="tag hot">🔥 CALIENTITO</div>
+            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
+            <div class="product-info">
+                <h3>☕ Champurrado</h3>
+                <div class="button-group">
+                    <button onclick="addToCart('Champurrado (Vaso)', 25)" class="btn-small"><span>🛒</span> Vaso $25</button>
+                    <button onclick="addToCart('Champurrado (Litro)', 45)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $45</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Pescado Frito (Ahora es MÁS VENDIDO) -->
+        <div class="product-card animate">
+            <div class="tag hot">🔥 MÁS VENDIDO</div>
             <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
             <div class="product-info">
                 <h3>🐟 Pescado Frito</h3>
@@ -140,7 +166,7 @@
             </div>
         </div>
 
-        <!-- Lugar 2: Tortillas Hechas a Mano -->
+        <!-- 4. Tortillas Hechas a Mano -->
         <div class="product-card animate">
             <div class="tag hot">🔥 MÁS VENDIDAS</div>
             <img src="tortillas.jpg" alt="Tortillas Hechas a Mano" class="product-img">
@@ -154,7 +180,7 @@
             </div>
         </div>
 
-        <!-- Lugar 3: Empanadas de Carne Molida (AGOTADAS) -->
+        <!-- 5. Empanadas de Carne Molida (AGOTADAS) -->
         <div class="product-card animate" style="opacity: 0.7;">
             <div class="tag" style="background: #757575;">🚫 AGOTADAS</div>
             <img src="empanadas.jpg" alt="Empanadas de Carne Molida" class="product-img" style="filter: grayscale(80%);">
@@ -170,31 +196,7 @@
             </div>
         </div>
 
-        <!-- Lugar 4: Atole de Avena -->
-        <div class="product-card animate">
-            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
-            <div class="product-info">
-                <h3>🥣 Atole de Avena</h3>
-                <div class="button-group">
-                    <button onclick="addToCart('Atole de Avena (Vaso)', 20)" class="btn-small"><span>🛒</span> Vaso $20</button>
-                    <button onclick="addToCart('Atole de Avena (Litro)', 40)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $40</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Lugar 5: Champurrado -->
-        <div class="product-card animate">
-            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
-            <div class="product-info">
-                <h3>☕ Champurrado</h3>
-                <div class="button-group">
-                    <button onclick="addToCart('Champurrado (Vaso)', 25)" class="btn-small"><span>🛒</span> Vaso $25</button>
-                    <button onclick="addToCart('Champurrado (Litro)', 45)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $45</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Lugar 6: Buñuelos -->
+        <!-- 6. Buñuelos -->
         <div class="product-card animate">
             <img src="bunuelos.jpg" alt="Buñuelos Azucarados" class="product-img">
             <div class="product-info">
@@ -318,6 +320,4 @@
             totalEl.innerText = `Total: $${totalPrice}`;
         }
 
-        function changeQty(index, change) {
-            cart[index].qty += change;
-            if (cart[index].qty <= 
+        function ch
