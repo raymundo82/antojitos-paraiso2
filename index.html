@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antojitos Paraíso 2 - Solo Recoger</title>
+    <title>Antojitos Paraíso 2 - ¡Pide Ya!</title>
     <style>
         :root {
             --bg-color: #f4f4f4;
@@ -415,10 +415,24 @@
             margin-top: 15px;
             text-align: left;
         }
-        .delivery-options p {
-            margin: 0;
+        .delivery-options label {
+            display: block;
             font-weight: bold;
+            margin-bottom: 8px;
+            cursor: pointer;
             font-size: 14px;
+            color: var(--text-main);
+        }
+        .address-input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            font-size: 14px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            background: var(--card-bg);
             color: var(--text-main);
         }
 
@@ -438,7 +452,7 @@
 
     <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
 
-    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • SOLO PASAR A RECOGER ⚡</div>
+    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • DOMICILIO EN COL. PARAÍSO 2 ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -449,14 +463,14 @@
 
         <div class="hero-card animate">
             <h2>¡YA ESTAMOS VENDIENDO!</h2>
-            <div class="highlight">📍 SOLO PASAR A RECOGER</div>
+            <div class="highlight">🛵 DOMICILIO SOLO EN COL. PARAÍSO 2</div>
 
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
-                📍 Pasa a recoger: Col. Paraíso 2, poste 11 mano izquierda (Ver mapa)
-                <span style="display: block; font-size: 12px; color: #555; margin-top: 5px; font-weight: normal;">⚠️ Por el momento solo para pasar a recoger</span>
+                🛵 Servicio a domicilio solo en Col. Paraíso 2
+                <span style="display: block; font-size: 12px; color: #555; margin-top: 5px; font-weight: normal;">📍 También puedes recoger en: Col. Paraíso 2, poste 11 mano izquierda (Ver mapa)</span>
             </a>
 
-            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20paso%20a%20recoger%20mi%20pedido%20en%20Poste%2011%20a%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa">
+            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
                 <span>615 111 0223</span>
             </a>
@@ -464,23 +478,20 @@
         </div>
 
         <div class="product-card animate">
-            <div class="tag">🥟 CARNE MOLIDA Y POLLO</div>
-            <img src="empanadas.jpg" alt="Empanadas de Carne Molida y Pollo" class="product-img">
+            <div class="tag hot">🐟 DISPONIBLE</div>
+            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
             <div class="product-info">
-                <h3>🥟 Empanadas (Carne Molida y Pollo)</h3>
+                <h3>🐟 Pescado Frito</h3>
                 <div class="price-box">
-                    <span class="price">$60</span>
-                    <span class="product-desc">Carne molida y pollo a $60 • Con verdura, queso, crema y salsa</span>
+                    <span class="price">$90</span>
+                    <span class="product-desc">$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
                 </div>
-                <div class="button-group">
-                    <button type="button" onclick="addToCart('Empanadas de Carne Molida', 60)" class="btn-small">🛒 Carne $60</button>
-                    <button type="button" onclick="addToCart('Empanadas de Pollo', 60)" class="btn-small" style="background: #b71c1c;">🛒 Pollo $60</button>
-                </div>
+                <button type="button" onclick="addToCart('Pescado Frito', 90)" class="btn-small" style="width: 100%;">🛒 AGREGAR AL PEDIDO ($90)</button>
             </div>
         </div>
 
         <div class="product-card animate">
-            <div class="tag hot">🔥 MÁS VENDIDAS</div>
+            <div class="tag hot">🔥 DISPONIBLES</div>
             <img src="tortillas.jpg" alt="Tortillas Hechas a Mano" class="product-img">
             <div class="product-info">
                 <h3>🫓 Tortillas Hechas a Mano</h3>
@@ -493,6 +504,7 @@
         </div>
 
         <div class="product-card animate">
+            <div class="tag">🥯 DISPONIBLES</div>
             <img src="bunuelos.jpg" alt="Buñuelos" class="product-img">
             <div class="product-info">
                 <h3>🥯 Buñuelos</h3>
@@ -504,16 +516,16 @@
             </div>
         </div>
 
-        <div class="product-card animate">
-            <div class="tag hot">🐟 ESPECIALIDAD</div>
-            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
+        <div class="product-card animate is-sold-out">
+            <div class="tag sold-out">🚫 AGOTADAS</div>
+            <img src="empanadas.jpg" alt="Empanadas de Carne Molida y Pollo" class="product-img">
             <div class="product-info">
-                <h3>🐟 Pescado Frito</h3>
+                <h3>🥟 Empanadas (Carne Molida y Pollo)</h3>
                 <div class="price-box">
-                    <span class="price">$90</span>
-                    <span class="product-desc">$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
+                    <span class="price">$60</span>
+                    <span class="product-desc">Agotadas por hoy</span>
                 </div>
-                <button type="button" onclick="addToCart('Pescado Frito', 90)" class="btn-small" style="width: 100%;">🛒 AGREGAR AL PEDIDO ($90)</button>
+                <button type="button" class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
             </div>
         </div>
 
@@ -544,9 +556,9 @@
         </div>
 
         <div class="delivery-banner animate">
-            <h3>📍 SOLO PASAR A RECOGER</h3>
-            <p>Sin entrega a domicilio ni punto medio; pasa directo a recoger</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver ruta)</a>
+            <h3>🛵 ¡SERVICIO A DOMICILIO SOLO EN COL. PARAÍSO 2!</h3>
+            <p>Entregas únicamente dentro de la colonia Paraíso 2</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">📍 O recoge en: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver ruta)</a>
         </div>
 
     </div>
@@ -563,7 +575,17 @@
             <div id="cartItemsList"></div>
 
             <div id="deliverySection" class="delivery-options" style="display: none;">
-                <p>📍 Modalidad: Solo pasar a recoger en Col. Paraíso 2, poste 11 mano izquierda.</p>
+                <label>
+                    <input type="radio" name="deliveryType" value="domicilio" checked onchange="toggleAddressBox()">
+                    🛵 A domicilio (solo en Col. Paraíso 2)
+                </label>
+                <div id="addressBox">
+                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia en Col. Paraíso 2...">
+                </div>
+                <label style="margin-bottom: 0;">
+                    <input type="radio" name="deliveryType" value="recoger" onchange="toggleAddressBox()">
+                    📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)
+                </label>
             </div>
 
             <div class="cart-total" id="cartTotal">Total: $0</div>
@@ -660,11 +682,28 @@
             modal.style.display = (modal.style.display === 'flex') ? 'none' : 'flex';
         }
 
+        function toggleAddressBox() {
+            const selected = document.querySelector('input[name="deliveryType"]:checked');
+            const type = selected ? selected.value : 'domicilio';
+            document.getElementById('addressBox').style.display = (type === 'domicilio') ? 'block' : 'none';
+        }
+
         function checkout() {
             if (cart.length === 0) return;
 
+            const selected = document.querySelector('input[name="deliveryType"]:checked');
+            const deliveryType = selected ? selected.value : 'domicilio';
+            const addressInput = document.getElementById('customerAddress');
+            const address = addressInput ? addressInput.value.trim() : '';
+
+            if (deliveryType === 'domicilio' && address === '') {
+                alert('Por favor escribe tu calle, número o referencia en la colonia Paraíso 2 para llevarte tu pedido.');
+                if (addressInput) addressInput.focus();
+                return;
+            }
+
             let lines = [
-                '¡Hola Antojitos Paraíso 2! Quisiera ordenar para pasar a recoger:',
+                '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
                 ''
             ];
             let total = 0;
@@ -677,7 +716,14 @@
 
             lines.push('');
             lines.push('*Total a pagar: $' + total + '*');
-            lines.push('📍 *Entrega:* Solo pasar a recoger en Col. Paraíso 2, poste 11 mano izquierda');
+
+            if (deliveryType === 'domicilio') {
+                lines.push('🛵 *Entrega:* A domicilio (solo en Col. Paraíso 2)');
+                lines.push('📍 *Dirección:* ' + address);
+            } else {
+                lines.push('📍 *Entrega:* Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda');
+            }
+
             lines.push('');
             lines.push('¿Me confirman disponibilidad?');
 
@@ -687,6 +733,7 @@
         }
 
         updateCartUI();
+        toggleAddressBox();
     </script>
 </body>
 </html>
