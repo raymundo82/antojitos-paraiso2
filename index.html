@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antojitos Paraíso 2 - ¡Pide Ya!</title>
+    <title>Antojitos Paraíso 2 - Solo Recoger</title>
     <style>
         :root {
             --bg-color: #f4f4f4;
@@ -26,7 +26,7 @@
             --hero-bg: #1e1e1e;
         }
         
-        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); padding-bottom: 135px; transition: background-color 0.3s, color 0.3s; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: var(--bg-color); margin: 0; padding: 0; color: var(--text-main); padding-bottom: 145px; transition: background-color 0.3s, color 0.3s; }
         
         @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         .animate { animation: fadeInUp 0.6s ease-out forwards; }
@@ -54,8 +54,13 @@
 
         .tag { position: absolute; top: 10px; left: 0; background: var(--rojo); color: white; padding: 5px 12px 5px 8px; font-size: 12px; font-weight: bold; border-radius: 0 5px 5px 0; box-shadow: 2px 2px 5px rgba(0,0,0,0.2); z-index: 10; }
         .tag.hot { background: #FF5722; }
+        .tag.sold-out { background: #757575; }
 
         .product-card { background: var(--card-bg); border-radius: 12px; display: flex; align-items: center; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.08); border: 1px solid var(--border-color); position: relative; overflow: hidden; }
+        .product-card.is-sold-out { opacity: 0.7; }
+        .product-card.is-sold-out .product-img { filter: grayscale(80%); }
+        .product-card.is-sold-out .price { color: #757575; text-decoration: line-through; }
+
         .product-img { width: 130px; height: 130px; object-fit: cover; border-right: 3px solid var(--amarillo); }
         .product-info { padding: 12px 15px; flex: 1; }
         .product-info h3 { margin: 0 0 5px 0; font-size: 16px; color: var(--text-main); text-transform: uppercase; font-weight: 800; }
@@ -67,6 +72,7 @@
         .btn-small { background: var(--rojo); color: white; text-decoration: none; padding: 10px; border-radius: 8px; font-size: 14px; font-weight: bold; text-align: center; text-transform: uppercase; border: none; cursor: pointer; flex: 1; transition: transform 0.1s; }
         .btn-small:active { transform: scale(0.95); }
         .btn-small span { margin-right: 3px; }
+        .btn-small.disabled-btn { background: #9e9e9e; cursor: not-allowed; }
 
         .delivery-banner { background: var(--amarillo); border: 3px dashed var(--rojo); border-radius: 12px; padding: 15px; margin-bottom: 20px; text-align: center; box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
         .delivery-banner h3 { margin: 0; color: var(--rojo); font-size: 22px; font-weight: 900; text-transform: uppercase; }
@@ -87,8 +93,7 @@
         .close-cart { position: absolute; top: 15px; right: 15px; background: transparent; border: none; font-size: 24px; color: var(--text-main); cursor: pointer; }
 
         .delivery-options { background: var(--border-color); padding: 12px; border-radius: 10px; margin-top: 15px; text-align: left; }
-        .delivery-options label { display: block; font-weight: bold; margin-bottom: 8px; cursor: pointer; font-size: 14px; color: var(--text-main); }
-        .address-input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; font-size: 14px; margin-top: 5px; margin-bottom: 10px; background: var(--card-bg); color: var(--text-main); }
+        .delivery-options p { margin: 0; font-weight: bold; font-size: 14px; color: var(--text-main); }
 
         @media (max-width: 400px) {
             .product-card { flex-direction: column; align-items: stretch; }
@@ -101,7 +106,7 @@
 
     <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
 
-    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • PIDAN YA CALIENTITO ⚡</div>
+    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • SOLO PASAR A RECOGER ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -112,14 +117,14 @@
         
         <div class="hero-card animate">
             <h2>¡YA ESTAMOS VENDIENDO!</h2>
-            <div class="highlight">🟢 DISPONIBLE AHORA MISMO</div>
+            <div class="highlight">📍 SOLO PASAR A RECOGER</div>
             
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="location" style="color: #b71c1c; font-weight: bold; background: #ffebee; display: block; padding: 10px; border-radius: 8px; text-decoration: none;">
                 📍 Pasa a recoger: Col. Paraíso 2, poste 11 mano izquierda (Ver mapa)
-                <span style="display: block; font-size: 12px; color: #555; margin-top: 5px; font-weight: normal;">🛵 ¡Envío gratis solo en la colonia!</span>
+                <span style="display: block; font-size: 12px; color: #555; margin-top: 5px; font-weight: normal;">⚠️ Por el momento solo para pasar a recoger</span>
             </a>
             
-            <a href="https://wa.me/526151110223?text=Hola,%20ya%20vi%20que%20están%20vendiendo%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Paraíso%202" class="btn-wa">
+            <a href="https://wa.me/526151110223?text=Hola,%20ya%20vi%20el%20menú%20y%20paso%20a%20recoger%20mi%20pedido%20en%20Poste%2011%20a%20Antojitos%20Paraíso%202" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
                 <span>615 111 0223</span>
             </a>
@@ -127,39 +132,18 @@
         </div>
 
         <div class="product-card animate">
-            <div class="tag hot">🔥 CALIENTITO</div>
-            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
+            <div class="tag">🥟 CARNE MOLIDA Y POLLO</div>
+            <img src="empanadas.jpg" alt="Empanadas de Carne Molida y Pollo" class="product-img">
             <div class="product-info">
-                <h3>🥣 Atole de Avena</h3>
-                <div class="button-group">
-                    <button onclick="addToCart('Atole de Avena (Vaso)', 20)" class="btn-small"><span>🛒</span> Vaso $20</button>
-                    <button onclick="addToCart('Atole de Avena (Litro)', 40)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $40</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card animate">
-            <div class="tag hot">🔥 CALIENTITO</div>
-            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
-            <div class="product-info">
-                <h3>☕ Champurrado</h3>
-                <div class="button-group">
-                    <button onclick="addToCart('Champurrado (Vaso)', 25)" class="btn-small"><span>🛒</span> Vaso $25</button>
-                    <button onclick="addToCart('Champurrado (Litro)', 45)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Litro $45</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card animate">
-            <div class="tag hot">🔥 MÁS VENDIDO</div>
-            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
-            <div class="product-info">
-                <h3>🐟 Pescado Frito</h3>
+                <h3>🥟 Empanadas (Carne Molida y Pollo)</h3>
                 <div class="price-box">
-                    <span class="price">$90</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
+                    <span class="price">$60</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Carne molida y pollo a $60 • Con verdura, queso, crema y salsa</span>
                 </div>
-                <button onclick="addToCart('Pescado Frito (con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano)', 90)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+                <div class="button-group">
+                    <button onclick="addToCart('Empanadas de Carne Molida', 60)" class="btn-small"><span>🛒</span> Carne $60</button>
+                    <button onclick="addToCart('Empanadas de Pollo', 60)" class="btn-small" style="background: #b71c1c;"><span>🛒</span> Pollo $60</button>
+                </div>
             </div>
         </div>
 
@@ -170,43 +154,67 @@
                 <h3>🫓 Tortillas Hechas a Mano</h3>
                 <div class="price-box">
                     <span class="price">$3</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Cada pieza</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">$3 cada una</span>
                 </div>
-                <button onclick="addToCart('Tortilla Hecha a Mano', 3)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+                <button onclick="addToCart('Tortilla Hecha a Mano', 3)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO ($3 c/u)</button>
             </div>
         </div>
 
         <div class="product-card animate">
-            <img src="bunuelos.jpg" alt="Buñuelos Azucarados" class="product-img">
+            <img src="bunuelos.jpg" alt="Buñuelos" class="product-img">
             <div class="product-info">
-                <h3>🥯 Buñuelos Azucarados</h3>
+                <h3>🥯 Buñuelos</h3>
                 <div class="price-box">
                     <span class="price">$10</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">Cada pieza</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">$10 cada uno</span>
                 </div>
-                <button onclick="addToCart('Buñuelo Azucarado', 10)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO</button>
+                <button onclick="addToCart('Buñuelo', 10)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO ($10 c/u)</button>
             </div>
         </div>
 
-        <div class="product-card animate" style="opacity: 0.7;">
-            <div class="tag" style="background: #757575;">🚫 AGOTADAS</div>
-            <img src="empanadas.jpg" alt="Empanadas de Carne Molida" class="product-img" style="filter: grayscale(80%);">
+        <div class="product-card animate">
+            <div class="tag hot">🐟 ESPECIALIDAD</div>
+            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
             <div class="product-info">
-                <h3>🥟 Empanadas de Carne Molida</h3>
+                <h3>🐟 Pescado Frito</h3>
                 <div class="price-box">
-                    <span class="price" style="color: #757575; text-decoration: line-through;">4 x $60</span>
-                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">4 empanadas con su lechuga, queso, crema y salsa</span>
+                    <span class="price">$90</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
                 </div>
-                <button class="btn-small" style="width: 100%; background: #9e9e9e; cursor: not-allowed; border: none;" disabled>
-                    🚫 AGOTADO POR HOY
-                </button>
+                <button onclick="addToCart('Pescado Frito (con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano)', 90)" class="btn-small" style="width: 100%;"><span>🛒</span> AGREGAR AL PEDIDO ($90)</button>
+            </div>
+        </div>
+
+        <div class="product-card animate is-sold-out">
+            <div class="tag sold-out">🚫 AGOTADO</div>
+            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
+            <div class="product-info">
+                <h3>🥣 Atole de Avena</h3>
+                <div class="price-box">
+                    <span class="price">Vaso $20 • Litro $40</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">No disponible por hoy</span>
+                </div>
+                <button class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
+            </div>
+        </div>
+
+        <div class="product-card animate is-sold-out">
+            <div class="tag sold-out">🚫 AGOTADO</div>
+            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
+            <div class="product-info">
+                <h3>☕ Champurrado</h3>
+                <div class="price-box">
+                    <span class="price">Vaso $25 • Litro $45</span>
+                    <span style="font-size: 13px; color: var(--text-sec); font-weight: bold; display: block; margin-bottom: 5px;">No disponible por hoy</span>
+                </div>
+                <button class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
             </div>
         </div>
 
         <div class="delivery-banner animate">
-            <h3>🛵 ¡ENVÍO GRATIS SOLO EN LA COLONIA PARAÍSO 2!</h3>
-            <p>También punto medio en la entrada principal del Paraíso</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 O recoge en: Col. Paraíso 2, poste 11 (Toca para ver ruta)</a>
+            <h3>📍 SOLO PASAR A RECOGER</h3>
+            <p>Sin entrega a domicilio ni punto medio; pasa directo a recoger</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver ruta)</a>
         </div>
 
     </div>
@@ -223,21 +231,7 @@
             <div id="cartItemsList"></div>
             
             <div id="deliverySection" class="delivery-options" style="display: none;">
-                <label>
-                    <input type="radio" name="deliveryType" value="domicilio" checked onchange="toggleAddressBox()"> 
-                    🛵 Envío gratis solo en la colonia Paraíso 2
-                </label>
-                <div id="addressBox">
-                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia en Col. Paraíso 2...">
-                </div>
-                <label>
-                    <input type="radio" name="deliveryType" value="punto_medio" onchange="toggleAddressBox()"> 
-                    🤝 Punto medio: Entrada principal del Paraíso
-                </label>
-                <label style="margin-bottom: 0;">
-                    <input type="radio" name="deliveryType" value="recoger" onchange="toggleAddressBox()"> 
-                    📍 Paso a recoger (Poste 11, mano izquierda)
-                </label>
+                <p>📍 Modalidad: Solo pasar a recoger en Col. Paraíso 2, poste 11 mano izquierda.</p>
             </div>
 
             <div class="cart-total" id="cartTotal">Total: $0</div>
@@ -327,46 +321,14 @@
             modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
         }
 
-        function toggleAddressBox() {
-            const type = document.querySelector('input[name="deliveryType"]:checked').value;
-            document.getElementById('addressBox').style.display = type === 'domicilio' ? 'block' : 'none';
-        }
-
         function checkout() {
             if (cart.length === 0) return;
-            
-            const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
-            const address = document.getElementById('customerAddress').value.trim();
 
-            if (deliveryType === 'domicilio' && address === '') {
-                alert('Por favor escribe tu dirección o referencia en la colonia Paraíso 2 para llevarte tu pedido.');
-                document.getElementById('customerAddress').focus();
-                return;
-            }
-
-            let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar:%0A%0A";
+            let message = "¡Hola Antojitos Paraíso 2! Quisiera ordenar para pasar a recoger:%0A%0A";
             let total = 0;
             
             cart.forEach(item => {
                 message += `▪️ ${item.qty}x ${item.name} ($${item.price * item.qty})%0A`;
                 total += item.price * item.qty;
             });
-            
-            message += `%0A*Total a pagar: $${total}*%0A`;
-
-            if (deliveryType === 'domicilio') {
-                message += `🛵 *Entrega:* Envío gratis solo en la colonia Paraíso 2%0A📍 *Dirección:* ${encodeURIComponent(address)}%0A`;
-            } else if (deliveryType === 'punto_medio') {
-                message += `🤝 *Entrega:* Punto medio en la entrada principal del Paraíso%0A`;
-            } else {
-                message += `📍 *Entrega:* Paso a recoger en Poste 11%0A`;
-            }
-
-            message += `%0A¿Me confirman disponibilidad?`;
-
-            const phone = "526151110223";
-            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
-        }
-    </script>
-</body>
-</html>
+         
