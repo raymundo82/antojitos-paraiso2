@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Antojitos</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --primary: #3b82f6; --success: #10b981; --danger: #ef4444; }
+        body { background: var(--bg); color: var(--text); font-family: sans-serif; margin: 0; padding: 20px; }
+        .container { max-width: 500px; margin: 0 auto; }
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        .topbar h1 { font-size: 20px; margin: 0; }
+        .card { background: var(--card); padding: 20px; border-radius: 12px; margin-bottom: 15px; border: 1px solid #334155; }
+        .stat { font-size: 32px; font-weight: bold; color: var(--primary); }
+        .product-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding: 12px 0; }
+        .btn { padding: 8px 12px; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; color: white; font-size: 12px; }
+        .btn-green { background: var(--success); }
+        .btn-red { background: var(--danger); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="topbar">
+            <h1>☕ Admin Antojitos</h1>
+        </div>
+
+        <div class="card">
+            <h3>Visitas de hoy (Simulado)</h3>
+            <div class="stat" id="visits">0</div>
+        </div>
+
+        <div class="card">
+            <h3>Control de Productos</h3>
+            <div id="product-list">
+                <!-- Los productos se cargan aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de prueba
+        let products = [
+            { name: "Pescado Frito", available: true },
+            { name: "Tortillas", available: true },
+            { name: "Buñuelos", available: true },
+            { name: "Empanadas", available: false }
+        ];
+
+        document.getElementById('visits').innerText = Math.floor(Math.random() * 150) + 30;
+
+        function render() {
+            const list = document.getElementById('product-list');
+            list.innerHTML = '';
+            
+            products.forEach((p, index) => {
+                list.innerHTML += `
+                    <div class="product-row">
+                        <span>${p.name}</span>
+                        <button class="btn ${p.available ? 'btn-red' : 'btn-green'}" onclick="toggle(${index})">
+                            ${p.available ? 'Marcar Agotado' : 'Marcar Disponible'}
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function toggle(index) {
+            products[index].available = !products[index].available;
+            render();
+        }
+
+        render();
+    </script>
+</body>
+</html>
