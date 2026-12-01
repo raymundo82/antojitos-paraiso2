@@ -490,99 +490,7 @@
             <div class="trust-badge">✅ Pago en efectivo o transferencia</div>
         </div>
 
-        <div class="product-card animate">
-            <div class="tag hot">🔥 MÁS VENDIDO</div>
-            <img src="pescado-frito.jpg" alt="Pescado Frito" class="product-img">
-            <div class="product-info">
-                <h3>🐟 Pescado Frito</h3>
-                <div class="price-box">
-                    <span class="price">$90</span>
-                    <span class="product-desc">$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano</span>
-                </div>
-                <button type="button" class="btn-small add-btn" data-name="Pescado Frito" data-price="90" style="width: 100%;">🛒 AGREGAR AL PEDIDO ($90)</button>
-            </div>
-        </div>
-
-        <div class="product-card animate">
-            <div class="tag rec">⭐ RECOMENDADO</div>
-            <img src="tortillas.jpg" alt="Tortillas Hechas a Mano" class="product-img">
-            <div class="product-info">
-                <h3>🫓 Tortillas Hechas a Mano</h3>
-                <div class="price-box">
-                    <span class="price">$3</span>
-                    <span class="product-desc">$3 cada una</span>
-                </div>
-                <button type="button" class="btn-small add-btn" data-name="Tortilla Hecha a Mano" data-price="3" style="width: 100%;">🛒 AGREGAR AL PEDIDO ($3 c/u)</button>
-            </div>
-        </div>
-
-        <div class="product-card animate">
-            <div class="tag rec">⭐ RECOMENDADO</div>
-            <img src="bunuelos.jpg" alt="Buñuelos" class="product-img">
-            <div class="product-info">
-                <h3>🥯 Buñuelos</h3>
-                <div class="price-box">
-                    <span class="price">$10</span>
-                    <span class="product-desc">$10 cada uno</span>
-                </div>
-                <button type="button" class="btn-small add-btn" data-name="Buñuelo" data-price="10" style="width: 100%;">🛒 AGREGAR AL PEDIDO ($10 c/u)</button>
-            </div>
-        </div>
-
-        <div class="product-card animate">
-            <div class="tag new">✨ NUEVO</div>
-            <img src="arroz-con-leche.jpg" alt="Arroz con Leche" class="product-img">
-            <div class="product-info">
-                <h3>🍚 Arroz con Leche</h3>
-                <div class="price-box">
-                    <span class="price">Vaso $20 • Litro $40</span>
-                    <span class="product-desc">Casero calientito con canela • Vaso $20 / Litro $40</span>
-                </div>
-                <div class="button-group">
-                    <button type="button" class="btn-small add-btn" data-name="Arroz con Leche (Vaso)" data-price="20">🛒 Vaso $20</button>
-                    <button type="button" class="btn-small add-btn" data-name="Arroz con Leche (Litro)" data-price="40" style="background: #b71c1c;">🛒 Litro $40</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="product-card animate is-sold-out">
-            <div class="tag sold-out">🚫 AGOTADAS</div>
-            <img src="empanadas.jpg" alt="Empanadas de Carne Molida y Pollo" class="product-img">
-            <div class="product-info">
-                <h3>🥟 Empanadas (Carne Molida y Pollo)</h3>
-                <div class="price-box">
-                    <span class="price">$60</span>
-                    <span class="product-desc">Agotadas por hoy</span>
-                </div>
-                <button type="button" class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
-            </div>
-        </div>
-
-        <div class="product-card animate is-sold-out">
-            <div class="tag sold-out">🚫 AGOTADO</div>
-            <img src="atole.jpg" alt="Atole de Avena" class="product-img">
-            <div class="product-info">
-                <h3>🥣 Atole de Avena</h3>
-                <div class="price-box">
-                    <span class="price">Vaso $20 • Litro $40</span>
-                    <span class="product-desc">Agotado por hoy</span>
-                </div>
-                <button type="button" class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
-            </div>
-        </div>
-
-        <div class="product-card animate is-sold-out">
-            <div class="tag sold-out">🚫 AGOTADO</div>
-            <img src="champurrado.jpg" alt="Champurrado" class="product-img">
-            <div class="product-info">
-                <h3>☕ Champurrado</h3>
-                <div class="price-box">
-                    <span class="price">Vaso $25 • Litro $45</span>
-                    <span class="product-desc">Agotado por hoy</span>
-                </div>
-                <button type="button" class="btn-small disabled-btn" style="width: 100%;" disabled>🚫 AGOTADO POR HOY</button>
-            </div>
-        </div>
+        <div id="productsList"></div>
 
         <div class="delivery-banner animate">
             <h3>🛵 ¡SERVICIO A DOMICILIO SOLO EN COL. PARAÍSO 2!</h3>
@@ -742,13 +650,103 @@
                 totalEl.textContent = 'Total: $' + totalPrice;
             }
 
-            document.querySelectorAll('.add-btn').forEach(function(btn) {
-                btn.addEventListener('click', function() {
-                    const name = btn.getAttribute('data-name') || 'Producto';
-                    const price = btn.getAttribute('data-price') || '0';
-                    addToCart(name, price);
+            function renderProducts(products) {
+                const container = document.getElementById('productsList');
+                if (!container) return;
+                container.innerHTML = '';
+
+                products.forEach(function(prod, idx) {
+                    const card = document.createElement('div');
+                    card.className = 'product-card animate' + (prod.disponible ? '' : ' is-sold-out');
+
+                    const tag = document.createElement('div');
+                    if (prod.disponible) {
+                        tag.className = 'tag ' + (prod.tipoEtiqueta || 'hot');
+                        tag.textContent = prod.etiqueta || 'DISPONIBLE';
+                    } else {
+                        tag.className = 'tag sold-out';
+                        tag.textContent = '🚫 AGOTADO';
+                    }
+                    card.appendChild(tag);
+
+                    const img = document.createElement('img');
+                    img.src = prod.imagen;
+                    img.alt = prod.nombre;
+                    img.className = 'product-img';
+                    card.appendChild(img);
+
+                    const info = document.createElement('div');
+                    info.className = 'product-info';
+
+                    const title = document.createElement('h3');
+                    title.textContent = prod.nombre;
+                    info.appendChild(title);
+
+                    const priceBox = document.createElement('div');
+                    priceBox.className = 'price-box';
+
+                    const priceSpan = document.createElement('span');
+                    priceSpan.className = 'price';
+                    priceSpan.textContent = prod.precioTexto;
+                    priceBox.appendChild(priceSpan);
+
+                    const descSpan = document.createElement('span');
+                    descSpan.className = 'product-desc';
+                    descSpan.textContent = prod.disponible ? prod.descripcion : 'Agotado por hoy';
+                    priceBox.appendChild(descSpan);
+
+                    info.appendChild(priceBox);
+
+                    if (prod.disponible && Array.isArray(prod.variantes) && prod.variantes.length > 0) {
+                        const group = document.createElement('div');
+                        group.className = prod.variantes.length > 1 ? 'button-group' : '';
+
+                        prod.variantes.forEach(function(v, vIdx) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn-small';
+                            btn.textContent = v.label;
+                            if (prod.variantes.length === 1) {
+                                btn.style.width = '100%';
+                            } else if (vIdx === 1) {
+                                btn.style.background = '#b71c1c';
+                            }
+                            btn.addEventListener('click', function() {
+                                addToCart(v.nombreCarrito, v.precio);
+                            });
+                            group.appendChild(btn);
+                        });
+
+                        info.appendChild(group);
+                    } else {
+                        const disBtn = document.createElement('button');
+                        disBtn.type = 'button';
+                        disBtn.className = 'btn-small disabled-btn';
+                        disBtn.style.width = '100%';
+                        disBtn.disabled = true;
+                        disBtn.textContent = '🚫 AGOTADO POR HOY';
+                        info.appendChild(disBtn);
+                    }
+
+                    card.appendChild(info);
+                    container.appendChild(card);
                 });
-            });
+            }
+
+            fetch('./menu.json?v=' + Date.now())
+                .then(function(res) {
+                    if (!res.ok) throw new Error('No se pudo cargar menu.json');
+                    return res.json();
+                })
+                .then(function(data) {
+                    renderProducts(data);
+                })
+                .catch(function() {
+                    const container = document.getElementById('productsList');
+                    if (container) {
+                        container.innerHTML = '<p style="text-align:center; padding:15px;">Cargando menú...</p>';
+                    }
+                });
 
             const cartButton = document.getElementById('cartButton');
             const closeCartBtn = document.getElementById('closeCartBtn');
