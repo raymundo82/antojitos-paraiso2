@@ -1,5 +1,17 @@
-cd ~/antojitos_paraiso2 && cat << 'EOF' > menu.json
 [
+  {
+    "id": "empanadas",
+    "nombre": "🥟 Empanadas de Carne Molida",
+    "precioTexto": "$60",
+    "descripcion": "$60 • ¡Ya hay! Con verdura, crema, queso y salsa",
+    "imagen": "empanadas.jpg",
+    "etiqueta": "🔥 ¡YA HAY!",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($60)", "nombreCarrito": "Empanadas de Carne Molida", "precio": 60 }
+    ]
+  },
   {
     "id": "barbacoa-de-pollo",
     "nombre": "🍗 Barbacoa de Pollo",
@@ -11,19 +23,6 @@ cd ~/antojitos_paraiso2 && cat << 'EOF' > menu.json
     "disponible": true,
     "variantes": [
       { "label": "🛒 AGREGAR AL PEDIDO ($110)", "nombreCarrito": "Barbacoa de Pollo", "precio": 110 }
-    ]
-  },
-  {
-    "id": "empanadas",
-    "nombre": "🥟 Empanadas de Carne Molida",
-    "precioTexto": "$60",
-    "descripcion": "$60 • Recién hechas con verdura, crema, queso y salsa",
-    "imagen": "empanadas.jpg",
-    "etiqueta": "🔥 ¡YA HAY!",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($60)", "nombreCarrito": "Empanadas de Carne Molida", "precio": 60 }
     ]
   },
   {
@@ -102,5 +101,3 @@ cd ~/antojitos_paraiso2 && cat << 'EOF' > menu.json
     "variantes": []
   }
 ]
-EOF
-subirmenu
