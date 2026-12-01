@@ -1,12 +1,39 @@
+cd ~/antojitos_paraiso2 && cat << 'EOF' > menu.json
 [
+  {
+    "id": "barbacoa-de-pollo",
+    "nombre": "🍗 Barbacoa de Pollo",
+    "precioTexto": "$110",
+    "descripcion": "$110 • Incluye espagueti, 6 tortillas hechas a mano y salsa verde",
+    "imagen": "barbacoa-pollo.jpg",
+    "etiqueta": "✨ NUEVO",
+    "tipoEtiqueta": "new",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($110)", "nombreCarrito": "Barbacoa de Pollo", "precio": 110 }
+    ]
+  },
+  {
+    "id": "empanadas",
+    "nombre": "🥟 Empanadas de Carne Molida",
+    "precioTexto": "$60",
+    "descripcion": "$60 • Recién hechas con verdura, crema, queso y salsa",
+    "imagen": "empanadas.jpg",
+    "etiqueta": "🔥 ¡YA HAY!",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($60)", "nombreCarrito": "Empanadas de Carne Molida", "precio": 60 }
+    ]
+  },
   {
     "id": "pescado-frito",
     "nombre": "🐟 Pescado Frito",
     "precioTexto": "$90",
     "descripcion": "$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano",
     "imagen": "pescado-frito.jpg",
-    "etiqueta": "🔥 MÁS VENDIDO",
-    "tipoEtiqueta": "hot",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
       { "label": "🛒 AGREGAR AL PEDIDO ($90)", "nombreCarrito": "Pescado Frito", "precio": 90 }
@@ -44,24 +71,13 @@
     "precioTexto": "Vaso $20 • Litro $40",
     "descripcion": "Casero calientito con canela • Vaso $20 / Litro $40",
     "imagen": "arroz-con-leche.jpg",
-    "etiqueta": "✨ NUEVO",
-    "tipoEtiqueta": "new",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
       { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
       { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
     ]
-  },
-  {
-    "id": "empanadas",
-    "nombre": "🥟 Empanadas (Carne Molida y Pollo)",
-    "precioTexto": "$60",
-    "descripcion": "Agotadas por hoy",
-    "imagen": "empanadas.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
   },
   {
     "id": "atole",
@@ -86,3 +102,5 @@
     "variantes": []
   }
 ]
+EOF
+subirmenu
