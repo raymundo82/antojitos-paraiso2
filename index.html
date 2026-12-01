@@ -128,24 +128,24 @@
             text-transform: uppercase;
         }
         .hero-card .highlight {
-            color: #2e7d32;
-            font-size: 17px;
+            color: #b71c1c;
+            font-size: 16px;
             font-weight: 900;
             margin-bottom: 8px;
-            background: #e8f5e9;
+            background: #ffebee;
             padding: 6px 12px;
             border-radius: 8px;
             display: inline-block;
         }
         [data-theme="dark"] .hero-card .highlight {
-            color: #81c784;
-            background: #1b3820;
+            color: #ff8a80;
+            background: #3b1717;
         }
         .hero-card .location {
             font-size: 13px;
-            color: #b71c1c;
+            color: #1b5e20;
             font-weight: bold;
-            background: #ffebee;
+            background: #e8f5e9;
             margin-bottom: 15px;
             padding: 10px;
             border-radius: 8px;
@@ -288,7 +288,7 @@
         .delivery-banner h3 {
             margin: 0;
             color: var(--rojo);
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
             text-transform: uppercase;
         }
@@ -436,18 +436,6 @@
             font-size: 14px;
             color: var(--text-main);
         }
-        .address-input {
-            width: 100%;
-            padding: 10px;
-            border-radius: 8px;
-            border: 1px solid #ccc;
-            box-sizing: border-box;
-            font-size: 14px;
-            margin-top: 5px;
-            margin-bottom: 10px;
-            background: var(--card-bg);
-            color: var(--text-main);
-        }
 
         @media (max-width: 400px) {
             .product-card { flex-direction: column; align-items: stretch; }
@@ -465,7 +453,7 @@
 
     <button type="button" class="theme-toggle" id="themeToggle">🌙</button>
 
-    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • DOMICILIO EN COL. PARAÍSO 2 ⚡</div>
+    <div class="top-bar">🟢 ¡YA HAY EMPANADAS Y BARBACOA DE POLLO! • POSTE 11 ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -475,15 +463,15 @@
     <div class="container" id="menuContainer">
 
         <div class="hero-card animate">
-            <h2>¡YA ESTAMOS VENDIENDO!</h2>
-            <div class="highlight">🛵 DOMICILIO SOLO EN COL. PARAÍSO 2</div>
+            <h2>¡YA HAY EMPANADAS Y BARBACOA!</h2>
+            <div class="highlight">🥟 EMPANADAS DE CARNE MOLIDA $60 • 🍗 BARBACOA DE POLLO $110</div>
 
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
-                🛵 Servicio a domicilio solo en Col. Paraíso 2
-                <span style="display: block; font-size: 12px; color: #555; margin-top: 5px; font-weight: normal;">📍 También puedes recoger en: Col. Paraíso 2, poste 11 mano izquierda (Ver mapa)</span>
+                📍 Recoge tu pedido en: Col. Paraíso 2, poste 11 mano izquierda
+                <span style="display: block; font-size: 12px; color: #2e7d32; margin-top: 5px; font-weight: normal;">Toca aquí para ver ruta en el mapa</span>
             </a>
 
-            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa">
+            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20quiero%20pedir%20empanadas%20y%2F o%20barbacoa%20de%20pollo%20a%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa">
                 📱 ORDENAR POR WHATSAPP
                 <span>615 111 0223</span>
             </a>
@@ -493,9 +481,9 @@
         <div id="productsList"></div>
 
         <div class="delivery-banner animate">
-            <h3>🛵 ¡SERVICIO A DOMICILIO SOLO EN COL. PARAÍSO 2!</h3>
-            <p>Entregas únicamente dentro de la colonia Paraíso 2</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">📍 O recoge en: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver ruta)</a>
+            <h3>📍 ENTREGA EN PUNTO DE RECOGIDA</h3>
+            <p>Pasa por tu pedido calientito y recién hecho</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">📍 Recoge en: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver ruta)</a>
         </div>
 
     </div>
@@ -512,15 +500,8 @@
             <div id="cartItemsList"></div>
 
             <div id="deliverySection" class="delivery-options" style="display: none;">
-                <label>
-                    <input type="radio" name="deliveryType" value="domicilio" checked id="radioDomicilio">
-                    🛵 A domicilio (solo en Col. Paraíso 2)
-                </label>
-                <div id="addressBox">
-                    <input type="text" id="customerAddress" class="address-input" placeholder="Escribe tu calle, número o referencia en Col. Paraíso 2...">
-                </div>
                 <label style="margin-bottom: 0;">
-                    <input type="radio" name="deliveryType" value="recoger" id="radioRecoger">
+                    <input type="radio" name="deliveryType" value="recoger" checked id="radioRecoger">
                     📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)
                 </label>
             </div>
@@ -655,7 +636,7 @@
                 if (!container) return;
                 container.innerHTML = '';
 
-                products.forEach(function(prod, idx) {
+                products.forEach(function(prod) {
                     const card = document.createElement('div');
                     card.className = 'product-card animate' + (prod.disponible ? '' : ' is-sold-out');
 
@@ -767,34 +748,10 @@
                 });
             }
 
-            function toggleAddressBox() {
-                const selected = document.querySelector('input[name="deliveryType"]:checked');
-                const type = selected ? selected.value : 'domicilio';
-                const addressBox = document.getElementById('addressBox');
-                if (addressBox) {
-                    addressBox.style.display = (type === 'domicilio') ? 'block' : 'none';
-                }
-            }
-
-            document.querySelectorAll('input[name="deliveryType"]').forEach(function(radio) {
-                radio.addEventListener('change', toggleAddressBox);
-            });
-
             const checkoutBtn = document.getElementById('checkoutBtn');
             if (checkoutBtn) {
                 checkoutBtn.addEventListener('click', function() {
                     if (cart.length === 0) return;
-
-                    const selected = document.querySelector('input[name="deliveryType"]:checked');
-                    const deliveryType = selected ? selected.value : 'domicilio';
-                    const addressInput = document.getElementById('customerAddress');
-                    const address = addressInput ? addressInput.value.trim() : '';
-
-                    if (deliveryType === 'domicilio' && address === '') {
-                        alert('Por favor escribe tu calle, número o referencia en la colonia Paraíso 2 para llevarte tu pedido.');
-                        if (addressInput) addressInput.focus();
-                        return;
-                    }
 
                     let lines = [
                         '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
@@ -810,14 +767,7 @@
 
                     lines.push('');
                     lines.push('*Total a pagar: $' + total + '*');
-
-                    if (deliveryType === 'domicilio') {
-                        lines.push('🛵 *Entrega:* A domicilio (solo en Col. Paraíso 2)');
-                        lines.push('📍 *Dirección:* ' + address);
-                    } else {
-                        lines.push('📍 *Entrega:* Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda');
-                    }
-
+                    lines.push('📍 *Entrega:* Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda');
                     lines.push('');
                     lines.push('¿Me confirman disponibilidad?');
 
@@ -828,7 +778,6 @@
             }
 
             updateCartUI();
-            toggleAddressBox();
         })();
     </script>
 </body>
