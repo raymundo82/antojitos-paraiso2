@@ -38,5 +38,60 @@
     "variantes": [
       { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
     ]
+  },
+  {
+    "id": "barbacoa-de-pollo",
+    "nombre": "🍗 Barbacoa de Pollo",
+    "precioTexto": "$110",
+    "descripcion": "Agotada por hoy",
+    "imagen": "barbacoa-pollo.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "empanadas",
+    "nombre": "🥟 Empanadas de Carne Molida",
+    "precioTexto": "$60",
+    "descripcion": "Agotadas por hoy",
+    "imagen": "empanadas.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "pescado-frito",
+    "nombre": "🐟 Pescado Frito",
+    "precioTexto": "$90",
+    "descripcion": "Agotado por hoy",
+    "imagen": "pescado-frito.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "atole",
+    "nombre": "🥣 Atole de Avena",
+    "precioTexto": "Vaso $20 • Litro $40",
+    "descripcion": "Agotado por hoy",
+    "imagen": "atole.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "champurrado",
+    "nombre": "☕ Champurrado",
+    "precioTexto": "Vaso $25 • Litro $45",
+    "descripcion": "Agotado por hoy",
+    "imagen": "champurrado.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
   }
 ]
