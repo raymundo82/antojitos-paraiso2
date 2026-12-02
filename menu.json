@@ -1,68 +1,5 @@
 [
   {
-    "id": "barbacoa-de-pollo",
-    "nombre": "🍗 Barbacoa de Pollo",
-    "precioTexto": "$110",
-    "descripcion": "$110 • Incluye espagueti, 6 tortillas hechas a mano y salsa verde",
-    "imagen": "barbacoa-pollo.jpg",
-    "etiqueta": "✨ NUEVO",
-    "tipoEtiqueta": "new",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($110)", "nombreCarrito": "Barbacoa de Pollo", "precio": 110 }
-    ]
-  },
-  {
-    "id": "empanadas",
-    "nombre": "🥟 Empanadas de Carne Molida",
-    "precioTexto": "$60",
-    "descripcion": "Agotadas por hoy",
-    "imagen": "empanadas.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado Frito",
-    "precioTexto": "$90",
-    "descripcion": "$90 • Con verdura, limón, arroz, frijoles, salsa y tortillas hechas a mano",
-    "imagen": "pescado-frito.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($90)", "nombreCarrito": "Pescado Frito", "precio": 90 }
-    ]
-  },
-  {
-    "id": "tortillas",
-    "nombre": "🫓 Tortillas Hechas a Mano",
-    "precioTexto": "$3",
-    "descripcion": "$3 cada una",
-    "imagen": "tortillas.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
-    ]
-  },
-  {
-    "id": "bunuelos",
-    "nombre": "🥯 Buñuelos",
-    "precioTexto": "$10",
-    "descripcion": "$10 cada uno",
-    "imagen": "bunuelos.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($10 c/u)", "nombreCarrito": "Buñuelo", "precio": 10 }
-    ]
-  },
-  {
     "id": "arroz-con-leche",
     "nombre": "🍚 Arroz con Leche",
     "precioTexto": "Vaso $20 • Litro $40",
@@ -77,25 +14,29 @@
     ]
   },
   {
-    "id": "atole",
-    "nombre": "🥣 Atole de Avena",
-    "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Agotado por hoy",
-    "imagen": "atole.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
+    "id": "bunuelos",
+    "nombre": "🥯 Buñuelos",
+    "precioTexto": "$10",
+    "descripcion": "$10 cada uno • Recién hechos, crujientes con azúcar",
+    "imagen": "bunuelos.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($10 c/u)", "nombreCarrito": "Buñuelo", "precio": 10 }
+    ]
   },
   {
-    "id": "champurrado",
-    "nombre": "☕ Champurrado",
-    "precioTexto": "Vaso $25 • Litro $45",
-    "descripcion": "Agotado por hoy",
-    "imagen": "champurrado.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
+    "id": "tortillas",
+    "nombre": "🫓 Tortillas Hechas a Mano",
+    "precioTexto": "$3",
+    "descripcion": "$3 cada una • 100% maíz, calientitas hechas al momento",
+    "imagen": "tortillas.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
+    ]
   }
 ]
