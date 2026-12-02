@@ -129,7 +129,7 @@
         }
         .hero-card .highlight {
             color: #2e7d32;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 900;
             margin-bottom: 8px;
             background: #e8f5e9;
@@ -423,18 +423,31 @@
 
         .delivery-options {
             background: var(--border-color);
-            padding: 12px;
-            border-radius: 10px;
+            padding: 15px;
+            border-radius: 12px;
             margin-top: 15px;
             text-align: left;
+            border: 1px solid var(--rojo);
         }
         .delivery-options label {
-            display: block;
+            display: flex;
+            align-items: center;
+            gap: 10px;
             font-weight: bold;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
             cursor: pointer;
             font-size: 14px;
             color: var(--text-main);
+            padding: 4px 0;
+        }
+        .delivery-options label:last-child {
+            margin-bottom: 0;
+        }
+        .delivery-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--rojo);
+            cursor: pointer;
         }
 
         @media (max-width: 400px) {
@@ -453,7 +466,7 @@
 
     <button type="button" class="theme-toggle" id="themeToggle">🌙</button>
 
-    <div class="top-bar">🟢 ARROZ CON LECHE, BUÑUELOS Y TORTILLAS HECHAS A MANO • POSTE 11 ⚡</div>
+    <div class="top-bar">🟢 ¡YA ESTAMOS VENDIENDO! • ENVÍO GRATIS EN COL. PARAÍSO 2 ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -463,11 +476,14 @@
     <div class="container" id="menuContainer">
 
         <div class="hero-card animate">
-            <h2>¡TENEMOS ANTOJITOS CALIENTITOS!</h2>
+            <h2>¡ANTOJITOS CALIENTITOS!</h2>
             <div class="highlight">🍚 Arroz con Leche • 🥯 Buñuelos • 🫓 Tortillas Hechas a Mano</div>
+            <div style="font-size: 14px; font-weight: 900; color: #b71c1c; margin: 5px 0 12px 0;">
+                🛵 ¡ENVÍO A DOMICILIO GRATIS SOLO EN COLONIA PARAÍSO 2!
+            </div>
 
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
-                📍 Paso a recoger en: Col. Paraíso 2, poste 11 mano izquierda
+                📍 Ubicación / Punto de recogida: Col. Paraíso 2, poste 11 mano izquierda
                 <span style="display: block; font-size: 12px; color: #2e7d32; margin-top: 5px; font-weight: normal;">Toca aquí para ver ruta en el mapa</span>
             </a>
 
@@ -481,9 +497,11 @@
         <div id="productsList"></div>
 
         <div class="delivery-banner animate">
-            <h3>📍 PUNTO DE ENTREGA</h3>
-            <p>Pasa por tu pedido recién hecho y calientito</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">📍 Ubicación: Col. Paraíso 2, poste 11 mano izquierda (Toca para ver en mapa)</a>
+            <h3>🛵 ENVÍO A DOMICILIO GRATIS</h3>
+            <p>¡Sin costo adicional exclusivamente en la Colonia Paraíso 2!</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">
+                📍 O pasa a recoger en: Col. Paraíso 2, poste 11 mano izquierda
+            </a>
         </div>
 
     </div>
@@ -500,9 +518,13 @@
             <div id="cartItemsList"></div>
 
             <div id="deliverySection" class="delivery-options" style="display: none;">
-                <label style="margin-bottom: 0;">
+                <label>
                     <input type="radio" name="deliveryType" value="recoger" checked id="radioRecoger">
-                    📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)
+                    <span>📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)</span>
+                </label>
+                <label>
+                    <input type="radio" name="deliveryType" value="domicilio" id="radioDomicilio">
+                    <span>🛵 Envío a domicilio GRATIS (Solo en Col. Paraíso 2)</span>
                 </label>
             </div>
 
@@ -753,6 +775,14 @@
                 checkoutBtn.addEventListener('click', function() {
                     if (cart.length === 0) return;
 
+                    const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+                    let deliveryText = '';
+                    if (deliveryType === 'domicilio') {
+                        deliveryText = '🛵 *Envío a domicilio GRATIS (Colonia Paraíso 2)*';
+                    } else {
+                        deliveryText = '📍 *Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda*';
+                    }
+
                     let lines = [
                         '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
                         ''
@@ -767,7 +797,7 @@
 
                     lines.push('');
                     lines.push('*Total a pagar: $' + total + '*');
-                    lines.push('📍 *Entrega:* Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda');
+                    lines.push(deliveryText);
                     lines.push('');
                     lines.push('¿Me confirman disponibilidad?');
 
