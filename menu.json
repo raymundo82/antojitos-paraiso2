@@ -1,5 +1,31 @@
 [
   {
+    "id": "tostadas-de-pollo",
+    "nombre": "🌮 Tostada de Frijol con Pollo",
+    "precioTexto": "$20 c/u",
+    "descripcion": "Con frijol, pollo, verdura fresca, queso y crema • ¡Crujiente y calientita!",
+    "imagen": "tostada-pollo.jpg",
+    "etiqueta": "⭐ ¡NUEVO!",
+    "tipoEtiqueta": "new",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR ($20 c/u)", "nombreCarrito": "Tostada de Frijol con Pollo", "precio": 20 }
+    ]
+  },
+  {
+    "id": "empanadas-de-pollo",
+    "nombre": "🥟 Empanadas de Pollo",
+    "precioTexto": "4 por $60",
+    "descripcion": "Paquete de 4 empanadas con verdura, crema, queso y salsa roja",
+    "imagen": "empanadas-pollo.jpg",
+    "etiqueta": "⭐ ¡RECOMENDADO!",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR PAQUETE (4 x $60)", "nombreCarrito": "Paquete de Empanadas de Pollo (4 pzs)", "precio": 60 }
+    ]
+  },
+  {
     "id": "arroz-con-leche",
     "nombre": "🍚 Arroz con Leche",
     "precioTexto": "Vaso $20 • Litro $40",
@@ -38,28 +64,6 @@
     "variantes": [
       { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
     ]
-  },
-  {
-    "id": "barbacoa-de-pollo",
-    "nombre": "🍗 Barbacoa de Pollo",
-    "precioTexto": "$110",
-    "descripcion": "Agotada por hoy",
-    "imagen": "barbacoa-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "empanadas",
-    "nombre": "🥟 Empanadas de Carne Molida",
-    "precioTexto": "$60",
-    "descripcion": "Agotadas por hoy",
-    "imagen": "empanadas.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
   },
   {
     "id": "pescado-frito",
