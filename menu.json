@@ -1,9 +1,64 @@
 [
   {
+    "id": "bunuelos-azucarados",
+    "nombre": "🥯 Buñuelos Azucarados",
+    "precioTexto": "$10 c/u",
+    "descripcion": "Recién hechos, crujientes y dulces con azúcar",
+    "imagen": "bunuelos.jpg",
+    "etiqueta": "🔥 CALIENTITOS",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR ($10 c/u)", "nombreCarrito": "Buñuelo Azucarado", "precio": 10 }
+    ]
+  },
+  {
+    "id": "champurrado",
+    "nombre": "☕ Champurrado",
+    "precioTexto": "Vaso $25 • Litro $45",
+    "descripcion": "Espesito y calientito con chocolate y canela",
+    "imagen": "champurrado.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 Vaso $25", "nombreCarrito": "Champurrado (Vaso)", "precio": 25 },
+      { "label": "🛒 Litro $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+    ]
+  },
+  {
+    "id": "atole-de-avena",
+    "nombre": "🥣 Atole de Avena",
+    "precioTexto": "Vaso $20 • Litro $40",
+    "descripcion": "Casero calientito con canela",
+    "imagen": "atole.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 Vaso $20", "nombreCarrito": "Atole de Avena (Vaso)", "precio": 20 },
+      { "label": "🛒 Litro $40", "nombreCarrito": "Atole de Avena (Litro)", "precio": 40 }
+    ]
+  },
+  {
+    "id": "arroz-con-leche",
+    "nombre": "🍚 Arroz con Leche",
+    "precioTexto": "Vaso $20 • Litro $40",
+    "descripcion": "Cremoso, casero y recién hecho con canela",
+    "imagen": "arroz-con-leche.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
+      { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
+    ]
+  },
+  {
     "id": "tostadas-de-pollo",
     "nombre": "🌮 Tostada de Frijol con Pollo",
     "precioTexto": "$20 c/u",
-    "descripcion": "Con frijol, pollo, verdura fresca, queso y crema • ¡Crujiente y calientita!",
+    "descripcion": "Con frijol, pollo, verdura fresca, queso y crema",
     "imagen": "tostada-pollo.jpg",
     "etiqueta": "⭐ ¡NUEVO!",
     "tipoEtiqueta": "new",
@@ -26,37 +81,10 @@
     ]
   },
   {
-    "id": "arroz-con-leche",
-    "nombre": "🍚 Arroz con Leche",
-    "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Casero calientito con canela • Vaso $20 / Litro $40",
-    "imagen": "arroz-con-leche.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
-      { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
-    ]
-  },
-  {
-    "id": "bunuelos",
-    "nombre": "🥯 Buñuelos",
-    "precioTexto": "$10",
-    "descripcion": "$10 cada uno • Recién hechos, crujientes con azúcar",
-    "imagen": "bunuelos.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($10 c/u)", "nombreCarrito": "Buñuelo", "precio": 10 }
-    ]
-  },
-  {
     "id": "tortillas",
     "nombre": "🫓 Tortillas Hechas a Mano",
-    "precioTexto": "$3",
-    "descripcion": "$3 cada una • 100% maíz, calientitas hechas al momento",
+    "precioTexto": "$3 c/u",
+    "descripcion": "100% maíz, calientitas hechas al momento",
     "imagen": "tortillas.jpg",
     "etiqueta": "⭐ RECOMENDADO",
     "tipoEtiqueta": "rec",
@@ -71,28 +99,6 @@
     "precioTexto": "$90",
     "descripcion": "Agotado por hoy",
     "imagen": "pescado-frito.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "atole",
-    "nombre": "🥣 Atole de Avena",
-    "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Agotado por hoy",
-    "imagen": "atole.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "champurrado",
-    "nombre": "☕ Champurrado",
-    "precioTexto": "Vaso $25 • Litro $45",
-    "descripcion": "Agotado por hoy",
-    "imagen": "champurrado.jpg",
     "etiqueta": "",
     "tipoEtiqueta": "",
     "disponible": false,
