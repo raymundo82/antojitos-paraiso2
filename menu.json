@@ -1,15 +1,15 @@
 [
   {
-    "id": "bunuelos-azucarados",
-    "nombre": "🥯 Buñuelos Azucarados",
-    "precioTexto": "$10 c/u",
-    "descripcion": "Recién hechos, crujientes y dulces con azúcar",
-    "imagen": "bunuelos.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
+    "id": "pescado-frito",
+    "nombre": "🐟 Pescado Frito",
+    "precioTexto": "$90",
+    "descripcion": "Doradito y recién hecho, listo para ordenar",
+    "imagen": "pescado-frito.jpg",
+    "etiqueta": "🔥 DISPONIBLE HOY",
+    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 AGREGAR ($10 c/u)", "nombreCarrito": "Buñuelo Azucarado", "precio": 10 }
+      { "label": "🛒 AGREGAR ($90)", "nombreCarrito": "Pescado Frito", "precio": 90 }
     ]
   },
   {
@@ -41,64 +41,57 @@
     ]
   },
   {
+    "id": "bunuelos-azucarados",
+    "nombre": "🥯 Buñuelos Azucarados",
+    "precioTexto": "$10 c/u",
+    "descripcion": "Recién hechos, crujientes y dulces con azúcar",
+    "imagen": "bunuelos.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR ($10 c/u)", "nombreCarrito": "Buñuelo Azucarado", "precio": 10 }
+    ]
+  },
+  {
     "id": "arroz-con-leche",
     "nombre": "🍚 Arroz con Leche",
     "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Cremoso, casero y recién hecho con canela",
+    "descripcion": "Agotado por hoy",
     "imagen": "arroz-con-leche.jpg",
-    "etiqueta": "🔥 CALIENTITO",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
-      { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
-    ]
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
   },
   {
     "id": "tostadas-de-pollo",
     "nombre": "🌮 Tostada de Frijol con Pollo",
     "precioTexto": "$20 c/u",
-    "descripcion": "Con frijol, pollo, verdura fresca, queso y crema",
+    "descripcion": "Agotado por hoy",
     "imagen": "tostada-pollo.jpg",
-    "etiqueta": "⭐ ¡NUEVO!",
-    "tipoEtiqueta": "new",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR ($20 c/u)", "nombreCarrito": "Tostada de Frijol con Pollo", "precio": 20 }
-    ]
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
   },
   {
     "id": "empanadas-de-pollo",
     "nombre": "🥟 Empanadas de Pollo",
     "precioTexto": "4 por $60",
-    "descripcion": "Paquete de 4 empanadas con verdura, crema, queso y salsa roja",
+    "descripcion": "Agotado por hoy",
     "imagen": "empanadas-pollo.jpg",
-    "etiqueta": "⭐ ¡RECOMENDADO!",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR PAQUETE (4 x $60)", "nombreCarrito": "Paquete de Empanadas de Pollo (4 pzs)", "precio": 60 }
-    ]
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
   },
   {
     "id": "tortillas",
     "nombre": "🫓 Tortillas Hechas a Mano",
     "precioTexto": "$3 c/u",
-    "descripcion": "100% maíz, calientitas hechas al momento",
-    "imagen": "tortillas.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
-    ]
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado Frito",
-    "precioTexto": "$90",
     "descripcion": "Agotado por hoy",
-    "imagen": "pescado-frito.jpg",
+    "imagen": "tortillas.jpg",
     "etiqueta": "",
     "tipoEtiqueta": "",
     "disponible": false,
