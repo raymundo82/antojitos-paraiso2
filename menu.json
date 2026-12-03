@@ -5,8 +5,8 @@
     "precioTexto": "$10 c/u",
     "descripcion": "Recién hechos, crujientes y dulces con azúcar",
     "imagen": "bunuelos.jpg",
-    "etiqueta": "🔥 CALIENTITOS",
-    "tipoEtiqueta": "hot",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
       { "label": "🛒 AGREGAR ($10 c/u)", "nombreCarrito": "Buñuelo Azucarado", "precio": 10 }
@@ -18,8 +18,8 @@
     "precioTexto": "Vaso $25 • Litro $45",
     "descripcion": "Espesito y calientito con chocolate y canela",
     "imagen": "champurrado.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
+    "etiqueta": "🔥 CALIENTITO",
+    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
       { "label": "🛒 Vaso $25", "nombreCarrito": "Champurrado (Vaso)", "precio": 25 },
@@ -32,8 +32,8 @@
     "precioTexto": "Vaso $20 • Litro $40",
     "descripcion": "Casero calientito con canela",
     "imagen": "atole.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
+    "etiqueta": "🔥 CALIENTITO",
+    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
       { "label": "🛒 Vaso $20", "nombreCarrito": "Atole de Avena (Vaso)", "precio": 20 },
@@ -46,8 +46,8 @@
     "precioTexto": "Vaso $20 • Litro $40",
     "descripcion": "Cremoso, casero y recién hecho con canela",
     "imagen": "arroz-con-leche.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
+    "etiqueta": "🔥 CALIENTITO",
+    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
       { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
