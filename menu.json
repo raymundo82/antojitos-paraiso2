@@ -1,5 +1,18 @@
 [
   {
+    "id": "camarones-enchipotlados",
+    "nombre": "🍤 Camarones Enchipotlados",
+    "precioTexto": "$115",
+    "descripcion": "Recién hechos en salsa de chipotle casera, listos para ordenar",
+    "imagen": "camarones-enchipotlados.jpg",
+    "etiqueta": "🔥 ¡NUEVO!",
+    "tipoEtiqueta": "new",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR ($115)", "nombreCarrito": "Camarones Enchipotlados", "precio": 115 }
+    ]
+  },
+  {
     "id": "pescado-frito",
     "nombre": "🐟 Pescado Frito",
     "precioTexto": "$90",
