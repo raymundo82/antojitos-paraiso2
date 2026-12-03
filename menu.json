@@ -54,6 +54,19 @@
     ]
   },
   {
+    "id": "tortillas",
+    "nombre": "🫓 Tortillas Hechas a Mano",
+    "precioTexto": "$3 c/u",
+    "descripcion": "100% maíz, calientitas hechas al momento",
+    "imagen": "tortillas.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
+    ]
+  },
+  {
     "id": "arroz-con-leche",
     "nombre": "🍚 Arroz con Leche",
     "precioTexto": "Vaso $20 • Litro $40",
@@ -81,17 +94,6 @@
     "precioTexto": "4 por $60",
     "descripcion": "Agotado por hoy",
     "imagen": "empanadas-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "tortillas",
-    "nombre": "🫓 Tortillas Hechas a Mano",
-    "precioTexto": "$3 c/u",
-    "descripcion": "Agotado por hoy",
-    "imagen": "tortillas.jpg",
     "etiqueta": "",
     "tipoEtiqueta": "",
     "disponible": false,
