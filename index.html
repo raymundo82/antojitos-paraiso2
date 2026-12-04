@@ -67,9 +67,9 @@
             color: white;
             text-align: center;
             padding: 10px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
-            letter-spacing: 0.8px;
+            letter-spacing: 0.6px;
             text-transform: uppercase;
         }
 
@@ -298,6 +298,12 @@
             font-weight: bold;
             color: #212121;
         }
+        .delivery-banner .extra-fee {
+            margin: 6px 0;
+            font-size: 14px;
+            font-weight: 900;
+            color: #b71c1c;
+        }
         .delivery-banner .address {
             font-size: 13px;
             color: #444;
@@ -466,7 +472,7 @@
 
     <button type="button" class="theme-toggle" id="themeToggle">🌙</button>
 
-    <div class="top-bar">🔥 BUÑUELOS, CHAMPURRADO, ATOLE DE AVENA Y ARROZ CON LECHE • ENVÍO GRATIS EN COL. PARAÍSO 2 ⚡</div>
+    <div class="top-bar">🔥 ENVÍO GRATIS EN COL. PARAÍSO 2 • +$15 ALREDEDORES ⚡</div>
 
     <div class="header">
         <h1>☕ Antojitos Paraíso 2</h1>
@@ -477,9 +483,9 @@
 
         <div class="hero-card animate">
             <h2>🔥 ¿SE TE ANTOJA ALGO CALIENTITO? 🔥</h2>
-            <div class="highlight">🥯 Buñuelos • ☕ Champurrado • 🥣 Avena • 🍚 Arroz con Leche</div>
+            <div class="highlight">☕ Champurrado • 🍚 Arroz con Leche • 🥯 Buñuelos Azucarados</div>
             <div style="font-size: 14px; font-weight: 900; color: #b71c1c; margin: 5px 0 12px 0;">
-                🛵 ¡ENVÍO A DOMICILIO GRATIS SOLO EN COLONIA PARAÍSO 2!
+                🛵 ¡ENVÍO GRATIS EN COL. PARAÍSO 2! (+$15 extra en alrededores)
             </div>
 
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
@@ -497,8 +503,9 @@
         <div id="productsList"></div>
 
         <div class="delivery-banner animate">
-            <h3>🛵 ENVÍO A DOMICILIO GRATIS</h3>
-            <p>¡Sin costo adicional en la Colonia Paraíso 2!</p>
+            <h3>🛵 ENVÍO EN COL. PARAÍSO 2 Y ALREDEDORES</h3>
+            <p>¡Envío GRATIS en Colonia Paraíso 2!</p>
+            <div class="extra-fee">➕ $15 extra en alrededores</div>
             <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">
                 📍 O pasa a recoger en: Col. Paraíso 2, poste 11 mano izquierda
             </a>
@@ -523,8 +530,12 @@
                     <span>📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)</span>
                 </label>
                 <label>
-                    <input type="radio" name="deliveryType" value="domicilio" id="radioDomicilio">
-                    <span>🛵 Envío a domicilio GRATIS (Solo en Col. Paraíso 2)</span>
+                    <input type="radio" name="deliveryType" value="paraiso2" id="radioParaiso2">
+                    <span>🛵 Envío GRATIS (Col. Paraíso 2)</span>
+                </label>
+                <label>
+                    <input type="radio" name="deliveryType" value="alrededores" id="radioAlrededores">
+                    <span>🛵 Envío a alrededores (+$15 extra)</span>
                 </label>
             </div>
 
@@ -537,6 +548,8 @@
 
     <script>
         (function() {
+            const EXTRA_ALREDEDORES = 15;
+
             const themeToggleBtn = document.getElementById('themeToggle');
             if (localStorage.getItem('theme') === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
@@ -558,6 +571,14 @@
             }
 
             let cart = [];
+
+            function getDeliveryFee() {
+                const selected = document.querySelector('input[name="deliveryType"]:checked');
+                if (selected && selected.value === 'alrededores') {
+                    return EXTRA_ALREDEDORES;
+                }
+                return 0;
+            }
 
             function addToCart(name, price) {
                 const numericPrice = Number(price) || 0;
@@ -595,63 +616,74 @@
                 if (!list || !totalEl || !deliverySec || !checkoutBtn) return;
 
                 list.innerHTML = '';
-                let totalPrice = 0;
+                let subtotalProductos = 0;
 
                 if (cart.length === 0) {
                     list.innerHTML = '<p style="text-align:center; color:#777;">Tu carrito está vacío. ¡Agrega algo rico!</p>';
                     checkoutBtn.style.display = 'none';
                     deliverySec.style.display = 'none';
-                } else {
-                    checkoutBtn.style.display = 'block';
-                    deliverySec.style.display = 'block';
-                    cart.forEach(function(item, index) {
-                        const subtotal = item.price * item.qty;
-                        totalPrice += subtotal;
-
-                        const row = document.createElement('div');
-                        row.className = 'cart-item';
-
-                        const nameSpan = document.createElement('span');
-                        nameSpan.className = 'cart-item-name';
-                        nameSpan.textContent = item.name;
-
-                        const controls = document.createElement('div');
-                        controls.className = 'cart-item-controls';
-
-                        const minusBtn = document.createElement('button');
-                        minusBtn.type = 'button';
-                        minusBtn.className = 'qty-btn';
-                        minusBtn.textContent = '-';
-                        minusBtn.addEventListener('click', function() { changeQty(index, -1); });
-
-                        const qtySpan = document.createElement('span');
-                        qtySpan.textContent = String(item.qty);
-
-                        const plusBtn = document.createElement('button');
-                        plusBtn.type = 'button';
-                        plusBtn.className = 'qty-btn';
-                        plusBtn.textContent = '+';
-                        plusBtn.addEventListener('click', function() { changeQty(index, 1); });
-
-                        const subSpan = document.createElement('span');
-                        subSpan.style.color = 'var(--rojo)';
-                        subSpan.style.minWidth = '52px';
-                        subSpan.style.textAlign = 'right';
-                        subSpan.textContent = '$' + subtotal;
-
-                        controls.appendChild(minusBtn);
-                        controls.appendChild(qtySpan);
-                        controls.appendChild(plusBtn);
-                        controls.appendChild(subSpan);
-
-                        row.appendChild(nameSpan);
-                        row.appendChild(controls);
-                        list.appendChild(row);
-                    });
+                    totalEl.textContent = 'Total: $0';
+                    return;
                 }
 
-                totalEl.textContent = 'Total: $' + totalPrice;
+                checkoutBtn.style.display = 'block';
+                deliverySec.style.display = 'block';
+
+                cart.forEach(function(item, index) {
+                    const subtotal = item.price * item.qty;
+                    subtotalProductos += subtotal;
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'cart-item-name';
+                    nameSpan.textContent = item.name;
+
+                    const controls = document.createElement('div');
+                    controls.className = 'cart-item-controls';
+
+                    const minusBtn = document.createElement('button');
+                    minusBtn.type = 'button';
+                    minusBtn.className = 'qty-btn';
+                    minusBtn.textContent = '-';
+                    minusBtn.addEventListener('click', function() { changeQty(index, -1); });
+
+                    const qtySpan = document.createElement('span');
+                    qtySpan.textContent = String(item.qty);
+
+                    const plusBtn = document.createElement('button');
+                    plusBtn.type = 'button';
+                    plusBtn.className = 'qty-btn';
+                    plusBtn.textContent = '+';
+                    plusBtn.addEventListener('click', function() { changeQty(index, 1); });
+
+                    const subSpan = document.createElement('span');
+                    subSpan.style.color = 'var(--rojo)';
+                    subSpan.style.minWidth = '52px';
+                    subSpan.style.textAlign = 'right';
+                    subSpan.textContent = '$' + subtotal;
+
+                    controls.appendChild(minusBtn);
+                    controls.appendChild(qtySpan);
+                    controls.appendChild(plusBtn);
+                    controls.appendChild(subSpan);
+
+                    row.appendChild(nameSpan);
+                    row.appendChild(controls);
+                    list.appendChild(row);
+                });
+
+                const fee = getDeliveryFee();
+                const finalTotal = subtotalProductos + fee;
+                totalEl.textContent = fee > 0
+                    ? 'Total: $' + finalTotal + ' (incluye +$' + fee + ' envío)'
+                    : 'Total: $' + finalTotal;
             }
+
+            document.querySelectorAll('input[name="deliveryType"]').forEach(function(radio) {
+                radio.addEventListener('change', updateCartUI);
+            });
 
             function renderProducts(products) {
                 const container = document.getElementById('productsList');
@@ -777,8 +809,13 @@
 
                     const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
                     let deliveryText = '';
-                    if (deliveryType === 'domicilio') {
-                        deliveryText = '🛵 *Envío a domicilio GRATIS (Colonia Paraíso 2)*';
+                    let fee = 0;
+
+                    if (deliveryType === 'alrededores') {
+                        fee = EXTRA_ALREDEDORES;
+                        deliveryText = '🛵 *Envío a alrededores (+$' + fee + ' extra)*';
+                    } else if (deliveryType === 'paraiso2') {
+                        deliveryText = '🛵 *Envío GRATIS (Colonia Paraíso 2)*';
                     } else {
                         deliveryText = '📍 *Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda*';
                     }
@@ -787,14 +824,19 @@
                         '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
                         ''
                     ];
-                    let total = 0;
+                    let subtotalProductos = 0;
 
                     cart.forEach(function(item) {
                         const subtotal = item.price * item.qty;
                         lines.push('▪️ ' + item.qty + 'x ' + item.name + ' ($' + subtotal + ')');
-                        total += subtotal;
+                        subtotalProductos += subtotal;
                     });
 
+                    if (fee > 0) {
+                        lines.push('🛵 Envío a alrededores: +$' + fee);
+                    }
+
+                    const total = subtotalProductos + fee;
                     lines.push('');
                     lines.push('*Total a pagar: $' + total + '*');
                     lines.push(deliveryText);
