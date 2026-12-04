@@ -52,28 +52,6 @@
     "variantes": []
   },
   {
-    "id": "camarones-enchipotlados",
-    "nombre": "🍤 Camarones Enchipotlados",
-    "precioTexto": "$115",
-    "descripcion": "Agotado por hoy",
-    "imagen": "camarones-enchipotlados.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado Frito",
-    "precioTexto": "$90",
-    "descripcion": "Agotado por hoy",
-    "imagen": "pescado-frito.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
     "id": "atole-de-avena",
     "nombre": "🥣 Atole de Avena",
     "precioTexto": "Vaso $20 • Litro $40",
@@ -87,5 +65,23 @@
   {
     "id": "tostadas-de-pollo",
     "nombre": "🌮 Tostada de Frijol con Pollo",
-    "precioTexto": "$20 c/u
-  
+    "precioTexto": "$20 c/u",
+    "descripcion": "Agotado por hoy",
+    "imagen": "tostada-pollo.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "empanadas-de-pollo",
+    "nombre": "🥟 Empanadas de Pollo",
+    "precioTexto": "4 por $60",
+    "descripcion": "Agotado por hoy",
+    "imagen": "empanadas-pollo.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  }
+]
