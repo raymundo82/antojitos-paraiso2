@@ -1,31 +1,5 @@
 [
   {
-    "id": "camarones-enchipotlados",
-    "nombre": "🍤 Camarones Enchipotlados",
-    "precioTexto": "$115",
-    "descripcion": "Recién hechos en salsa de chipotle casera, listos para ordenar",
-    "imagen": "camarones-enchipotlados.jpg",
-    "etiqueta": "🔥 ¡NUEVO!",
-    "tipoEtiqueta": "new",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR ($115)", "nombreCarrito": "Camarones Enchipotlados", "precio": 115 }
-    ]
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado Frito",
-    "precioTexto": "$90",
-    "descripcion": "Doradito y recién hecho, listo para ordenar",
-    "imagen": "pescado-frito.jpg",
-    "etiqueta": "🔥 DISPONIBLE HOY",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR ($90)", "nombreCarrito": "Pescado Frito", "precio": 90 }
-    ]
-  },
-  {
     "id": "champurrado",
     "nombre": "☕ Champurrado",
     "precioTexto": "Vaso $25 • Litro $45",
@@ -40,17 +14,17 @@
     ]
   },
   {
-    "id": "atole-de-avena",
-    "nombre": "🥣 Atole de Avena",
+    "id": "arroz-con-leche",
+    "nombre": "🍚 Arroz con Leche",
     "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Casero calientito con canela",
-    "imagen": "atole.jpg",
+    "descripcion": "Cremoso, casero y recién hecho con canela",
+    "imagen": "arroz-con-leche.jpg",
     "etiqueta": "🔥 CALIENTITO",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso $20", "nombreCarrito": "Atole de Avena (Vaso)", "precio": 20 },
-      { "label": "🛒 Litro $40", "nombreCarrito": "Atole de Avena (Litro)", "precio": 40 }
+      { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
+      { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
     ]
   },
   {
@@ -70,21 +44,41 @@
     "id": "tortillas",
     "nombre": "🫓 Tortillas Hechas a Mano",
     "precioTexto": "$3 c/u",
-    "descripcion": "100% maíz, calientitas hechas al momento",
+    "descripcion": "Agotado por hoy",
     "imagen": "tortillas.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR AL PEDIDO ($3 c/u)", "nombreCarrito": "Tortilla Hecha a Mano", "precio": 3 }
-    ]
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
   },
   {
-    "id": "arroz-con-leche",
-    "nombre": "🍚 Arroz con Leche",
+    "id": "camarones-enchipotlados",
+    "nombre": "🍤 Camarones Enchipotlados",
+    "precioTexto": "$115",
+    "descripcion": "Agotado por hoy",
+    "imagen": "camarones-enchipotlados.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "pescado-frito",
+    "nombre": "🐟 Pescado Frito",
+    "precioTexto": "$90",
+    "descripcion": "Agotado por hoy",
+    "imagen": "pescado-frito.jpg",
+    "etiqueta": "",
+    "tipoEtiqueta": "",
+    "disponible": false,
+    "variantes": []
+  },
+  {
+    "id": "atole-de-avena",
+    "nombre": "🥣 Atole de Avena",
     "precioTexto": "Vaso $20 • Litro $40",
     "descripcion": "Agotado por hoy",
-    "imagen": "arroz-con-leche.jpg",
+    "imagen": "atole.jpg",
     "etiqueta": "",
     "tipoEtiqueta": "",
     "disponible": false,
@@ -93,23 +87,5 @@
   {
     "id": "tostadas-de-pollo",
     "nombre": "🌮 Tostada de Frijol con Pollo",
-    "precioTexto": "$20 c/u",
-    "descripcion": "Agotado por hoy",
-    "imagen": "tostada-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "empanadas-de-pollo",
-    "nombre": "🥟 Empanadas de Pollo",
-    "precioTexto": "4 por $60",
-    "descripcion": "Agotado por hoy",
-    "imagen": "empanadas-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  }
-]
+    "precioTexto": "$20 c/u
+  
