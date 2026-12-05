@@ -2,227 +2,813 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antojitos Paraíso 2 - Menú del Día</title>
-    <meta name="description" content="Menú del día de Antojitos Paraíso 2. Chile relleno de camarón envuelto en tocino con arroz y tortillas hechas a mano. ¡Pide a domicilio!">
-    <meta name="keywords" content="antojitos, comida mexicana, paraíso 2, chile relleno, camarón, tocino, a domicilio, pedidos whatsapp">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Antojitos Paraíso 2 - ¡Pide Ya!</title>
     <style>
         :root {
-            --primary-red: #D41C31;
-            --primary-yellow: #FDD017;
-            --dark-bg: #121212;
-            --text-light: #FFFFFF;
-            --accent-green: #4CAF50;
+            --bg-color: #f4f4f4;
+            --card-bg: #ffffff;
+            --text-main: #212121;
+            --text-sec: #555555;
+            --border-color: #eeeeee;
+            --hero-bg: #ffffff;
+            --rojo: #E53935;
+            --amarillo: #FFD54F;
+            --verde-wa: #25D366;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #f4f4f4;
+            --text-sec: #b3b3b3;
+            --border-color: #333333;
+            --hero-bg: #1e1e1e;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
             margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            padding: 0 0 145px 0;
+            color: var(--text-main);
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-tap-highlight-color: transparent;
         }
 
-        header {
-            background-color: var(--dark-bg);
-            padding: 2rem 1rem;
-            text-align: center;
-            width: 100%;
-            border-bottom: 5px solid var(--primary-red);
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
+        .animate { animation: fadeInUp 0.45s ease-out forwards; }
 
-        h1 {
-            color: var(--primary-yellow);
-            margin: 0;
-            font-size: 2.5rem;
-            text-transform: uppercase;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-
-        h2 {
-            margin: 0.5rem 0 0;
-            font-size: 1.5rem;
-            font-weight: normal;
-        }
-
-        .main-container {
-            max-width: 600px;
-            width: 100%;
-            padding: 2rem 1rem;
-            box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
-
-        .promo-banner {
-            background-color: var(--accent-green);
-            color: var(--text-light);
-            padding: 1rem;
-            text-align: center;
-            font-weight: bold;
-            border-radius: 8px;
-            font-size: 1.2rem;
+        .theme-toggle {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 22px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 10px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            touch-action: manipulation;
         }
 
-        .dish-card {
-            background-color: #1E1E1E;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-            border: 2px solid var(--primary-yellow);
-        }
-
-        .dish-image {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .dish-details {
-            padding: 1.5rem;
-            text-align: center;
-        }
-
-        .dish-title {
-            color: var(--primary-yellow);
-            font-size: 1.8rem;
-            margin: 0 0 0.5rem;
-            font-weight: bold;
-        }
-
-        .dish-description {
-            font-size: 1.1rem;
-            margin: 0 0 1rem;
-            color: #E0E0E0;
-        }
-
-        .dish-price {
-            background-color: var(--primary-red);
-            color: var(--text-light);
-            font-size: 1.5rem;
-            font-weight: bold;
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            display: inline-block;
-            margin-bottom: 1rem;
-        }
-
-        .tortillas-info {
-            background-color: #333;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            font-size: 1rem;
-            margin-top: 1rem;
-        }
-
-        .order-section {
-            text-align: center;
-            padding: 2rem;
-            background-color: #1E1E1E;
-            border-radius: 15px;
-        }
-
-        .whatsapp-button {
-            background-color: var(--accent-green);
+        .top-bar {
+            background: var(--rojo);
             color: white;
-            padding: 1rem 2rem;
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 15px;
-            transition: background-color 0.3s;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        }
-
-        .whatsapp-button:hover {
-            background-color: #45a049;
-        }
-
-        .location-info {
-            font-size: 1rem;
-            color: #BDBDBD;
-            margin-top: 1rem;
-            display: flex;
-            flex-direction: column;
-            gap: 5px;
-        }
-
-        footer {
             text-align: center;
-            padding: 2rem;
-            color: #757575;
-            font-size: 0.9rem;
-            width: 100%;
-            box-sizing: border-box;
+            padding: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
         }
 
-        @media (min-width: 600px) {
-            h1 { font-size: 3rem; }
-            h2 { font-size: 1.8rem; }
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: var(--card-bg);
+            border-bottom: 3px solid var(--rojo);
+            transition: background-color 0.3s;
+        }
+        .header h1 {
+            color: var(--rojo);
+            margin: 0;
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 14px;
+            color: var(--text-sec);
+            font-weight: bold;
+        }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
+
+        .hero-card {
+            background: var(--hero-bg);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            border: 2px solid var(--amarillo);
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s;
+        }
+        .hero-card::before {
+            content: "🟢 ¡YA ESTAMOS VENDIENDO! 🔥";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--amarillo);
+            color: var(--rojo);
+            font-weight: 900;
+            font-size: 14px;
+            padding: 5px;
+            pointer-events: none;
+        }
+        .hero-card h2 {
+            margin: 25px 0 10px 0;
+            font-size: 24px;
+            color: var(--text-main);
+            text-transform: uppercase;
+        }
+        .hero-card .highlight {
+            color: #b71c1c;
+            font-size: 14px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            background: #ffebee;
+            padding: 6px 12px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+        [data-theme="dark"] .hero-card .highlight {
+            color: #ff8a80;
+            background: #3b1717;
+        }
+        .hero-card .location {
+            font-size: 13px;
+            color: #1b5e20;
+            font-weight: bold;
+            background: #e8f5e9;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .btn-wa {
+            display: block;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            background-color: var(--verde-wa);
+            color: white;
+            text-decoration: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 17px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.35);
+            text-transform: uppercase;
+            box-sizing: border-box;
+            touch-action: manipulation;
+        }
+        .btn-wa span {
+            display: block;
+            font-size: 12px;
+            font-weight: normal;
+            margin-top: 5px;
+            text-transform: none;
+        }
+
+        .trust-badge {
+            margin-top: 15px;
+            font-size: 12px;
+            color: var(--text-sec);
+            font-weight: bold;
+            background: var(--border-color);
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            background: var(--rojo);
+            color: white;
+            padding: 5px 12px 5px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 0 5px 5px 0;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+            pointer-events: none;
+        }
+        .tag.hot { background: #FF5722; }
+        .tag.rec { background: #2E7D32; }
+        .tag.new { background: #1565C0; }
+        .tag.sold-out { background: #757575; }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        .product-card.is-sold-out { opacity: 0.65; }
+        .product-card.is-sold-out .product-img { filter: grayscale(70%) contrast(90%); }
+        .product-card.is-sold-out .price { color: #757575; }
+
+        .product-img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-right: 3px solid var(--amarillo);
+            background: #fff8e1;
+            flex-shrink: 0;
+        }
+        .product-info { padding: 12px 15px; flex: 1; position: relative; z-index: 2; }
+        .product-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 16px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+        .product-info .price-box { margin-bottom: 8px; }
+        .product-info .price {
+            color: var(--rojo);
+            font-size: 20px;
+            font-weight: 900;
+            display: inline-block;
+        }
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-sec);
+            font-weight: bold;
+            display: block;
+            margin-top: 3px;
+        }
+
+        .button-group { display: flex; gap: 8px; margin-top: 6px; }
+
+        .btn-small {
+            background: var(--rojo);
+            color: white;
+            text-decoration: none;
+            padding: 12px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            flex: 1;
+            transition: transform 0.1s;
+            touch-action: manipulation;
+        }
+        .btn-small:active { transform: scale(0.96); }
+        .btn-small.disabled-btn { background: #9e9e9e; cursor: not-allowed; }
+
+        .delivery-banner {
+            background: var(--amarillo);
+            border: 3px dashed var(--rojo);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+        .delivery-banner h3 {
+            margin: 0;
+            color: var(--rojo);
+            font-size: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .delivery-banner p {
+            margin: 5px 0;
+            font-size: 15px;
+            font-weight: bold;
+            color: #212121;
+        }
+        .delivery-banner .address {
+            font-size: 13px;
+            color: #444;
+            font-weight: bold;
+            margin-top: 10px;
+            background: rgba(255,255,255,0.85);
+            padding: 8px;
+            border-radius: 5px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .cart-btn {
+            position: fixed;
+            bottom: 85px;
+            right: 20px;
+            background: var(--rojo);
+            color: white;
+            border: none;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            font-size: 26px;
+            box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5);
+            z-index: 1001;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+            touch-action: manipulation;
+        }
+        .cart-btn:active { transform: scale(0.92); }
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--amarillo);
+            color: var(--rojo);
+            font-size: 15px;
+            font-weight: 900;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid white;
+            pointer-events: none;
+        }
+
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .cart-content {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px 20px 0 0;
+            padding: 20px;
+            box-sizing: border-box;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        .cart-content h3 {
+            margin-top: 0;
+            color: var(--rojo);
+            text-align: center;
+            font-size: 22px;
+            text-transform: uppercase;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            color: var(--text-main);
+            font-weight: bold;
+            gap: 8px;
+        }
+        .cart-item-name { flex: 1; font-size: 14px; }
+        .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+        .qty-btn {
+            background: var(--border-color);
+            color: var(--text-main);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .cart-total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: 900;
+            margin: 15px 0;
+            color: var(--rojo);
+        }
+        .close-cart {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: var(--text-main);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .delivery-options {
+            background: var(--border-color);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+            border: 1px solid var(--rojo);
+        }
+        .delivery-options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-main);
+            padding: 4px 0;
+        }
+        .delivery-options label:last-child {
+            margin-bottom: 0;
+        }
+        .delivery-options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--rojo);
+            cursor: pointer;
+        }
+
+        @media (max-width: 400px) {
+            .product-card { flex-direction: column; align-items: stretch; }
+            .product-img {
+                width: 100%;
+                height: 180px;
+                border-right: none;
+                border-bottom: 3px solid var(--amarillo);
+            }
+            .product-info { text-align: center; }
         }
     </style>
 </head>
 <body>
 
-    <header>
-        <h1>ANTOJITOS PARAÍSO 2</h1>
-        <h2>¡QUÉ VAS A PEDIR HOY!</h2>
-    </header>
+    <button type="button" class="theme-toggle" id="themeToggle">🌙</button>
 
-    <main class="main-container">
+    <div class="top-bar">🔥 ENVÍO GRATIS EN COL. PARAÍSO 2 Y SUS ALREDEDORES ⚡</div>
 
-        <div class="promo-banner">
-            <span>🏍️</span>
-            ¡ENVÍO GRATIS EN COL. PARAÍSO 2 Y SUS ALREDEDORES!
+    <div class="header">
+        <h1>☕ Antojitos Paraíso 2</h1>
+        <p>⭐ Sabor 100% Casero • Recién Hecho ⭐</p>
+    </div>
+
+    <div class="container" id="menuContainer">
+
+        <div class="hero-card animate">
+            <h2>🔥 ¿SE TE ANTOJA ALGO CALIENTITO? 🔥</h2>
+            <div class="highlight">☕ Champurrado • 🥜 Atole de Mazapán • 🍚 Arroz con Leche</div>
+            <div style="font-size: 14px; font-weight: 900; color: #b71c1c; margin: 5px 0 12px 0;">
+                🛵 ¡ENVÍO A DOMICILIO GRATIS EN COL. PARAÍSO 2 Y SUS ALREDEDORES!
+            </div>
+
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
+                📍 Ubicación / Punto de recogida: Col. Paraíso 2, poste 11 mano izquierda
+                <span style="display: block; font-size: 12px; color: #2e7d32; margin-top: 5px; font-weight: normal;">Toca aquí para ver ruta en el mapa</span>
+            </a>
+
+            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20quiero%20hacer%20un%20pedido%20a%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa">
+                📱 ORDENAR POR WHATSAPP
+                <span>615 111 0223</span>
+            </a>
+            <div class="trust-badge">✅ Pago en efectivo o transferencia • ¡Haz tu pedido con tiempo!</div>
         </div>
 
-        <article class="dish-card">
-            <img src="https://raw.githubusercontent.com/raymundo82/antojitos-paraiso2/main/image_25.png" alt="Chile relleno de camarón envuelto en tocino con arroz" class="dish-image">
-            <div class="dish-details">
-                <h3 class="dish-title">CHILE RELLENO DE CAMARÓN</h3>
-                <p class="dish-description">ENVUELTO EN TOCINO!</p>
-                <p class="dish-price">¡A SOLO $115 PESOS!</p>
-                <div class="tortillas-info">
-                    <span>✅</span>
-                    <span>Incluye 6 tortillas hechas a mano</span>
-                    <span>🌮</span>
-                </div>
-            </div>
-        </article>
+        <div id="productsList"></div>
 
-        <section class="order-section">
-            <a href="https://wa.me/526151110223" class="whatsapp-button">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.768.967-.942 1.165-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52a1.025 1.025 0 0 0 .148-.446c.074-.297.037-.571-.018-.818-.056-.247-.67-1.614-.918-2.206-.242-.578-.487-.5-.67-.51-.173-.008-.373-.01-.573-.01-.2 0-.521.074-.794.372-.273.297-1.043 1.016-1.043 2.479 0 1.462 1.068 2.875 1.216 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.395 0 .002 5.392.002 12.047c0 2.076.527 4.103 1.532 5.874L0 24l6.24-1.638a11.756 11.756 0 0 0 5.81 1.53h.005c6.655 0 12.047-5.392 12.047-12.047 0-3.218-1.252-6.244-3.527-8.518"/></svg>
-                PEDIDOS POR WHATSAPP: <br> 615 111 0223
+        <div class="delivery-banner animate">
+            <h3>🛵 ¡ENVÍO GRATIS!</h3>
+            <p>En Colonia Paraíso 2 y sus alrededores también</p>
+            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">
+                📍 O pasa a recoger en: Col. Paraíso 2, poste 11 mano izquierda
             </a>
-            <div class="location-info">
-                <span>📍 Ubicación: Poste 11, Col. Paraíso 2</span>
-                <span>💵 Pago en Efectivo o Transferencia</span>
+        </div>
+
+    </div>
+
+    <button type="button" class="cart-btn" id="cartButton">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+    </button>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <button type="button" class="close-cart" id="closeCartBtn">✖</button>
+            <h3>Tu Pedido 🛍️</h3>
+            <div id="cartItemsList"></div>
+
+            <div id="deliverySection" class="delivery-options" style="display: none;">
+                <label>
+                    <input type="radio" name="deliveryType" value="recoger" checked id="radioRecoger">
+                    <span>📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda)</span>
+                </label>
+                <label>
+                    <input type="radio" name="deliveryType" value="domicilio" id="radioDomicilio">
+                    <span>🛵 Envío a domicilio GRATIS (Col. Paraíso 2 y alrededores)</span>
+                </label>
             </div>
-        </section>
 
-    </main>
+            <div class="cart-total" id="cartTotal">Total: $0</div>
+            <button type="button" class="btn-wa" id="checkoutBtn">
+                ✅ CONFIRMAR Y ENVIAR A WHATSAPP
+            </button>
+        </div>
+    </div>
 
-    <footer>
-        <p>© 2023 Antojitos Paraíso 2. Todos los derechos reservados.</p>
-    </footer>
+    <script>
+        (function() {
+            const themeToggleBtn = document.getElementById('themeToggle');
+            if (localStorage.getItem('theme') === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                if (themeToggleBtn) themeToggleBtn.innerText = '☀️';
+            }
 
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', function() {
+                    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+                        document.documentElement.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                        themeToggleBtn.innerText = '🌙';
+                    } else {
+                        document.documentElement.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                        themeToggleBtn.innerText = '☀️';
+                    }
+                });
+            }
+
+            let cart = [];
+
+            function addToCart(name, price) {
+                const numericPrice = Number(price) || 0;
+                const existing = cart.find(function(item) { return item.name === name; });
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({ name: name, price: numericPrice, qty: 1 });
+                }
+                updateCartUI();
+                if (navigator.vibrate) {
+                    navigator.vibrate(40);
+                }
+            }
+
+            function changeQty(index, change) {
+                if (!cart[index]) return;
+                cart[index].qty += change;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                updateCartUI();
+            }
+
+            function updateCartUI() {
+                const count = cart.reduce(function(total, item) { return total + item.qty; }, 0);
+                const countEl = document.getElementById('cartCount');
+                if (countEl) countEl.innerText = String(count);
+
+                const list = document.getElementById('cartItemsList');
+                const totalEl = document.getElementById('cartTotal');
+                const deliverySec = document.getElementById('deliverySection');
+                const checkoutBtn = document.getElementById('checkoutBtn');
+
+                if (!list || !totalEl || !deliverySec || !checkoutBtn) return;
+
+                list.innerHTML = '';
+                let total = 0;
+
+                if (cart.length === 0) {
+                    list.innerHTML = '<p style="text-align:center; color:#777;">Tu carrito está vacío. ¡Agrega algo rico!</p>';
+                    checkoutBtn.style.display = 'none';
+                    deliverySec.style.display = 'none';
+                    totalEl.textContent = 'Total: $0';
+                    return;
+                }
+
+                checkoutBtn.style.display = 'block';
+                deliverySec.style.display = 'block';
+
+                cart.forEach(function(item, index) {
+                    const subtotal = item.price * item.qty;
+                    total += subtotal;
+
+                    const row = document.createElement('div');
+                    row.className = 'cart-item';
+
+                    const nameSpan = document.createElement('span');
+                    nameSpan.className = 'cart-item-name';
+                    nameSpan.textContent = item.name;
+
+                    const controls = document.createElement('div');
+                    controls.className = 'cart-item-controls';
+
+                    const minusBtn = document.createElement('button');
+                    minusBtn.type = 'button';
+                    minusBtn.className = 'qty-btn';
+                    minusBtn.textContent = '-';
+                    minusBtn.addEventListener('click', function() { changeQty(index, -1); });
+
+                    const qtySpan = document.createElement('span');
+                    qtySpan.textContent = String(item.qty);
+
+                    const plusBtn = document.createElement('button');
+                    plusBtn.type = 'button';
+                    plusBtn.className = 'qty-btn';
+                    plusBtn.textContent = '+';
+                    plusBtn.addEventListener('click', function() { changeQty(index, 1); });
+
+                    const subSpan = document.createElement('span');
+                    subSpan.style.color = 'var(--rojo)';
+                    subSpan.style.minWidth = '52px';
+                    subSpan.style.textAlign = 'right';
+                    subSpan.textContent = '$' + subtotal;
+
+                    controls.appendChild(minusBtn);
+                    controls.appendChild(qtySpan);
+                    controls.appendChild(plusBtn);
+                    controls.appendChild(subSpan);
+
+                    row.appendChild(nameSpan);
+                    row.appendChild(controls);
+                    list.appendChild(row);
+                });
+
+                totalEl.textContent = 'Total: $' + total;
+            }
+
+            function renderProducts(products) {
+                const container = document.getElementById('productsList');
+                if (!container) return;
+                container.innerHTML = '';
+
+                products.forEach(function(prod) {
+                    const card = document.createElement('div');
+                    card.className = 'product-card animate' + (prod.disponible ? '' : ' is-sold-out');
+
+                    const tag = document.createElement('div');
+                    if (prod.disponible) {
+                        tag.className = 'tag ' + (prod.tipoEtiqueta || 'hot');
+                        tag.textContent = prod.etiqueta || 'DISPONIBLE';
+                    } else {
+                        tag.className = 'tag sold-out';
+                        tag.textContent = '🚫 AGOTADO';
+                    }
+                    card.appendChild(tag);
+
+                    const img = document.createElement('img');
+                    img.src = prod.imagen;
+                    img.alt = prod.nombre;
+                    img.className = 'product-img';
+                    card.appendChild(img);
+
+                    const info = document.createElement('div');
+                    info.className = 'product-info';
+
+                    const title = document.createElement('h3');
+                    title.textContent = prod.nombre;
+                    info.appendChild(title);
+
+                    const priceBox = document.createElement('div');
+                    priceBox.className = 'price-box';
+
+                    const priceSpan = document.createElement('span');
+                    priceSpan.className = 'price';
+                    priceSpan.textContent = prod.precioTexto;
+                    priceBox.appendChild(priceSpan);
+
+                    const descSpan = document.createElement('span');
+                    descSpan.className = 'product-desc';
+                    descSpan.textContent = prod.disponible ? prod.descripcion : 'Agotado por hoy';
+                    priceBox.appendChild(descSpan);
+
+                    info.appendChild(priceBox);
+
+                    if (prod.disponible && Array.isArray(prod.variantes) && prod.variantes.length > 0) {
+                        const group = document.createElement('div');
+                        group.className = prod.variantes.length > 1 ? 'button-group' : '';
+
+                        prod.variantes.forEach(function(v, vIdx) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn-small';
+                            btn.textContent = v.label;
+                            if (prod.variantes.length === 1) {
+                                btn.style.width = '100%';
+                            } else if (vIdx === 1) {
+                                btn.style.background = '#b71c1c';
+                            }
+                            btn.addEventListener('click', function() {
+                                addToCart(v.nombreCarrito, v.precio);
+                            });
+                            group.appendChild(btn);
+                        });
+
+                        info.appendChild(group);
+                    } else {
+                        const disBtn = document.createElement('button');
+                        disBtn.type = 'button';
+                        disBtn.className = 'btn-small disabled-btn';
+                        disBtn.style.width = '100%';
+                        disBtn.disabled = true;
+                        disBtn.textContent = '🚫 AGOTADO POR HOY';
+                        info.appendChild(disBtn);
+                    }
+
+                    card.appendChild(info);
+                    container.appendChild(card);
+                });
+            }
+
+            fetch('./menu.json?v=' + Date.now())
+                .then(function(res) {
+                    if (!res.ok) throw new Error('No se pudo cargar menu.json');
+                    return res.json();
+                })
+                .then(function(data) {
+                    renderProducts(data);
+                })
+                .catch(function() {
+                    const container = document.getElementById('productsList');
+                    if (container) {
+                        container.innerHTML = '<p style="text-align:center; padding:15px;">Cargando menú...</p>';
+                    }
+                });
+
+            const cartButton = document.getElementById('cartButton');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+            const cartModal = document.getElementById('cartModal');
+
+            function toggleCart() {
+                if (!cartModal) return;
+                cartModal.style.display = (cartModal.style.display === 'flex') ? 'none' : 'flex';
+            }
+
+            if (cartButton) cartButton.addEventListener('click', toggleCart);
+            if (closeCartBtn) closeCartBtn.addEventListener('click', toggleCart);
+            if (cartModal) {
+                cartModal.addEventListener('click', function(e) {
+                    if (e.target === cartModal) {
+                        cartModal.style.display = 'none';
+                    }
+                });
+            }
+
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', function() {
+                    if (cart.length === 0) return;
+
+                    const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+                    const deliveryText = (deliveryType === 'domicilio')
+                        ? '🛵 *Envío a domicilio GRATIS (Col. Paraíso 2 y alrededores)*'
+                        : '📍 *Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda*';
+
+                    let lines = [
+                        '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
+                        ''
+                    ];
+                    let total = 0;
+
+                    cart.forEach(function(item) {
+                        const subtotal = item.price * item.qty;
+                        lines.push('▪️ ' + item.qty + 'x ' + item.name + ' ($' + subtotal + ')');
+                        total += subtotal;
+                    });
+
+                    lines.push('');
+                    lines.push('*Total a pagar: $' + total + '*');
+                    lines.push(deliveryText);
+                    lines.push('');
+                    lines.push('¿Me confirman disponibilidad?');
+
+                    const phone = '526151110223';
+                    const encodedMessage = encodeURIComponent(lines.join('\n'));
+                    window.location.href = 'https://wa.me/' + phone + '?text=' + encodedMessage;
+                });
+            }
+
+            updateCartUI();
+        })();
+    </script>
 </body>
 </html>
