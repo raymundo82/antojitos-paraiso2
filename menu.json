@@ -2,86 +2,43 @@
   {
     "id": "champurrado",
     "nombre": "☕ Champurrado",
-    "precioTexto": "Vaso $25 • Litro $45",
-    "descripcion": "Espesito y calientito con chocolate y canela",
+    "precioTexto": "Vaso 12 oz $25 • Litro $45",
+    "descripcion": "Calientito y tradicional con chocolate y canela",
     "imagen": "champurrado.jpg",
     "etiqueta": "🔥 CALIENTITO",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso $25", "nombreCarrito": "Champurrado (Vaso)", "precio": 25 },
-      { "label": "🛒 Litro $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+      { "label": "🛒 Vaso 12 oz ($25)", "nombreCarrito": "Champurrado (Vaso 12 oz)", "precio": 25 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+    ]
+  },
+  {
+    "id": "atole-de-mazapan",
+    "nombre": "🥜 Atole de Mazapán",
+    "precioTexto": "Vaso 12 oz $25 • Litro $45",
+    "descripcion": "Sabor dulce y casero, recién hecho",
+    "imagen": "atole-mazapan.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 Vaso 12 oz ($25)", "nombreCarrito": "Atole de Mazapán (Vaso 12 oz)", "precio": 25 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Atole de Mazapán (Litro)", "precio": 45 }
     ]
   },
   {
     "id": "arroz-con-leche",
     "nombre": "🍚 Arroz con Leche",
-    "precioTexto": "Vaso $20 • Litro $40",
+    "precioTexto": "Vaso 12 oz $20 • Litro $40",
     "descripcion": "Cremoso, casero y recién hecho con canela",
     "imagen": "arroz-con-leche.jpg",
     "etiqueta": "🔥 CALIENTITO",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso $20", "nombreCarrito": "Arroz con Leche (Vaso)", "precio": 20 },
-      { "label": "🛒 Litro $40", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
+      { "label": "🛒 Vaso 12 oz ($20)", "nombreCarrito": "Arroz con Leche (Vaso 12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($40)", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
     ]
-  },
-  {
-    "id": "bunuelos-azucarados",
-    "nombre": "🥯 Buñuelos Azucarados",
-    "precioTexto": "$10 c/u",
-    "descripcion": "Recién hechos, crujientes y dulces con azúcar",
-    "imagen": "bunuelos.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 AGREGAR ($10 c/u)", "nombreCarrito": "Buñuelo Azucarado", "precio": 10 }
-    ]
-  },
-  {
-    "id": "tortillas",
-    "nombre": "🫓 Tortillas Hechas a Mano",
-    "precioTexto": "$3 c/u",
-    "descripcion": "Agotado por hoy",
-    "imagen": "tortillas.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "atole-de-avena",
-    "nombre": "🥣 Atole de Avena",
-    "precioTexto": "Vaso $20 • Litro $40",
-    "descripcion": "Agotado por hoy",
-    "imagen": "atole.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "tostadas-de-pollo",
-    "nombre": "🌮 Tostada de Frijol con Pollo",
-    "precioTexto": "$20 c/u",
-    "descripcion": "Agotado por hoy",
-    "imagen": "tostada-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
-  },
-  {
-    "id": "empanadas-de-pollo",
-    "nombre": "🥟 Empanadas de Pollo",
-    "precioTexto": "4 por $60",
-    "descripcion": "Agotado por hoy",
-    "imagen": "empanadas-pollo.jpg",
-    "etiqueta": "",
-    "tipoEtiqueta": "",
-    "disponible": false,
-    "variantes": []
   }
 ]
