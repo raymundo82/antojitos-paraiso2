@@ -14,31 +14,17 @@
     ]
   },
   {
-    "id": "atole-de-mazapan",
-    "nombre": "🥜 Atole de Mazapán",
-    "precioTexto": "Vaso 12 oz $25 • Litro $45",
-    "descripcion": "Sabor dulce y casero, recién hecho",
-    "imagen": "atole-mazapan.jpg",
+    "id": "atole-de-avena",
+    "nombre": "🥣 Atole de Avena",
+    "precioTexto": "Vaso 12 oz $20 • Litro $40",
+    "descripcion": "Cremoso, calientito y recién hecho con canela",
+    "imagen": "atole-avena.jpg",
     "etiqueta": "⭐ RECOMENDADO",
     "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso 12 oz ($25)", "nombreCarrito": "Atole de Mazapán (Vaso 12 oz)", "precio": 25 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Atole de Mazapán (Litro)", "precio": 45 }
-    ]
-  },
-  {
-    "id": "arroz-con-leche",
-    "nombre": "🍚 Arroz con Leche",
-    "precioTexto": "Vaso 12 oz $20 • Litro $40",
-    "descripcion": "Cremoso, casero y recién hecho con canela",
-    "imagen": "arroz-con-leche.jpg",
-    "etiqueta": "🔥 CALIENTITO",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 Vaso 12 oz ($20)", "nombreCarrito": "Arroz con Leche (Vaso 12 oz)", "precio": 20 },
-      { "label": "🛒 Litro ($40)", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
+      { "label": "🛒 Vaso 12 oz ($20)", "nombreCarrito": "Atole de Avena (Vaso 12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($40)", "nombreCarrito": "Atole de Avena (Litro)", "precio": 40 }
     ]
   }
 ]
