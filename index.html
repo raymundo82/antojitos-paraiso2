@@ -477,7 +477,7 @@
 
         <div class="hero-card animate">
             <h2>🔥 ¿SE TE ANTOJA ALGO CALIENTITO? 🔥</h2>
-            <div class="highlight">☕ Champurrado • 🥜 Atole de Mazapán • 🍚 Arroz con Leche</div>
+            <div class="highlight">☕ Champurrado • 🥣 Atole de Avena</div>
             <div style="font-size: 14px; font-weight: 900; color: #b71c1c; margin: 5px 0 12px 0;">
                 🛵 ¡ENVÍO A DOMICILIO GRATIS EN COL. PARAÍSO 2 Y SUS ALREDEDORES!
             </div>
@@ -778,7 +778,8 @@
                 checkoutBtn.addEventListener('click', function() {
                     if (cart.length === 0) return;
 
-                    const deliveryType = document.querySelector('input[name="deliveryType"]:checked').value;
+                    const checkedRadio = document.querySelector('input[name="deliveryType"]:checked');
+                    const deliveryType = checkedRadio ? checkedRadio.value : 'recoger';
                     const deliveryText = (deliveryType === 'domicilio')
                         ? '🛵 *Envío a domicilio GRATIS (Col. Paraíso 2 y alrededores)*'
                         : '📍 *Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda*';
