@@ -1,30 +1,19 @@
 [
   {
-    "id": "champurrado",
-    "nombre": "☕ Champurrado",
-    "precioTexto": "Vaso 12 oz $25 • Litro $45",
-    "descripcion": "Calientito y tradicional con chocolate y canela",
-    "imagen": "champurrado.jpg",
-    "etiqueta": "🔥 CALIENTITO",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 Vaso 12 oz ($25)", "nombreCarrito": "Champurrado (Vaso 12 oz)", "precio": 25 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
-    ]
-  },
-  {
-    "id": "atole-de-avena",
-    "nombre": "🥣 Atole de Avena",
-    "precioTexto": "Vaso 12 oz $20 • Litro $40",
-    "descripcion": "Cremoso, calientito y recién hecho con canela",
-    "imagen": "atole.jpg",
+    "id": "empanadas-de-camaron-con-queso",
+    "nombre": "🍤 Empanadas de Camarón con Queso Mozzarella",
+    "precioTexto": "$130 • Envío gratis",
+    "descripcion": "Acompañadas de ensalada, limón y salsa",
+    "imagen": "1000099548.jpg",
     "etiqueta": "⭐ RECOMENDADO",
     "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso 12 oz ($20)", "nombreCarrito": "Atole de Avena (Vaso 12 oz)", "precio": 20 },
-      { "label": "🛒 Litro ($40)", "nombreCarrito": "Atole de Avena (Litro)", "precio": 40 }
+      {
+        "label": "🛒 Orden ($130)",
+        "nombreCarrito": "Empanadas de Camarón con Queso Mozzarella",
+        "precio": 130
+      }
     ]
   }
 ]
