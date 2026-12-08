@@ -1,43 +1,70 @@
 [
   {
-    "id": "champurrado",
-    "nombre": "☕ Champurrado",
-    "precioTexto": "Vaso 12 oz $25 • Litro $45",
-    "descripcion": "Calientito y tradicional con sabor único",
-    "imagen": "champurrado.jpg",
-    "etiqueta": "🔥 CALIENTITO",
-    "tipoEtiqueta": "hot",
+    "id": "donas",
+    "nombre": "🍩 Donas",
+    "precioTexto": "$10 c/u",
+    "descripcion": "Calientitas y recién hechas • Envío gratis",
+    "imagen": "donas.jpg",
+    "etiqueta": "🔥 DESDE $10",
+    "tipoEtiqueta": "new",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso 12 oz ($25)", "nombreCarrito": "Champurrado (Vaso 12 oz)", "precio": 25 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+      { "label": "🛒 1 Dona ($10)", "nombreCarrito": "Dona (1 pieza)", "precio": 10 }
     ]
   },
   {
     "id": "avena",
     "nombre": "🥣 Avena",
-    "precioTexto": "Vaso 12 oz $20 • Litro $40",
-    "descripcion": "Cremosa, calientita y con sabor único",
+    "precioTexto": "12 oz $20 • Litro $45",
+    "descripcion": "Calientita y cremosa • Envío gratis",
     "imagen": "atole-avena.jpg",
     "etiqueta": "⭐ RECOMENDADO",
     "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Vaso 12 oz ($20)", "nombreCarrito": "Avena (Vaso 12 oz)", "precio": 20 },
-      { "label": "🛒 Litro ($40)", "nombreCarrito": "Avena (Litro)", "precio": 40 }
+      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Avena (Litro)", "precio": 45 }
+    ]
+  },
+  {
+    "id": "champurrado",
+    "nombre": "☕ Champurrado",
+    "precioTexto": "12 oz $25 • Litro $45",
+    "descripcion": "Tradicional y calientito • Envío gratis",
+    "imagen": "champurrado.jpg",
+    "etiqueta": "🔥 CALIENTITO",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($25)", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
     ]
   },
   {
     "id": "tamales-hoja-de-platano",
     "nombre": "🫔 Tamales en Hoja de Plátano",
-    "precioTexto": "$25 cada uno",
-    "descripcion": "Con hierba santa, calientitos y tradicionales",
+    "precioTexto": "$25 c/u",
+    "descripcion": "Con hierba santa, calientitos • Envío gratis",
     "imagen": "tamales-platano.jpg",
     "etiqueta": "🔥 TRADICIONAL",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
       { "label": "🛒 1 Tamal ($25)", "nombreCarrito": "Tamal en hoja de plátano con hierba santa", "precio": 25 }
+    ]
+  },
+  {
+    "id": "atole-blanco-de-maiz",
+    "nombre": "🥛 Atole Blanco de Maíz",
+    "precioTexto": "12 oz $30 • Litro $60",
+    "descripcion": "Tradicional de maíz, calientito • Envío gratis",
+    "imagen": "atole-blanco.jpg",
+    "etiqueta": "⭐ SELLO 2026",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($30)", "nombreCarrito": "Atole blanco de maíz (12 oz)", "precio": 30 },
+      { "label": "🛒 Litro ($60)", "nombreCarrito": "Atole blanco de maíz (Litro)", "precio": 60 }
     ]
   }
 ]
