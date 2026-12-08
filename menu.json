@@ -1,32 +1,5 @@
 [
   {
-    "id": "donas",
-    "nombre": "🍩 Donas",
-    "precioTexto": "$10 c/u",
-    "descripcion": "Calientitas y recién hechas • Envío gratis",
-    "imagen": "donas.jpg",
-    "etiqueta": "🔥 DESDE $10",
-    "tipoEtiqueta": "new",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 1 Dona ($10)", "nombreCarrito": "Dona (1 pieza)", "precio": 10 }
-    ]
-  },
-  {
-    "id": "avena",
-    "nombre": "🥣 Avena",
-    "precioTexto": "12 oz $20 • Litro $45",
-    "descripcion": "Calientita y cremosa • Envío gratis",
-    "imagen": "atole-avena.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Avena (Litro)", "precio": 45 }
-    ]
-  },
-  {
     "id": "champurrado",
     "nombre": "☕ Champurrado",
     "precioTexto": "12 oz $25 • Litro $45",
@@ -41,6 +14,20 @@
     ]
   },
   {
+    "id": "avena",
+    "nombre": "🥣 Avena",
+    "precioTexto": "12 oz $20 • Litro $45",
+    "descripcion": "Calientita y cremosa • Envío gratis",
+    "imagen": "atole.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Avena (Litro)", "precio": 45 }
+    ]
+  },
+  {
     "id": "tamales-hoja-de-platano",
     "nombre": "🫔 Tamales en Hoja de Plátano",
     "precioTexto": "$25 c/u",
@@ -51,6 +38,19 @@
     "disponible": true,
     "variantes": [
       { "label": "🛒 1 Tamal ($25)", "nombreCarrito": "Tamal en hoja de plátano con hierba santa", "precio": 25 }
+    ]
+  },
+  {
+    "id": "donas",
+    "nombre": "🍩 Donas",
+    "precioTexto": "$10 c/u",
+    "descripcion": "Calientitas y recién hechas • Envío gratis",
+    "imagen": "donas.jpg",
+    "etiqueta": "🔥 DESDE $10",
+    "tipoEtiqueta": "new",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 1 Dona ($10)", "nombreCarrito": "Dona (1 pieza)", "precio": 10 }
     ]
   },
   {
