@@ -1,15 +1,30 @@
 [
   {
-    "id": "pollo-asado",
-    "nombre": "🍗 Pollo Asado",
-    "precioTexto": "$100 • Envío gratis",
-    "descripcion": "Casero y recién hecho • Envío gratis",
-    "imagen": "pollo asado.jpg",
-    "etiqueta": "🔥 HOY",
+    "id": "champurrado",
+    "nombre": "☕ Champurrado",
+    "precioTexto": "12 oz $25 • Litro $45",
+    "descripcion": "Calientito y tradicional • Envío gratis",
+    "imagen": "champurrado.jpg",
+    "etiqueta": "🔥 CALIENTITO",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Pollo Asado ($100)", "nombreCarrito": "Pollo Asado", "precio": 100 }
+      { "label": "🛒 12 oz ($25)", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+    ]
+  },
+  {
+    "id": "avena",
+    "nombre": "🥣 Avena",
+    "precioTexto": "12 oz $20 • Litro $45",
+    "descripcion": "Calientita y cremosa • Envío gratis",
+    "imagen": "atole.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Avena (Litro)", "precio": 45 }
     ]
   }
 ]
