@@ -2,14 +2,14 @@
   {
     "id": "pozole-rojo-de-puerco",
     "nombre": "🍲 Pozole Rojo de Puerco",
-    "precioTexto": "$85 • Envío gratis",
+    "precioTexto": "Litro $100 • Envío gratis",
     "descripcion": "Casero, calientito y recién hecho • Envío gratis",
     "imagen": "pozole-rojo.jpg",
     "etiqueta": "🔥 HOY",
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Plato ($85)", "nombreCarrito": "Pozole Rojo de Puerco", "precio": 85 }
+      { "label": "🛒 Litro ($100)", "nombreCarrito": "Pozole Rojo de Puerco (Litro)", "precio": 100 }
     ]
   },
   {
