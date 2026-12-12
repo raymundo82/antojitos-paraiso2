@@ -1,7 +1,48 @@
 [
   {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado Frito",
+    "id": "champurrado",
+    "nombre": "☕ Champurrado",
+    "precioTexto": "12 oz $25 • Litro $45",
+    "descripcion": "Calientito y tradicional • Envío gratis",
+    "imagen": "champurrado.jpg",
+    "etiqueta": "🔥 CALIENTITO",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($25)", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+    ]
+  },
+  {
+    "id": "arroz-con-leche",
+    "nombre": "🍚 Arroz con Leche",
+    "precioTexto": "12 oz $20 • Litro $40",
+    "descripcion": "Cremoso, casero y recién hecho • Envío gratis",
+    "imagen": "arroz-con-leche.jpg",
+    "etiqueta": "⭐ RECOMENDADO",
+    "tipoEtiqueta": "rec",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Arroz con Leche (12 oz)", "precio": 20 },
+      { "label": "🛒 Litro ($40)", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
+    ]
+  },
+  {
+    "id": "tamales",
+    "nombre": "🫔 Tamales",
+    "precioTexto": "$25 c/u • Envío gratis",
+    "descripcion": "Calientitos, caseros y recién hechos • Envío gratis",
+    "imagen": "tamales-platano.jpg",
+    "etiqueta": "🔥 TRADICIONAL",
+    "tipoEtiqueta": "hot",
+    "disponible": true,
+    "variantes": [
+      { "label": "🛒 1 Tamal ($25)", "nombreCarrito": "Tamal", "precio": 25 }
+    ]
+  },
+  {
+    "id": "pescado",
+    "nombre": "🐟 Pescado",
     "precioTexto": "$90 • Envío gratis",
     "descripcion": "Fresco, dorado y recién hecho • Envío gratis",
     "imagen": "pescado-frito.jpg",
@@ -9,7 +50,7 @@
     "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 Orden ($90)", "nombreCarrito": "Pescado Frito", "precio": 90 }
+      { "label": "🛒 Orden ($90)", "nombreCarrito": "Pescado", "precio": 90 }
     ]
   }
 ]
