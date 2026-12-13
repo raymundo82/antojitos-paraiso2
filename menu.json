@@ -26,31 +26,5 @@
       { "label": "🛒 12 oz ($20)", "nombreCarrito": "Arroz con Leche (12 oz)", "precio": 20 },
       { "label": "🛒 Litro ($40)", "nombreCarrito": "Arroz con Leche (Litro)", "precio": 40 }
     ]
-  },
-  {
-    "id": "tamales",
-    "nombre": "🫔 Tamales",
-    "precioTexto": "$25 c/u • Envío gratis",
-    "descripcion": "Calientitos, caseros y recién hechos • Envío gratis",
-    "imagen": "tamales-platano.jpg",
-    "etiqueta": "🔥 TRADICIONAL",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 1 Tamal ($25)", "nombreCarrito": "Tamal", "precio": 25 }
-    ]
-  },
-  {
-    "id": "pescado",
-    "nombre": "🐟 Pescado",
-    "precioTexto": "$90 • Envío gratis",
-    "descripcion": "Fresco, dorado y recién hecho • Envío gratis",
-    "imagen": "pescado-frito.jpg",
-    "etiqueta": "🔥 HOY",
-    "tipoEtiqueta": "hot",
-    "disponible": true,
-    "variantes": [
-      { "label": "🛒 Orden ($90)", "nombreCarrito": "Pescado", "precio": 90 }
-    ]
   }
 ]
