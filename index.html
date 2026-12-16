@@ -43,7 +43,6 @@
             transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        /* Franja superior estilo live/flash */
         .flash-strip {
             background: linear-gradient(90deg, var(--brand-red) 0%, #ff5e3a 100%);
             color: #ffffff;
@@ -76,7 +75,6 @@
             padding: 14px;
         }
 
-        /* Cabecera limpia tipo tienda */
         .store-header {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -118,7 +116,6 @@
             place-items: center;
         }
 
-        /* Tarjeta de oferta / entrega */
         .promo-banner {
             background: linear-gradient(135deg, #161823 0%, #2a121a 100%);
             color: #ffffff;
@@ -188,7 +185,6 @@
             border-radius: 10px;
         }
 
-        /* Tarjetas de producto estilo catálogo vertical */
         .item-card {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -340,7 +336,6 @@
             cursor: not-allowed;
         }
 
-        /* Barra inferior fija tipo carrito de compras */
         .bottom-dock {
             position: fixed;
             left: 0;
@@ -408,7 +403,6 @@
             gap: 6px;
         }
 
-        /* Modal del carrito */
         .sheet-backdrop {
             position: fixed;
             inset: 0;
@@ -425,7 +419,7 @@
             max-width: 560px;
             border-radius: 22px 22px 0 0;
             padding: 20px;
-            max-height: 86vh;
+            max-height: 88vh;
             overflow-y: auto;
             position: relative;
         }
@@ -520,6 +514,59 @@
             accent-color: var(--brand-red);
         }
 
+        .loc-box {
+            margin-top: 12px;
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .btn-gps {
+            width: 100%;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            padding: 10px 12px;
+            background: var(--surface);
+            color: var(--ink);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-gps.attached {
+            border-color: #16a34a;
+            background: rgba(22, 163, 74, 0.12);
+            color: #15803d;
+        }
+
+        [data-theme="dark"] .btn-gps.attached {
+            color: #4ade80;
+        }
+
+        .loc-status {
+            margin-top: 6px;
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            word-break: break-word;
+        }
+
+        .address-input {
+            width: 100%;
+            margin-top: 8px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 13px;
+            font-family: inherit;
+            background: var(--surface);
+            color: var(--ink);
+        }
+
         .bag-total-line {
             display: flex;
             align-items: center;
@@ -578,7 +625,7 @@
                 <span class="pill-gold">Envío Gratis: Paraíso 2 y Campo 8</span>
                 <span class="pill-red">Otras zonas: $10</span>
             </div>
-            <h2 class="promo-title">Champurrado, Avena y Tamales calientitos</h2>
+            <h2 class="promo-title">Champurrado y Avena calientitos</h2>
             <p class="promo-sub">Arma tu pedido en segundos y envíalo directo por WhatsApp. También puedes pasar a recoger.</p>
             <div class="promo-actions">
                 <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="map-chip">
@@ -598,7 +645,7 @@
             </div>
             <div class="dock-actions">
                 <button type="button" class="btn-cart-open" id="openBagBtn">🛒 Ver pedido</button>
-                <a href="https://wa.me/526151110223?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
+                <a href="https://wa.me/526151110223?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20champurrado%20o%20avena" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
                     WhatsApp
                 </a>
             </div>
@@ -628,6 +675,15 @@
                     <input type="radio" name="zone" value="recoger">
                     <span>Paso a recoger — Poste 11 mano izq. ($0)</span>
                 </label>
+
+                <div class="loc-box" id="locBox">
+                    <span class="zone-label">Ubicación para entrega</span>
+                    <button type="button" class="btn-gps" id="gpsBtn">
+                        📍 Adjuntar mi ubicación actual (GPS)
+                    </button>
+                    <div class="loc-status" id="locStatus">Opcional: envía tu enlace de Maps o escribe tu calle y referencia.</div>
+                    <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Campo 8, casa azul)...">
+                </div>
             </div>
 
             <div class="bag-total-line">
@@ -664,6 +720,48 @@
             }
 
             let bag = [];
+            let gpsLink = '';
+
+            const gpsBtn = document.getElementById('gpsBtn');
+            const locStatus = document.getElementById('locStatus');
+            const addressInput = document.getElementById('addressInput');
+
+            function updateLocationBoxVisibility() {
+                const locBox = document.getElementById('locBox');
+                const selected = document.querySelector('input[name="zone"]:checked');
+                if (!locBox || !selected) return;
+                locBox.style.display = (selected.value === 'recoger') ? 'none' : 'block';
+            }
+
+            if (gpsBtn && locStatus) {
+                gpsBtn.addEventListener('click', function() {
+                    if (!navigator.geolocation) {
+                        locStatus.textContent = 'Tu dispositivo no permite GPS automático. Escribe tu calle o referencia abajo.';
+                        return;
+                    }
+                    gpsBtn.disabled = true;
+                    gpsBtn.textContent = '📡 Obteniendo ubicación...';
+                    locStatus.textContent = 'Permite el acceso a la ubicación en tu navegador...';
+
+                    navigator.geolocation.getCurrentPosition(
+                        function(pos) {
+                            const lat = pos.coords.latitude.toFixed(6);
+                            const lng = pos.coords.longitude.toFixed(6);
+                            gpsLink = 'https://maps.google.com/?q=' + lat + ',' + lng;
+                            gpsBtn.disabled = false;
+                            gpsBtn.classList.add('attached');
+                            gpsBtn.textContent = '✅ Ubicación GPS lista';
+                            locStatus.textContent = 'Enlace adjunto: ' + gpsLink;
+                        },
+                        function() {
+                            gpsBtn.disabled = false;
+                            gpsBtn.textContent = '📍 Reintentar ubicación GPS';
+                            locStatus.textContent = 'No se pudo leer el GPS. Puedes escribir tu dirección o referencia abajo.';
+                        },
+                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                    );
+                });
+            }
 
             function getFee() {
                 const selected = document.querySelector('input[name="zone"]:checked');
@@ -720,6 +818,7 @@
 
                 zoneBox.style.display = 'block';
                 sendBtn.style.display = 'block';
+                updateLocationBoxVisibility();
 
                 bag.forEach(function(item, idx) {
                     const row = document.createElement('div');
@@ -761,7 +860,10 @@
             }
 
             document.querySelectorAll('input[name="zone"]').forEach(function(r) {
-                r.addEventListener('change', renderBag);
+                r.addEventListener('change', function() {
+                    updateLocationBoxVisibility();
+                    renderBag();
+                });
             });
 
             function renderMenu(items) {
@@ -898,6 +1000,7 @@
 
                     const selected = document.querySelector('input[name="zone"]:checked');
                     const zoneVal = selected ? selected.value : 'gratis';
+                    const manualAddr = addressInput ? addressInput.value.trim() : '';
 
                     let deliveryNote = 'Entrega: Envío GRATIS (Col. Paraíso 2 y Campo 8)';
                     let fee = 0;
@@ -921,6 +1024,16 @@
                     const total = subtotal + fee;
                     lines.push('');
                     lines.push(deliveryNote);
+
+                    if (zoneVal !== 'recoger') {
+                        if (gpsLink) {
+                            lines.push('Ubicación GPS: ' + gpsLink);
+                        }
+                        if (manualAddr) {
+                            lines.push('Dirección / Referencia: ' + manualAddr);
+                        }
+                    }
+
                     lines.push('Total: $' + total);
 
                     const url = 'https://wa.me/526151110223?text=' + encodeURIComponent(lines.join('\n'));
