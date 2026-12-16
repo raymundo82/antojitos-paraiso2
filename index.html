@@ -3,839 +3,932 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Antojitos Paraíso 2 - ¡Pide Ya!</title>
+    <title>Antojitos Paraíso 2 — Menú Flash</title>
     <style>
         :root {
-            --bg-color: #f4f4f4;
-            --card-bg: #ffffff;
-            --text-main: #212121;
-            --text-sec: #555555;
-            --border-color: #eeeeee;
-            --hero-bg: #ffffff;
-            --rojo: #E53935;
-            --amarillo: #FFD54F;
-            --verde-wa: #25D366;
+            --bg-app: #f6f7f9;
+            --surface: #ffffff;
+            --surface-soft: #fff8f5;
+            --ink: #161823;
+            --ink-muted: #5c6270;
+            --line: #eceef2;
+            --brand-red: #fe2c55;
+            --brand-red-dark: #d91c43;
+            --brand-gold: #ffb800;
+            --brand-gold-soft: #fff4cc;
+            --wa-green: #25d366;
+            --shadow-card: 0 6px 20px rgba(22, 24, 35, 0.06);
         }
 
         [data-theme="dark"] {
-            --bg-color: #121212;
-            --card-bg: #1e1e1e;
-            --text-main: #f4f4f4;
-            --text-sec: #b3b3b3;
-            --border-color: #333333;
-            --hero-bg: #1e1e1e;
+            --bg-app: #0f1014;
+            --surface: #181a20;
+            --surface-soft: #22191d;
+            --ink: #f5f6f8;
+            --ink-muted: #9ea4b2;
+            --line: #292c36;
+            --brand-gold-soft: #332708;
+            --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
         }
+
+        * { box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: var(--bg-color);
             margin: 0;
-            padding: 0 0 145px 0;
-            color: var(--text-main);
-            transition: background-color 0.3s, color 0.3s;
+            padding: 0 0 105px 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-app);
+            color: var(--ink);
             -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate { animation: fadeInUp 0.45s ease-out forwards; }
-
-        .theme-toggle {
-            position: fixed;
-            top: 15px;
-            right: 15px;
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            color: var(--text-main);
-            font-size: 22px;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
+        /* Franja superior estilo live/flash */
+        .flash-strip {
+            background: linear-gradient(90deg, var(--brand-red) 0%, #ff5e3a 100%);
+            color: #ffffff;
+            padding: 9px 14px;
+            font-size: 12.5px;
+            font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-            touch-action: manipulation;
-        }
-
-        .top-bar {
-            background: var(--rojo);
-            color: white;
-            text-align: center;
-            padding: 10px;
-            font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 0.6px;
-            text-transform: uppercase;
-        }
-
-        .header {
-            text-align: center;
-            padding: 20px;
-            background: var(--card-bg);
-            border-bottom: 3px solid var(--rojo);
-            transition: background-color 0.3s;
-        }
-        .header h1 {
-            color: var(--rojo);
-            margin: 0;
-            font-size: 26px;
-            font-weight: 900;
-            text-transform: uppercase;
-        }
-        .header p {
-            margin: 5px 0 0 0;
-            font-size: 14px;
-            color: var(--text-sec);
-            font-weight: bold;
-        }
-
-        .container { max-width: 600px; margin: 0 auto; padding: 15px; }
-
-        .hero-card {
-            background: var(--hero-bg);
-            border-radius: 15px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
-            border: 2px solid var(--amarillo);
-            position: relative;
-            overflow: hidden;
-            transition: background-color 0.3s;
-        }
-        .hero-card::before {
-            content: "🟢 ¡YA ESTAMOS VENDIENDO! 🔥";
-            position: absolute;
+            gap: 8px;
+            letter-spacing: 0.2px;
+            position: sticky;
             top: 0;
-            left: 0;
-            right: 0;
-            background: var(--amarillo);
-            color: var(--rojo);
-            font-weight: 900;
-            font-size: 13px;
-            padding: 5px;
-            pointer-events: none;
-        }
-        .hero-card h2 {
-            margin: 25px 0 10px 0;
-            font-size: 23px;
-            color: var(--text-main);
-            text-transform: uppercase;
-        }
-        .hero-card .highlight {
-            color: #b71c1c;
-            font-size: 14px;
-            font-weight: 900;
-            margin-bottom: 8px;
-            background: #ffebee;
-            padding: 7px 12px;
-            border-radius: 8px;
-            display: inline-block;
-            line-height: 1.4;
-        }
-        [data-theme="dark"] .hero-card .highlight {
-            color: #ff8a80;
-            background: #3b1717;
-        }
-        .hero-card .location {
-            font-size: 13px;
-            color: #1b5e20;
-            font-weight: bold;
-            background: #e8f5e9;
-            margin-bottom: 15px;
-            padding: 10px;
-            border-radius: 8px;
-            display: block;
-            text-decoration: none;
+            z-index: 900;
+            box-shadow: 0 2px 10px rgba(254, 44, 85, 0.25);
         }
 
-        .btn-wa {
-            display: block;
-            width: 100%;
-            border: none;
-            cursor: pointer;
-            background-color: var(--verde-wa);
-            color: white;
-            text-decoration: none;
-            padding: 16px;
-            border-radius: 10px;
-            font-weight: 900;
-            font-size: 17px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.35);
-            text-transform: uppercase;
-            box-sizing: border-box;
-            touch-action: manipulation;
-        }
-        .btn-wa span {
-            display: block;
-            font-size: 12px;
-            font-weight: normal;
-            margin-top: 5px;
-            text-transform: none;
-        }
-
-        .trust-badge {
-            margin-top: 15px;
-            font-size: 12px;
-            color: var(--text-sec);
-            font-weight: bold;
-            background: var(--border-color);
-            display: inline-block;
-            padding: 5px 10px;
-            border-radius: 20px;
-        }
-
-        .tag {
-            position: absolute;
-            top: 10px;
-            left: 0;
-            background: var(--rojo);
-            color: white;
-            padding: 5px 12px 5px 8px;
-            font-size: 12px;
-            font-weight: bold;
-            border-radius: 0 5px 5px 0;
-            box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
-            z-index: 10;
-            pointer-events: none;
-        }
-        .tag.hot { background: #FF5722; }
-        .tag.rec { background: #2E7D32; }
-        .tag.new { background: #1565C0; }
-        .tag.sold-out { background: #757575; }
-
-        .product-card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
-            border: 1px solid var(--border-color);
-            position: relative;
-            overflow: hidden;
-        }
-        .product-card.is-sold-out { opacity: 0.65; }
-        .product-card.is-sold-out .product-img { filter: grayscale(70%) contrast(90%); }
-        .product-card.is-sold-out .price { color: #757575; }
-
-        .product-img {
-            width: 130px;
-            height: 130px;
-            object-fit: cover;
-            border-right: 3px solid var(--amarillo);
-            background: #fff8e1;
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ffd60a;
+            box-shadow: 0 0 0 3px rgba(255, 214, 10, 0.35);
             flex-shrink: 0;
         }
-        .product-info { padding: 12px 15px; flex: 1; position: relative; z-index: 2; }
-        .product-info h3 {
-            margin: 0 0 5px 0;
-            font-size: 16px;
-            color: var(--text-main);
-            text-transform: uppercase;
-            font-weight: 800;
-        }
-        .product-info .price-box { margin-bottom: 8px; }
-        .product-info .price {
-            color: var(--rojo);
-            font-size: 20px;
-            font-weight: 900;
-            display: inline-block;
-        }
-        .product-desc {
-            font-size: 13px;
-            color: var(--text-sec);
-            font-weight: bold;
-            display: block;
-            margin-top: 3px;
+
+        .container {
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 14px;
         }
 
-        .button-group { display: flex; gap: 8px; margin-top: 6px; }
-
-        .btn-small {
-            background: var(--rojo);
-            color: white;
-            text-decoration: none;
-            padding: 12px 8px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: bold;
-            text-align: center;
-            text-transform: uppercase;
-            border: none;
-            cursor: pointer;
-            flex: 1;
-            transition: transform 0.1s;
-            touch-action: manipulation;
+        /* Cabecera limpia tipo tienda */
+        .store-header {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 16px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
         }
-        .btn-small:active { transform: scale(0.96); }
-        .btn-small.disabled-btn { background: #9e9e9e; cursor: not-allowed; }
 
-        .delivery-banner {
-            background: var(--amarillo);
-            border: 3px dashed var(--rojo);
-            border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
-            text-align: center;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
-        }
-        .delivery-banner h3 {
+        .store-brand h1 {
             margin: 0;
-            color: var(--rojo);
             font-size: 20px;
             font-weight: 900;
+            letter-spacing: -0.3px;
+        }
+
+        .store-brand p {
+            margin: 4px 0 0 0;
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            background: var(--bg-app);
+            color: var(--ink);
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+        }
+
+        /* Tarjeta de oferta / entrega */
+        .promo-banner {
+            background: linear-gradient(135deg, #161823 0%, #2a121a 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow-card);
+            border: 1px solid rgba(255, 184, 0, 0.35);
+        }
+
+        .promo-top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .pill-gold {
+            background: var(--brand-gold);
+            color: #161823;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 4px 9px;
+            border-radius: 999px;
             text-transform: uppercase;
         }
-        .delivery-banner p {
-            margin: 5px 0;
-            font-size: 15px;
-            font-weight: bold;
-            color: #212121;
-        }
-        .delivery-banner .address {
-            font-size: 13px;
-            color: #444;
-            font-weight: bold;
-            margin-top: 10px;
-            background: rgba(255,255,255,0.85);
-            padding: 8px;
-            border-radius: 5px;
-            display: block;
-            text-decoration: none;
+
+        .pill-red {
+            background: var(--brand-red);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 999px;
         }
 
-        .cart-btn {
-            position: fixed;
-            bottom: 85px;
-            right: 20px;
-            background: var(--rojo);
-            color: white;
-            border: none;
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            font-size: 26px;
-            box-shadow: 0 5px 15px rgba(229, 57, 53, 0.5);
-            z-index: 1001;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            transition: transform 0.2s;
-            touch-action: manipulation;
-        }
-        .cart-btn:active { transform: scale(0.92); }
-        .cart-count {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            background: var(--amarillo);
-            color: var(--rojo);
-            font-size: 15px;
+        .promo-title {
+            margin: 0 0 6px 0;
+            font-size: 18px;
             font-weight: 900;
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border: 2px solid white;
-            pointer-events: none;
+            line-height: 1.25;
         }
 
-        .cart-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
+        .promo-sub {
+            margin: 0 0 12px 0;
+            font-size: 13px;
+            color: #e4e6eb;
+            line-height: 1.4;
+        }
+
+        .promo-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .map-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 8px 12px;
+            border-radius: 10px;
+        }
+
+        /* Tarjetas de producto estilo catálogo vertical */
+        .item-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            gap: 12px;
+            align-items: stretch;
+            position: relative;
+        }
+
+        .item-card.sold-out {
+            opacity: 0.6;
+        }
+
+        .thumb-wrap {
+            position: relative;
+            width: 112px;
+            min-height: 112px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--brand-gold-soft);
+            flex-shrink: 0;
+        }
+
+        .thumb-wrap img {
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.7);
+            object-fit: cover;
+            display: block;
+        }
+
+        .item-card.sold-out .thumb-wrap img {
+            filter: grayscale(85%);
+        }
+
+        .thumb-tag {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: var(--brand-red);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 900;
+            padding: 3px 7px;
+            border-radius: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .item-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-width: 0;
+        }
+
+        .item-title-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .item-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            line-height: 1.25;
+        }
+
+        .item-chip {
+            font-size: 10.5px;
+            font-weight: 800;
+            background: var(--brand-gold-soft);
+            color: #9c6b00;
+            padding: 3px 7px;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        [data-theme="dark"] .item-chip {
+            color: var(--brand-gold);
+        }
+
+        .item-desc {
+            margin: 5px 0 8px 0;
+            font-size: 12.5px;
+            color: var(--ink-muted);
+            line-height: 1.35;
+        }
+
+        .price-line {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .price-main {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--brand-red);
+        }
+
+        .price-alt {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--ink-muted);
+        }
+
+        .var-btns {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .btn-add {
+            flex: 1;
+            min-width: 105px;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            background: var(--brand-red);
+            color: #ffffff;
+            transition: transform 0.08s ease, background-color 0.2s ease;
+        }
+
+        .btn-add:active {
+            transform: scale(0.97);
+        }
+
+        .btn-add.secondary {
+            background: #161823;
+            color: #ffffff;
+        }
+
+        [data-theme="dark"] .btn-add.secondary {
+            background: #2c303d;
+        }
+
+        .btn-add:disabled {
+            background: #9aa0ad;
+            cursor: not-allowed;
+        }
+
+        /* Barra inferior fija tipo carrito de compras */
+        .bottom-dock {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--surface);
+            border-top: 1px solid var(--line);
+            padding: 10px 14px;
+            z-index: 950;
+            box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .dock-inner {
+            max-width: 560px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .dock-summary {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dock-count {
+            font-size: 11.5px;
+            color: var(--ink-muted);
+            font-weight: 700;
+        }
+
+        .dock-total {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--ink);
+        }
+
+        .dock-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-cart-open {
+            border: 1px solid var(--line);
+            background: var(--bg-app);
+            color: var(--ink);
+            border-radius: 12px;
+            padding: 11px 13px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-wa-direct {
+            background: var(--wa-green);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            padding: 11px 14px;
+            font-size: 13px;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Modal del carrito */
+        .sheet-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
             z-index: 2000;
             display: none;
-            justify-content: center;
             align-items: flex-end;
+            justify-content: center;
         }
-        .cart-content {
-            background: var(--card-bg);
+
+        .sheet-panel {
+            background: var(--surface);
             width: 100%;
-            max-width: 600px;
-            border-radius: 20px 20px 0 0;
+            max-width: 560px;
+            border-radius: 22px 22px 0 0;
             padding: 20px;
-            box-sizing: border-box;
-            max-height: 85vh;
+            max-height: 86vh;
             overflow-y: auto;
             position: relative;
         }
-        .cart-content h3 {
-            margin-top: 0;
-            color: var(--rojo);
-            text-align: center;
-            font-size: 22px;
-            text-transform: uppercase;
-        }
-        .cart-item {
+
+        .sheet-head {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid var(--border-color);
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .sheet-head h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .sheet-close {
+            border: none;
+            background: var(--bg-app);
+            color: var(--ink);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .bag-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
             padding: 10px 0;
-            color: var(--text-main);
-            font-weight: bold;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .bag-name {
+            flex: 1;
+            font-size: 13.5px;
+            font-weight: 700;
+        }
+
+        .bag-steppers {
+            display: flex;
+            align-items: center;
             gap: 8px;
         }
-        .cart-item-name { flex: 1; font-size: 14px; }
-        .cart-item-controls { display: flex; align-items: center; gap: 8px; }
-        .qty-btn {
-            background: var(--border-color);
-            color: var(--text-main);
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            font-size: 18px;
+
+        .step-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: var(--bg-app);
+            color: var(--ink);
+            font-size: 16px;
+            font-weight: 800;
             cursor: pointer;
-            touch-action: manipulation;
-        }
-        .cart-total {
-            text-align: right;
-            font-size: 20px;
-            font-weight: 900;
-            margin: 15px 0;
-            color: var(--rojo);
-        }
-        .close-cart {
-            position: absolute;
-            top: 15px;
-            right: 15px;
-            background: transparent;
-            border: none;
-            font-size: 24px;
-            color: var(--text-main);
-            cursor: pointer;
-            touch-action: manipulation;
         }
 
-        .delivery-options {
-            background: var(--border-color);
-            padding: 15px;
-            border-radius: 12px;
-            margin-top: 15px;
-            text-align: left;
-            border: 1px solid var(--rojo);
+        .zone-box {
+            margin-top: 14px;
+            background: var(--bg-app);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px;
         }
-        .delivery-options label {
+
+        .zone-label {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--ink-muted);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .zone-option {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: bold;
-            margin-bottom: 12px;
-            cursor: pointer;
-            font-size: 14px;
-            color: var(--text-main);
-            padding: 4px 0;
-        }
-        .delivery-options label:last-child {
-            margin-bottom: 0;
-        }
-        .delivery-options input[type="radio"] {
-            width: 18px;
-            height: 18px;
-            accent-color: var(--rojo);
+            gap: 9px;
+            padding: 7px 0;
+            font-size: 13px;
+            font-weight: 700;
             cursor: pointer;
         }
 
-        @media (max-width: 400px) {
-            .product-card { flex-direction: column; align-items: stretch; }
-            .product-img {
-                width: 100%;
-                height: 180px;
-                border-right: none;
-                border-bottom: 3px solid var(--amarillo);
+        .zone-option input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--brand-red);
+        }
+
+        .bag-total-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 16px 0 12px 0;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .bag-total-val {
+            color: var(--brand-red);
+            font-size: 21px;
+        }
+
+        .btn-send-wa {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            background: var(--wa-green);
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        @media (max-width: 380px) {
+            .thumb-wrap {
+                width: 96px;
+                min-height: 96px;
             }
-            .product-info { text-align: center; }
+            .item-title {
+                font-size: 15px;
+            }
         }
     </style>
 </head>
 <body>
 
-    <button type="button" class="theme-toggle" id="themeToggle">🌙</button>
-
-    <div class="top-bar">🔥 ENVÍO $10 • ¡GRATIS EN COL. PARAÍSO 2 Y CAMPO 8! ⚡</div>
-
-    <div class="header">
-        <h1>☕ Antojitos Paraíso 2</h1>
-        <p>⭐ Sabor 100% Casero • Recién Hecho ⭐</p>
+    <div class="flash-strip">
+        <span class="live-dot"></span>
+        <span>ENVÍO GRATIS EN PARAÍSO 2 Y CAMPO 8 • $10 OTRAS ZONAS</span>
     </div>
 
-    <div class="container" id="menuContainer">
-
-        <div class="hero-card animate">
-            <h2>🔥 ¿SE TE ANTOJA ALGO CALIENTITO? 🔥</h2>
-            <div class="highlight">☕ Champurrado • 🥣 Avena • 🫔 Tamales</div>
-            <div style="font-size: 14px; font-weight: 900; color: #b71c1c; margin: 5px 0 12px 0;">
-                🛵 ENVÍO $10 • ¡GRATIS EN COL. PARAÍSO 2 Y CAMPO 8!
+    <div class="container">
+        <header class="store-header">
+            <div class="store-brand">
+                <h1>Antojitos Paraíso 2</h1>
+                <p>Recién hecho • Efectivo o transferencia</p>
             </div>
+            <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
+        </header>
 
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="location">
-                📍 Ubicación / Punto de recogida: Col. Paraíso 2, poste 11 mano izquierda
-                <span style="display: block; font-size: 12px; color: #2e7d32; margin-top: 5px; font-weight: normal;">Toca aquí para ver ruta en el mapa</span>
-            </a>
+        <section class="promo-banner">
+            <div class="promo-top">
+                <span class="pill-gold">Envío Gratis: Paraíso 2 y Campo 8</span>
+                <span class="pill-red">Otras zonas: $10</span>
+            </div>
+            <h2 class="promo-title">Champurrado, Avena y Tamales calientitos</h2>
+            <p class="promo-sub">Arma tu pedido en segundos y envíalo directo por WhatsApp. También puedes pasar a recoger.</p>
+            <div class="promo-actions">
+                <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="map-chip">
+                    📍 Col. Paraíso 2, poste 11 mano izq.
+                </a>
+            </div>
+        </section>
 
-            <a href="https://wa.me/526151110223?text=Hola%2C%20ya%20vi%20el%20men%C3%BA%20y%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener noreferrer" class="btn-wa">
-                📱 ORDENAR POR WHATSAPP
-                <span>615 111 0223</span>
-            </a>
-            <div class="trust-badge">✅ Pago en efectivo o transferencia • ¡Haz tu pedido con tiempo!</div>
-        </div>
-
-        <div id="productsList"></div>
-
-        <div class="delivery-banner animate">
-            <h3>🛵 ENVÍO $10 • ¡GRATIS EN PARAÍSO 2 Y CAMPO 8!</h3>
-            <p>Envío gratis en Col. Paraíso 2 y Campo 8 • $10 en otras zonas</p>
-            <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="address">
-                📍 O pasa a recoger en: Col. Paraíso 2, poste 11 mano izquierda
-            </a>
-        </div>
-
+        <main id="menuGrid"></main>
     </div>
 
-    <button type="button" class="cart-btn" id="cartButton">
-        🛒
-        <span class="cart-count" id="cartCount">0</span>
-    </button>
+    <div class="bottom-dock">
+        <div class="dock-inner">
+            <div class="dock-summary">
+                <span class="dock-count" id="dockCount">0 productos</span>
+                <span class="dock-total" id="dockTotal">$0</span>
+            </div>
+            <div class="dock-actions">
+                <button type="button" class="btn-cart-open" id="openBagBtn">🛒 Ver pedido</button>
+                <a href="https://wa.me/526151110223?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
 
-    <div class="cart-modal" id="cartModal">
-        <div class="cart-content">
-            <button type="button" class="close-cart" id="closeCartBtn">✖</button>
-            <h3>Tu Pedido 🛍️</h3>
-            <div id="cartItemsList"></div>
+    <div class="sheet-backdrop" id="bagSheet">
+        <div class="sheet-panel">
+            <div class="sheet-head">
+                <h2>Tu carrito</h2>
+                <button type="button" class="sheet-close" id="closeBagBtn">✕</button>
+            </div>
 
-            <div id="deliverySection" class="delivery-options" style="display: none;">
-                <label>
-                    <input type="radio" name="deliveryType" value="recoger" checked id="radioRecoger">
-                    <span>📍 Paso a recoger (Col. Paraíso 2, poste 11 mano izquierda) — $0</span>
+            <div id="bagItems"></div>
+
+            <div class="zone-box" id="zoneBox" style="display: none;">
+                <span class="zone-label">Entrega o recogida</span>
+                <label class="zone-option">
+                    <input type="radio" name="zone" value="gratis" checked>
+                    <span>Envío GRATIS — Col. Paraíso 2 y Campo 8 ($0)</span>
                 </label>
-                <label>
-                    <input type="radio" name="deliveryType" value="gratis" id="radioGratis">
-                    <span>🛵 Envío a domicilio GRATIS (Col. Paraíso 2 y Campo 8) — $0</span>
+                <label class="zone-option">
+                    <input type="radio" name="zone" value="otra">
+                    <span>Envío a domicilio — Otras zonas (+$10)</span>
                 </label>
-                <label>
-                    <input type="radio" name="deliveryType" value="otra_zona" id="radioOtraZona">
-                    <span>🛵 Envío a domicilio (otras zonas) — +$10</span>
+                <label class="zone-option">
+                    <input type="radio" name="zone" value="recoger">
+                    <span>Paso a recoger — Poste 11 mano izq. ($0)</span>
                 </label>
             </div>
 
-            <div class="cart-total" id="cartTotal">Total: $0</div>
-            <button type="button" class="btn-wa" id="checkoutBtn">
-                ✅ CONFIRMAR Y ENVIAR A WHATSAPP
+            <div class="bag-total-line">
+                <span>Total a pagar</span>
+                <span class="bag-total-val" id="bagTotal">$0</span>
+            </div>
+
+            <button type="button" class="btn-send-wa" id="sendOrderBtn">
+                Enviar pedido por WhatsApp
             </button>
         </div>
     </div>
 
     <script>
         (function() {
-            const themeToggleBtn = document.getElementById('themeToggle');
-            if (localStorage.getItem('theme') === 'dark') {
+            const themeBtn = document.getElementById('themeBtn');
+            if (localStorage.getItem('ap2_theme') === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
-                if (themeToggleBtn) themeToggleBtn.innerText = '☀️';
+                if (themeBtn) themeBtn.textContent = '☀️';
             }
-
-            if (themeToggleBtn) {
-                themeToggleBtn.addEventListener('click', function() {
-                    if (document.documentElement.getAttribute('data-theme') === 'dark') {
+            if (themeBtn) {
+                themeBtn.addEventListener('click', function() {
+                    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                    if (isDark) {
                         document.documentElement.removeAttribute('data-theme');
-                        localStorage.setItem('theme', 'light');
-                        themeToggleBtn.innerText = '🌙';
+                        localStorage.setItem('ap2_theme', 'light');
+                        themeBtn.textContent = '🌙';
                     } else {
                         document.documentElement.setAttribute('data-theme', 'dark');
-                        localStorage.setItem('theme', 'dark');
-                        themeToggleBtn.innerText = '☀️';
+                        localStorage.setItem('ap2_theme', 'dark');
+                        themeBtn.textContent = '☀️';
                     }
                 });
             }
 
-            let cart = [];
+            let bag = [];
 
-            function getDeliveryFee() {
-                const checkedRadio = document.querySelector('input[name="deliveryType"]:checked');
-                return (checkedRadio && checkedRadio.value === 'otra_zona') ? 10 : 0;
+            function getFee() {
+                const selected = document.querySelector('input[name="zone"]:checked');
+                return (selected && selected.value === 'otra') ? 10 : 0;
             }
 
-            function addToCart(name, price) {
-                const numericPrice = Number(price) || 0;
-                const existing = cart.find(function(item) { return item.name === name; });
-                if (existing) {
-                    existing.qty += 1;
+            function addItem(name, price) {
+                const numPrice = Number(price) || 0;
+                const found = bag.find(function(i) { return i.name === name; });
+                if (found) {
+                    found.qty += 1;
                 } else {
-                    cart.push({ name: name, price: numericPrice, qty: 1 });
+                    bag.push({ name: name, price: numPrice, qty: 1 });
                 }
-                updateCartUI();
-                if (navigator.vibrate) {
-                    navigator.vibrate(40);
-                }
+                if (navigator.vibrate) navigator.vibrate(35);
+                renderBag();
             }
 
-            function changeQty(index, change) {
-                if (!cart[index]) return;
-                cart[index].qty += change;
-                if (cart[index].qty <= 0) {
-                    cart.splice(index, 1);
-                }
-                updateCartUI();
+            function stepItem(idx, delta) {
+                if (!bag[idx]) return;
+                bag[idx].qty += delta;
+                if (bag[idx].qty <= 0) bag.splice(idx, 1);
+                renderBag();
             }
 
-            function updateCartUI() {
-                const count = cart.reduce(function(total, item) { return total + item.qty; }, 0);
-                const countEl = document.getElementById('cartCount');
-                if (countEl) countEl.innerText = String(count);
+            function renderBag() {
+                const totalUnits = bag.reduce(function(acc, i) { return acc + i.qty; }, 0);
+                let subtotal = 0;
+                bag.forEach(function(i) { subtotal += i.price * i.qty; });
 
-                const list = document.getElementById('cartItemsList');
-                const totalEl = document.getElementById('cartTotal');
-                const deliverySec = document.getElementById('deliverySection');
-                const checkoutBtn = document.getElementById('checkoutBtn');
+                const fee = bag.length > 0 ? getFee() : 0;
+                const grandTotal = subtotal + fee;
 
-                if (!list || !totalEl || !deliverySec || !checkoutBtn) return;
+                const dockCount = document.getElementById('dockCount');
+                const dockTotal = document.getElementById('dockTotal');
+                const bagItems = document.getElementById('bagItems');
+                const bagTotal = document.getElementById('bagTotal');
+                const zoneBox = document.getElementById('zoneBox');
+                const sendBtn = document.getElementById('sendOrderBtn');
 
-                list.innerHTML = '';
-                let subtotalProductos = 0;
+                if (dockCount) dockCount.textContent = totalUnits + (totalUnits === 1 ? ' producto' : ' productos');
+                if (dockTotal) dockTotal.textContent = '$' + grandTotal;
+                if (bagTotal) bagTotal.textContent = '$' + grandTotal;
 
-                if (cart.length === 0) {
-                    list.innerHTML = '<p style="text-align:center; color:#777;">Tu carrito está vacío. ¡Agrega algo rico!</p>';
-                    checkoutBtn.style.display = 'none';
-                    deliverySec.style.display = 'none';
-                    totalEl.textContent = 'Total: $0';
+                if (!bagItems || !zoneBox || !sendBtn) return;
+                bagItems.innerHTML = '';
+
+                if (bag.length === 0) {
+                    bagItems.innerHTML = '<p style="text-align:center; color:var(--ink-muted); padding:16px 0;">Aún no agregas nada a tu carrito.</p>';
+                    zoneBox.style.display = 'none';
+                    sendBtn.style.display = 'none';
                     return;
                 }
 
-                checkoutBtn.style.display = 'block';
-                deliverySec.style.display = 'block';
+                zoneBox.style.display = 'block';
+                sendBtn.style.display = 'block';
 
-                cart.forEach(function(item, index) {
-                    const subtotal = item.price * item.qty;
-                    subtotalProductos += subtotal;
-
+                bag.forEach(function(item, idx) {
                     const row = document.createElement('div');
-                    row.className = 'cart-item';
+                    row.className = 'bag-row';
 
-                    const nameSpan = document.createElement('span');
-                    nameSpan.className = 'cart-item-name';
-                    nameSpan.textContent = item.name;
+                    const nameEl = document.createElement('span');
+                    nameEl.className = 'bag-name';
+                    nameEl.textContent = item.name + ' · $' + (item.price * item.qty);
 
-                    const controls = document.createElement('div');
-                    controls.className = 'cart-item-controls';
+                    const steppers = document.createElement('div');
+                    steppers.className = 'bag-steppers';
 
-                    const minusBtn = document.createElement('button');
-                    minusBtn.type = 'button';
-                    minusBtn.className = 'qty-btn';
-                    minusBtn.textContent = '-';
-                    minusBtn.addEventListener('click', function() { changeQty(index, -1); });
+                    const minus = document.createElement('button');
+                    minus.type = 'button';
+                    minus.className = 'step-btn';
+                    minus.textContent = '−';
+                    minus.addEventListener('click', function() { stepItem(idx, -1); });
 
-                    const qtySpan = document.createElement('span');
-                    qtySpan.textContent = String(item.qty);
+                    const qtyEl = document.createElement('span');
+                    qtyEl.style.fontWeight = '800';
+                    qtyEl.style.minWidth = '18px';
+                    qtyEl.style.textAlign = 'center';
+                    qtyEl.textContent = String(item.qty);
 
-                    const plusBtn = document.createElement('button');
-                    plusBtn.type = 'button';
-                    plusBtn.className = 'qty-btn';
-                    plusBtn.textContent = '+';
-                    plusBtn.addEventListener('click', function() { changeQty(index, 1); });
+                    const plus = document.createElement('button');
+                    plus.type = 'button';
+                    plus.className = 'step-btn';
+                    plus.textContent = '+';
+                    plus.addEventListener('click', function() { stepItem(idx, 1); });
 
-                    const subSpan = document.createElement('span');
-                    subSpan.style.color = 'var(--rojo)';
-                    subSpan.style.minWidth = '52px';
-                    subSpan.style.textAlign = 'right';
-                    subSpan.textContent = '$' + subtotal;
+                    steppers.appendChild(minus);
+                    steppers.appendChild(qtyEl);
+                    steppers.appendChild(plus);
 
-                    controls.appendChild(minusBtn);
-                    controls.appendChild(qtySpan);
-                    controls.appendChild(plusBtn);
-                    controls.appendChild(subSpan);
-
-                    row.appendChild(nameSpan);
-                    row.appendChild(controls);
-                    list.appendChild(row);
+                    row.appendChild(nameEl);
+                    row.appendChild(steppers);
+                    bagItems.appendChild(row);
                 });
-
-                const fee = getDeliveryFee();
-                const totalFinal = subtotalProductos + fee;
-                totalEl.textContent = fee > 0
-                    ? 'Total: $' + totalFinal + ' (incluye $10 envío)'
-                    : 'Total: $' + totalFinal;
             }
 
-            document.querySelectorAll('input[name="deliveryType"]').forEach(function(radio) {
-                radio.addEventListener('change', updateCartUI);
+            document.querySelectorAll('input[name="zone"]').forEach(function(r) {
+                r.addEventListener('change', renderBag);
             });
 
-            function renderProducts(products) {
-                const container = document.getElementById('productsList');
-                if (!container) return;
-                container.innerHTML = '';
+            function renderMenu(items) {
+                const grid = document.getElementById('menuGrid');
+                if (!grid) return;
+                grid.innerHTML = '';
 
-                products.forEach(function(prod) {
-                    const card = document.createElement('div');
-                    card.className = 'product-card animate' + (prod.disponible ? '' : ' is-sold-out');
+                items.forEach(function(prod) {
+                    const card = document.createElement('article');
+                    card.className = 'item-card' + (prod.disponible ? '' : ' sold-out');
 
-                    const tag = document.createElement('div');
-                    if (prod.disponible) {
-                        tag.className = 'tag ' + (prod.tipoEtiqueta || 'hot');
-                        tag.textContent = prod.etiqueta || 'DISPONIBLE';
-                    } else {
-                        tag.className = 'tag sold-out';
-                        tag.textContent = '🚫 AGOTADO';
-                    }
-                    card.appendChild(tag);
+                    const thumb = document.createElement('div');
+                    thumb.className = 'thumb-wrap';
 
                     const img = document.createElement('img');
                     img.src = prod.imagen;
                     img.alt = prod.nombre;
-                    img.className = 'product-img';
-                    card.appendChild(img);
+                    thumb.appendChild(img);
 
-                    const info = document.createElement('div');
-                    info.className = 'product-info';
-
-                    const title = document.createElement('h3');
-                    title.textContent = prod.nombre;
-                    info.appendChild(title);
-
-                    const priceBox = document.createElement('div');
-                    priceBox.className = 'price-box';
-
-                    const priceSpan = document.createElement('span');
-                    priceSpan.className = 'price';
-                    priceSpan.textContent = prod.precioTexto;
-                    priceBox.appendChild(priceSpan);
-
-                    const descSpan = document.createElement('span');
-                    descSpan.className = 'product-desc';
-                    descSpan.textContent = prod.disponible ? prod.descripcion : 'Agotado por hoy';
-                    priceBox.appendChild(descSpan);
-
-                    info.appendChild(priceBox);
-
-                    if (prod.disponible && Array.isArray(prod.variantes) && prod.variantes.length > 0) {
-                        const group = document.createElement('div');
-                        group.className = prod.variantes.length > 1 ? 'button-group' : '';
-
-                        prod.variantes.forEach(function(v, vIdx) {
-                            const btn = document.createElement('button');
-                            btn.type = 'button';
-                            btn.className = 'btn-small';
-                            btn.textContent = v.label;
-                            if (prod.variantes.length === 1) {
-                                btn.style.width = '100%';
-                            } else if (vIdx === 1) {
-                                btn.style.background = '#b71c1c';
-                            }
-                            btn.addEventListener('click', function() {
-                                addToCart(v.nombreCarrito, v.precio);
-                            });
-                            group.appendChild(btn);
-                        });
-
-                        info.appendChild(group);
-                    } else {
-                        const disBtn = document.createElement('button');
-                        disBtn.type = 'button';
-                        disBtn.className = 'btn-small disabled-btn';
-                        disBtn.style.width = '100%';
-                        disBtn.disabled = true;
-                        disBtn.textContent = '🚫 AGOTADO POR HOY';
-                        info.appendChild(disBtn);
+                    if (prod.disponible && prod.badgePromo) {
+                        const tag = document.createElement('span');
+                        tag.className = 'thumb-tag';
+                        tag.textContent = prod.badgePromo;
+                        thumb.appendChild(tag);
                     }
 
-                    card.appendChild(info);
-                    container.appendChild(card);
+                    card.appendChild(thumb);
+
+                    const body = document.createElement('div');
+                    body.className = 'item-body';
+
+                    const top = document.createElement('div');
+
+                    const titleRow = document.createElement('div');
+                    titleRow.className = 'item-title-row';
+
+                    const h3 = document.createElement('h3');
+                    h3.className = 'item-title';
+                    h3.textContent = prod.nombre;
+                    titleRow.appendChild(h3);
+
+                    if (prod.chipExtra) {
+                        const chip = document.createElement('span');
+                        chip.className = 'item-chip';
+                        chip.textContent = prod.chipExtra;
+                        titleRow.appendChild(chip);
+                    }
+
+                    top.appendChild(titleRow);
+
+                    const desc = document.createElement('p');
+                    desc.className = 'item-desc';
+                    desc.textContent = prod.disponible ? prod.descripcion : 'Agotado por hoy';
+                    top.appendChild(desc);
+
+                    const priceLine = document.createElement('div');
+                    priceLine.className = 'price-line';
+
+                    const mainP = document.createElement('span');
+                    mainP.className = 'price-main';
+                    mainP.textContent = prod.precioTexto;
+                    priceLine.appendChild(mainP);
+
+                    if (prod.precioSecundario) {
+                        const altP = document.createElement('span');
+                        altP.className = 'price-alt';
+                        altP.textContent = '• ' + prod.precioSecundario;
+                        priceLine.appendChild(altP);
+                    }
+
+                    top.appendChild(priceLine);
+                    body.appendChild(top);
+
+                    const btnGroup = document.createElement('div');
+                    btnGroup.className = 'var-btns';
+
+                    if (prod.disponible && Array.isArray(prod.variantes) && prod.variantes.length > 0) {
+                        prod.variantes.forEach(function(v, idx) {
+                            const btn = document.createElement('button');
+                            btn.type = 'button';
+                            btn.className = 'btn-add' + (idx > 0 ? ' secondary' : '');
+                            btn.textContent = v.label;
+                            btn.addEventListener('click', function() {
+                                addItem(v.nombreCarrito, v.precio);
+                            });
+                            btnGroup.appendChild(btn);
+                        });
+                    } else {
+                        const outBtn = document.createElement('button');
+                        outBtn.type = 'button';
+                        outBtn.className = 'btn-add';
+                        outBtn.disabled = true;
+                        outBtn.textContent = 'Agotado hoy';
+                        btnGroup.appendChild(outBtn);
+                    }
+
+                    body.appendChild(btnGroup);
+                    card.appendChild(body);
+                    grid.appendChild(card);
                 });
             }
 
             fetch('./menu.json?v=' + Date.now())
-                .then(function(res) {
-                    if (!res.ok) throw new Error('No se pudo cargar menu.json');
-                    return res.json();
+                .then(function(r) {
+                    if (!r.ok) throw new Error('Error menu.json');
+                    return r.json();
                 })
-                .then(function(data) {
-                    renderProducts(data);
-                })
+                .then(renderMenu)
                 .catch(function() {
-                    const container = document.getElementById('productsList');
-                    if (container) {
-                        container.innerHTML = '<p style="text-align:center; padding:15px;">Cargando menú...</p>';
-                    }
+                    const grid = document.getElementById('menuGrid');
+                    if (grid) grid.innerHTML = '<p style="text-align:center;">Cargando menú...</p>';
                 });
 
-            const cartButton = document.getElementById('cartButton');
-            const closeCartBtn = document.getElementById('closeCartBtn');
-            const cartModal = document.getElementById('cartModal');
+            const bagSheet = document.getElementById('bagSheet');
+            const openBagBtn = document.getElementById('openBagBtn');
+            const closeBagBtn = document.getElementById('closeBagBtn');
 
-            function toggleCart() {
-                if (!cartModal) return;
-                cartModal.style.display = (cartModal.style.display === 'flex') ? 'none' : 'flex';
+            function setSheet(open) {
+                if (bagSheet) bagSheet.style.display = open ? 'flex' : 'none';
             }
 
-            if (cartButton) cartButton.addEventListener('click', toggleCart);
-            if (closeCartBtn) closeCartBtn.addEventListener('click', toggleCart);
-            if (cartModal) {
-                cartModal.addEventListener('click', function(e) {
-                    if (e.target === cartModal) {
-                        cartModal.style.display = 'none';
-                    }
+            if (openBagBtn) openBagBtn.addEventListener('click', function() { setSheet(true); });
+            if (closeBagBtn) closeBagBtn.addEventListener('click', function() { setSheet(false); });
+            if (bagSheet) {
+                bagSheet.addEventListener('click', function(e) {
+                    if (e.target === bagSheet) setSheet(false);
                 });
             }
 
-            const checkoutBtn = document.getElementById('checkoutBtn');
-            if (checkoutBtn) {
-                checkoutBtn.addEventListener('click', function() {
-                    if (cart.length === 0) return;
+            const sendOrderBtn = document.getElementById('sendOrderBtn');
+            if (sendOrderBtn) {
+                sendOrderBtn.addEventListener('click', function() {
+                    if (bag.length === 0) return;
 
-                    const checkedRadio = document.querySelector('input[name="deliveryType"]:checked');
-                    const deliveryType = checkedRadio ? checkedRadio.value : 'recoger';
+                    const selected = document.querySelector('input[name="zone"]:checked');
+                    const zoneVal = selected ? selected.value : 'gratis';
 
-                    let deliveryText = '📍 *Paso a recoger en Col. Paraíso 2, poste 11 mano izquierda*';
+                    let deliveryNote = 'Entrega: Envío GRATIS (Col. Paraíso 2 y Campo 8)';
                     let fee = 0;
 
-                    if (deliveryType === 'gratis') {
-                        deliveryText = '🛵 *Envío a domicilio GRATIS (Col. Paraíso 2 y Campo 8)*';
-                    } else if (deliveryType === 'otra_zona') {
-                        deliveryText = '🛵 *Envío a domicilio (+$10)*';
+                    if (zoneVal === 'otra') {
+                        deliveryNote = 'Entrega: Envío a domicilio (+$10)';
                         fee = 10;
+                    } else if (zoneVal === 'recoger') {
+                        deliveryNote = 'Entrega: Paso a recoger (Col. Paraíso 2, poste 11 mano izq.)';
                     }
 
-                    let lines = [
-                        '¡Hola Antojitos Paraíso 2! Quisiera ordenar:',
-                        ''
-                    ];
-                    let subtotalProductos = 0;
+                    let subtotal = 0;
+                    const lines = ['Hola Antojitos Paraíso 2, quiero pedir:', ''];
 
-                    cart.forEach(function(item) {
-                        const subtotal = item.price * item.qty;
-                        lines.push('▪️ ' + item.qty + 'x ' + item.name + ' ($' + subtotal + ')');
-                        subtotalProductos += subtotal;
+                    bag.forEach(function(item) {
+                        const sub = item.price * item.qty;
+                        subtotal += sub;
+                        lines.push('• ' + item.qty + 'x ' + item.name + ' ($' + sub + ')');
                     });
 
-                    const totalFinal = subtotalProductos + fee;
-
+                    const total = subtotal + fee;
                     lines.push('');
-                    lines.push('*Total a pagar: $' + totalFinal + '*');
-                    lines.push(deliveryText);
-                    lines.push('');
-                    lines.push('¿Me confirman disponibilidad?');
+                    lines.push(deliveryNote);
+                    lines.push('Total: $' + total);
 
-                    const phone = '526151110223';
-                    const encodedMessage = encodeURIComponent(lines.join('\n'));
-                    window.location.href = 'https://wa.me/' + phone + '?text=' + encodedMessage;
+                    const url = 'https://wa.me/526151110223?text=' + encodeURIComponent(lines.join('\n'));
+                    window.location.href = url;
                 });
             }
 
-            updateCartUI();
+            renderBag();
         })();
     </script>
 </body>
