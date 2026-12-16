@@ -622,7 +622,7 @@
         <header class="store-header">
             <div class="store-brand">
                 <h1>Antojitos Paraíso 2</h1>
-                <p>Recién hecho • Efectivo o transferencia</p>
+                <p>Recién hecho • WA 615 111 0223</p>
                 <p class="visit-badge" id="visitCounter">Aperturas en este dispositivo: 0</p>
             </div>
             <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
@@ -633,7 +633,7 @@
                 <span class="pill-gold">Envío Gratis: Paraíso 2 y Campo 8</span>
                 <span class="pill-red">Otras zonas: $10</span>
             </div>
-            <h2 class="promo-title">Champurrado y Avena calientitos</h2>
+            <h2 class="promo-title">Empanadas de carne molida y Pescado frito</h2>
             <p class="promo-sub">Arma tu pedido en segundos y envíalo directo por WhatsApp. También puedes pasar a recoger.</p>
             <div class="promo-actions">
                 <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="map-chip">
@@ -653,7 +653,7 @@
             </div>
             <div class="dock-actions">
                 <button type="button" class="btn-cart-open" id="openBagBtn">🛒 Ver pedido</button>
-                <a href="https://wa.me/526151110223?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20champurrado%20o%20avena" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
+                <a href="https://wa.me/526151110223?text=Hola%2C%20quiero%20hacer%20un%20pedido%20en%20Antojitos%20Para%C3%ADso%202" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
                     WhatsApp
                 </a>
             </div>
@@ -689,7 +689,7 @@
                     <button type="button" class="btn-gps" id="gpsBtn">
                         📍 Adjuntar mi ubicación actual (GPS)
                     </button>
-                    <div class="loc-status" id="locStatus">Opcional: envía tu enlace de Maps o escribe tu calle y referencia.</div>
+                    <div class="loc-status" id="locStatus">Si el GPS no responde (común en el navegador de Facebook), escribe tu calle y referencia abajo.</div>
                     <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Campo 8, casa azul)...">
                 </div>
             </div>
@@ -744,12 +744,12 @@
             if (gpsBtn && locStatus) {
                 gpsBtn.addEventListener('click', function() {
                     if (!navigator.geolocation) {
-                        locStatus.textContent = 'Tu dispositivo no permite GPS automático. Escribe tu calle o referencia abajo.';
+                        locStatus.textContent = 'Este navegador no soporta GPS. Escribe tu calle y referencia abajo.';
                         return;
                     }
                     gpsBtn.disabled = true;
-                    gpsBtn.textContent = '📡 Obteniendo ubicación...';
-                    locStatus.textContent = 'Permite el acceso a la ubicación en tu navegador...';
+                    gpsBtn.textContent = '📡 Buscando ubicación...';
+                    locStatus.textContent = 'Si aparece un aviso, toca "Permitir". Si no aparece, revisa la ubicación de tu cel o escribe tu dirección abajo.';
 
                     navigator.geolocation.getCurrentPosition(
                         function(pos) {
@@ -759,14 +759,20 @@
                             gpsBtn.disabled = false;
                             gpsBtn.classList.add('attached');
                             gpsBtn.textContent = '✅ Ubicación GPS lista';
-                            locStatus.textContent = 'Enlace adjunto: ' + gpsLink;
+                            locStatus.textContent = 'Enlace listo: ' + gpsLink;
                         },
-                        function() {
+                        function(err) {
                             gpsBtn.disabled = false;
                             gpsBtn.textContent = '📍 Reintentar ubicación GPS';
-                            locStatus.textContent = 'No se pudo leer el GPS. Puedes escribir tu dirección o referencia abajo.';
+                            if (err && err.code === 1) {
+                                locStatus.textContent = 'Permiso de ubicación bloqueado por el navegador. Escribe tu dirección abajo o abre en Chrome.';
+                            } else if (err && err.code === 2) {
+                                locStatus.textContent = 'No hay señal GPS disponible. Escribe tu calle o referencia abajo.';
+                            } else {
+                                locStatus.textContent = 'Tiempo agotado al leer GPS. Escribe tu calle o referencia abajo.';
+                            }
                         },
-                        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+                        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
                     );
                 });
             }
