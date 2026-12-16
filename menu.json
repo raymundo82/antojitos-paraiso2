@@ -18,7 +18,7 @@
     "id": "avena",
     "nombre": "🥣 Avena Cremosa",
     "precioTexto": "$20",
-    "precioSecundario": "Litro $45",
+    "precioSecundario": "Litro $40",
     "badgePromo": "⚡ MÁS PEDIDA",
     "chipExtra": "Recién hecha",
     "descripcion": "Suave, calientita y casera • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
@@ -26,7 +26,7 @@
     "disponible": true,
     "variantes": [
       { "label": "+ 12 oz · $20", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
-      { "label": "+ Litro · $45", "nombreCarrito": "Avena (Litro)", "precio": 45 }
+      { "label": "+ Litro · $40", "nombreCarrito": "Avena (Litro)", "precio": 40 }
     ]
   }
 ]
