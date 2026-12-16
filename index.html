@@ -689,7 +689,7 @@
                     <button type="button" class="btn-gps" id="gpsBtn">
                         📍 Adjuntar mi ubicación actual (GPS)
                     </button>
-                    <div class="loc-status" id="locStatus">Si el GPS no responde (común en el navegador de Facebook), escribe tu calle y referencia abajo.</div>
+                    <div class="loc-status" id="locStatus">Si falla en el navegador de Facebook, escribe tu calle y referencia abajo o envíala directo al abrir WhatsApp.</div>
                     <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Campo 8, casa azul)...">
                 </div>
             </div>
@@ -744,12 +744,13 @@
             if (gpsBtn && locStatus) {
                 gpsBtn.addEventListener('click', function() {
                     if (!navigator.geolocation) {
-                        locStatus.textContent = 'Este navegador no soporta GPS. Escribe tu calle y referencia abajo.';
+                        locStatus.textContent = 'Este navegador no soporta GPS. Escribe tu calle y referencia abajo o mándala por WhatsApp.';
+                        if (addressInput) addressInput.focus();
                         return;
                     }
                     gpsBtn.disabled = true;
                     gpsBtn.textContent = '📡 Buscando ubicación...';
-                    locStatus.textContent = 'Si aparece un aviso, toca "Permitir". Si no aparece, revisa la ubicación de tu cel o escribe tu dirección abajo.';
+                    locStatus.textContent = 'Esperando respuesta de ubicación (hasta 15 seg)...';
 
                     navigator.geolocation.getCurrentPosition(
                         function(pos) {
@@ -765,14 +766,15 @@
                             gpsBtn.disabled = false;
                             gpsBtn.textContent = '📍 Reintentar ubicación GPS';
                             if (err && err.code === 1) {
-                                locStatus.textContent = 'Permiso de ubicación bloqueado por el navegador. Escribe tu dirección abajo o abre en Chrome.';
+                                locStatus.textContent = 'El navegador bloqueó el permiso GPS. Escribe tu dirección abajo o compártela en el chat de WhatsApp.';
                             } else if (err && err.code === 2) {
-                                locStatus.textContent = 'No hay señal GPS disponible. Escribe tu calle o referencia abajo.';
+                                locStatus.textContent = 'Sin señal GPS en este momento. Escribe tu calle o referencia abajo.';
                             } else {
-                                locStatus.textContent = 'Tiempo agotado al leer GPS. Escribe tu calle o referencia abajo.';
+                                locStatus.textContent = 'No respondió el GPS a tiempo (común en Facebook). Escribe tu calle y referencia abajo.';
                             }
+                            if (addressInput) addressInput.focus();
                         },
-                        { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
+                        { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 }
                     );
                 });
             }
