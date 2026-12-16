@@ -1,43 +1,46 @@
 [
   {
     "id": "champurrado",
-    "nombre": "☕ Champurrado",
-    "precioTexto": "12 oz $25 • Litro $45",
-    "descripcion": "Calientito y tradicional • Gratis en Paraíso 2 y Campo 8 ($10 envío)",
+    "nombre": "☕ Champurrado Tradicional",
+    "precioTexto": "$25",
+    "precioSecundario": "Litro $45",
+    "badgePromo": "🔥 CALIENTITO",
+    "chipExtra": "12 oz y Litro",
+    "descripcion": "Espeso, chocolatoso y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
     "imagen": "champurrado.jpg",
-    "etiqueta": "🔥 CALIENTITO",
-    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 12 oz ($25)", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+      { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
     ]
   },
   {
     "id": "avena",
-    "nombre": "🥣 Avena",
-    "precioTexto": "12 oz $20 • Litro $45",
-    "descripcion": "Calientita y cremosa • Gratis en Paraíso 2 y Campo 8 ($10 envío)",
+    "nombre": "🥣 Avena Cremosa",
+    "precioTexto": "$20",
+    "precioSecundario": "Litro $45",
+    "badgePromo": "⚡ MÁS PEDIDA",
+    "chipExtra": "Recién hecha",
+    "descripcion": "Suave, calientita y casera • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
     "imagen": "atole.jpg",
-    "etiqueta": "⭐ RECOMENDADO",
-    "tipoEtiqueta": "rec",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 12 oz ($20)", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
-      { "label": "🛒 Litro ($45)", "nombreCarrito": "Avena (Litro)", "precio": 45 }
+      { "label": "+ 12 oz · $20", "nombreCarrito": "Avena (12 oz)", "precio": 20 },
+      { "label": "+ Litro · $45", "nombreCarrito": "Avena (Litro)", "precio": 45 }
     ]
   },
   {
     "id": "tamales",
-    "nombre": "🫔 Tamales",
-    "precioTexto": "$25 c/u",
-    "descripcion": "Calientitos, caseros y recién hechos • Gratis en Paraíso 2 y Campo 8 ($10 envío)",
+    "nombre": "🫔 Tamales Caseros",
+    "precioTexto": "$25",
+    "precioSecundario": "Por pieza",
+    "badgePromo": "💥 HOY",
+    "chipExtra": "Calientitos",
+    "descripcion": "Ideal para acompañar tu champurrado o avena • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
     "imagen": "tamales-platano.jpg",
-    "etiqueta": "🔥 TRADICIONAL",
-    "tipoEtiqueta": "hot",
     "disponible": true,
     "variantes": [
-      { "label": "🛒 1 Tamal ($25)", "nombreCarrito": "Tamal", "precio": 25 }
+      { "label": "+ 1 Tamal · $25", "nombreCarrito": "Tamal", "precio": 25 }
     ]
   }
 ]
