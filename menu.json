@@ -1,30 +1,17 @@
 [
   {
-    "id": "empanadas-carne-molida",
-    "nombre": "🥟 Empanadas de carne molida",
-    "precioTexto": "4 x $70",
-    "precioSecundario": "Paquete de 4",
-    "badgePromo": "🔥 HOY",
-    "chipExtra": "4 piezas",
-    "descripcion": "Incluye verdura, aguacate y salsa • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "empanadas.jpg",
+    "id": "champurrado",
+    "nombre": "☕ Champurrado Tradicional",
+    "precioTexto": "$25",
+    "precioSecundario": "Litro $45",
+    "badgePromo": "🔥 CALIENTITO",
+    "chipExtra": "12 oz y Litro",
+    "descripcion": "Chocolatoso y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "champurrado.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ 4 Empanadas · $70", "nombreCarrito": "Empanadas de carne molida (4 pzas)", "precio": 70 }
-    ]
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado frito",
-    "precioTexto": "$100",
-    "precioSecundario": "Platillo completo",
-    "badgePromo": "⭐ RECOMENDADO",
-    "chipExtra": "6 tortillas",
-    "descripcion": "Incluye verdura, salsa en molcajete, frijoles, arroz, limón y 6 tortillas hechas a mano • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "pescado-frito.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 1 Pescado frito · $100", "nombreCarrito": "Pescado frito", "precio": 100 }
+      { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
     ]
   }
 ]
