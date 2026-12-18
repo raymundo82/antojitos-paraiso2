@@ -32,7 +32,7 @@
   {
     "id": "empanadas-pollo",
     "nombre": "🥟 Empanadas de pollo",
-    "precioTexto": "4 x $70",
+    "precioTexto": "4 x $60",
     "precioSecundario": "Paquete de 4",
     "badgePromo": "🔥 HOY",
     "chipExtra": "4 piezas",
@@ -40,13 +40,13 @@
     "imagen": "empanadas-pollo.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ 4 Empanadas · $70", "nombreCarrito": "Empanadas de pollo (4 pzas)", "precio": 70 }
+      { "label": "+ 4 Empanadas · $60", "nombreCarrito": "Empanadas de pollo (4 pzas)", "precio": 60 }
     ]
   },
   {
     "id": "pescado-frito",
     "nombre": "🐟 Pescado frito",
-    "precioTexto": "$100",
+    "precioTexto": "$90",
     "precioSecundario": "Platillo completo",
     "badgePromo": "⭐ RECOMENDADO",
     "chipExtra": "6 tortillas",
@@ -54,7 +54,7 @@
     "imagen": "pescado-frito.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ 1 Pescado frito · $100", "nombreCarrito": "Pescado frito", "precio": 100 }
+      { "label": "+ 1 Pescado frito · $90", "nombreCarrito": "Pescado frito", "precio": 90 }
     ]
   }
 ]
