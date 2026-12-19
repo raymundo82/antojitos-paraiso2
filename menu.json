@@ -1,20 +1,5 @@
 [
   {
-    "id": "tamales",
-    "nombre": "🫔 Tamales",
-    "precioTexto": "$25 c/u",
-    "precioSecundario": "3 por $75",
-    "badgePromo": "🔥 HOY",
-    "chipExtra": "$25 cada uno",
-    "descripcion": "Recién hechos y calientitos • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "tamales-platano.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 1 Tamal · $25", "nombreCarrito": "Tamal", "precio": 25 },
-      { "label": "+ 3 Tamales · $75", "nombreCarrito": "3 Tamales", "precio": 75 }
-    ]
-  },
-  {
     "id": "champurrado",
     "nombre": "☕ Champurrado Tradicional",
     "precioTexto": "$25",
@@ -30,31 +15,18 @@
     ]
   },
   {
-    "id": "empanadas-pollo",
-    "nombre": "🥟 Empanadas de pollo",
-    "precioTexto": "4 x $60",
-    "precioSecundario": "Paquete de 4",
+    "id": "avena",
+    "nombre": "🥣 Atole de avena",
+    "precioTexto": "$25",
+    "precioSecundario": "Litro $45",
     "badgePromo": "🔥 HOY",
-    "chipExtra": "4 piezas",
-    "descripcion": "Incluye verdura, aguacate y salsa • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "empanadas-pollo.jpg",
+    "chipExtra": "12 oz y Litro",
+    "descripcion": "Cremoso y calientito • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "atole.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ 4 Empanadas · $60", "nombreCarrito": "Empanadas de pollo (4 pzas)", "precio": 60 }
-    ]
-  },
-  {
-    "id": "pescado-frito",
-    "nombre": "🐟 Pescado frito",
-    "precioTexto": "$90",
-    "precioSecundario": "Platillo completo",
-    "badgePromo": "⭐ RECOMENDADO",
-    "chipExtra": "6 tortillas",
-    "descripcion": "Incluye verdura, salsa en molcajete, frijoles, arroz, limón y 6 tortillas hechas a mano • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "pescado-frito.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 1 Pescado frito · $90", "nombreCarrito": "Pescado frito", "precio": 90 }
+      { "label": "+ 12 oz · $25", "nombreCarrito": "Atole de avena (12 oz)", "precio": 25 },
+      { "label": "+ Litro · $45", "nombreCarrito": "Atole de avena (Litro)", "precio": 45 }
     ]
   }
 ]
