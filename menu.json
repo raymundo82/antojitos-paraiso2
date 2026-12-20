@@ -1,5 +1,20 @@
 [
   {
+    "id": "tamales",
+    "nombre": "🫔 Tamales",
+    "precioTexto": "$25 c/u",
+    "precioSecundario": "3 por $75",
+    "badgePromo": "🔥 HOY",
+    "chipExtra": "$25 cada uno",
+    "descripcion": "Calientitos y recién hechos • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "tamales-platano.jpg",
+    "disponible": true,
+    "variantes": [
+      { "label": "+ 1 Tamal · $25", "nombreCarrito": "Tamal", "precio": 25 },
+      { "label": "+ 3 Tamales · $75", "nombreCarrito": "3 Tamales", "precio": 75 }
+    ]
+  },
+  {
     "id": "champurrado",
     "nombre": "☕ Champurrado Tradicional",
     "precioTexto": "$25",
@@ -12,21 +27,6 @@
     "variantes": [
       { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
       { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
-    ]
-  },
-  {
-    "id": "avena",
-    "nombre": "🥣 Atole de avena",
-    "precioTexto": "$25",
-    "precioSecundario": "Litro $45",
-    "badgePromo": "🔥 HOY",
-    "chipExtra": "12 oz y Litro",
-    "descripcion": "Calientito y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "atole.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 12 oz · $25", "nombreCarrito": "Atole de avena (12 oz)", "precio": 25 },
-      { "label": "+ Litro · $45", "nombreCarrito": "Atole de avena (Litro)", "precio": 45 }
     ]
   }
 ]
