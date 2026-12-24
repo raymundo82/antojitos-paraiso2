@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sabor Tradicional | Tamales en Vizcaíno, B.C.S.</title>
-    <meta name="description" content="Tamales en hoja de plátano con hierba santa y champurrado calientito en Vizcaíno, B.C.S. Envío gratis en Col. Paraíso 2 y Campo 8. Pide por WhatsApp.">
+    <meta name="description" content="Tamales en hoja de plátano con hierba santa y champurrado calientito en Vizcaíno, B.C.S. Envío gratis solo en Col. Paraíso 2. Pide por WhatsApp.">
     <style>
         :root {
             --bg-app: #f6f7f9;
@@ -628,7 +628,7 @@
 
     <div class="flash-strip">
         <span class="live-dot"></span>
-        <span>📍 VIZCAÍNO, B.C.S. • ENVÍO GRATIS EN PARAÍSO 2 Y CAMPO 8 • $10 OTRAS ZONAS</span>
+        <span>📍 VIZCAÍNO, B.C.S. • ENVÍO $10 • GRATIS SOLO EN COL. PARAÍSO 2</span>
     </div>
 
     <div class="container">
@@ -644,7 +644,7 @@
 
         <section class="promo-banner">
             <div class="promo-top">
-                <span class="pill-gold">Envío Gratis: Paraíso 2 y Campo 8</span>
+                <span class="pill-gold">Envío Gratis: Solo Col. Paraíso 2</span>
                 <span class="pill-red">Otras zonas: $10</span>
             </div>
             <h2 class="promo-title">Tamales en hoja de plátano con hierba santa</h2>
@@ -685,7 +685,7 @@
                 <span class="zone-label">Entrega o recogida</span>
                 <label class="zone-option">
                     <input type="radio" name="zone" value="gratis" checked>
-                    <span>Envío GRATIS — Col. Paraíso 2 y Campo 8 ($0)</span>
+                    <span>Envío GRATIS — Solo Col. Paraíso 2 ($0)</span>
                 </label>
                 <label class="zone-option">
                     <input type="radio" name="zone" value="otra">
@@ -702,7 +702,7 @@
                         📍 Adjuntar mi ubicación actual (GPS)
                     </button>
                     <div class="loc-status" id="locStatus">Si falla el GPS, escribe tu calle y referencia abajo o envíala directo al abrir WhatsApp.</div>
-                    <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Campo 8, casa azul)...">
+                    <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Paraíso 2, casa azul)...">
                 </div>
             </div>
 
@@ -728,7 +728,7 @@
                     precioSecundario: '3 por $75',
                     badgePromo: '🔥 HOY',
                     chipExtra: '$25 c/u',
-                    descripcion: 'Con hierba santa y salsa roja especial • Hechos hoy • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)',
+                    descripcion: 'Con hierba santa y salsa roja especial • Hechos hoy • GRATIS solo Col. Paraíso 2 ($10 otras zonas)',
                     imagen: 'tamales-platano.jpg',
                     emoji: '🫔',
                     disponible: true,
@@ -744,7 +744,7 @@
                     precioSecundario: 'Litro $45',
                     badgePromo: '⚡ CALIENTITO',
                     chipExtra: '12 oz y Litro',
-                    descripcion: 'Chocolate y masa, recién hecho • Vizcaíno, B.C.S. • Envío GRATIS Paraíso 2 y Campo 8 ($10 otras zonas)',
+                    descripcion: 'Chocolate y masa, recién hecho • Vizcaíno, B.C.S. • GRATIS solo Col. Paraíso 2 ($10 otras zonas)',
                     imagen: 'champurrado.jpg',
                     emoji: '☕',
                     disponible: true,
@@ -944,7 +944,7 @@
                 const zoneVal = selected ? selected.value : 'gratis';
                 const manualAddr = addressInput ? addressInput.value.trim() : '';
 
-                let deliveryNote = 'Entrega: Envío GRATIS (Col. Paraíso 2 y Campo 8)';
+                let deliveryNote = 'Entrega: Envío GRATIS (Solo Col. Paraíso 2)';
                 let fee = 0;
 
                 if (zoneVal === 'otra') {
