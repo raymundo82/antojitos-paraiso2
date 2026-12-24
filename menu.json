@@ -8,7 +8,7 @@
     "chipExtra": "$25 cada uno",
     "descripcion": "Calientitos y recién hechos • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
     "imagen": "tamales-platano.jpg",
-    "disponible": true,
+    "disponible": false,
     "variantes": [
       { "label": "+ 1 Tamal · $25", "nombreCarrito": "Tamal", "precio": 25 },
       { "label": "+ 3 Tamales · $75", "nombreCarrito": "3 Tamales", "precio": 75 }
@@ -23,7 +23,7 @@
     "chipExtra": "12 oz y Litro",
     "descripcion": "Calientito y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
     "imagen": "champurrado.jpg",
-    "disponible": true,
+    "disponible": false,
     "variantes": [
       { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
       { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
