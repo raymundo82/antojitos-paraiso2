@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="es-MX">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sabor Tradicional | Tamales en Vizcaíno, B.C.S.</title>
-    <meta name="description" content="Tamales en hoja de plátano con hierba santa y champurrado calientito en Vizcaíno, B.C.S. Envío gratis solo en Col. Paraíso 2. Pide por WhatsApp.">
+    <title>Antojitos Paraíso 2 — Menú Flash</title>
     <style>
         :root {
             --bg-app: #f6f7f9;
@@ -36,7 +35,7 @@
 
         body {
             margin: 0;
-            padding: 0 0 110px 0;
+            padding: 0 0 105px 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: var(--bg-app);
             color: var(--ink);
@@ -59,7 +58,6 @@
             top: 0;
             z-index: 900;
             box-shadow: 0 2px 10px rgba(254, 44, 85, 0.25);
-            text-align: center;
         }
 
         .live-dot {
@@ -219,9 +217,6 @@
             overflow: hidden;
             background: var(--brand-gold-soft);
             flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
         }
 
         .thumb-wrap img {
@@ -229,11 +224,6 @@
             height: 100%;
             object-fit: cover;
             display: block;
-        }
-
-        .thumb-fallback {
-            font-size: 48px;
-            line-height: 1;
         }
 
         .item-card.sold-out .thumb-wrap img {
@@ -405,22 +395,19 @@
             font-size: 13px;
             font-weight: 800;
             cursor: pointer;
-            white-space: nowrap;
         }
 
         .btn-wa-direct {
             background: var(--wa-green);
             color: #ffffff;
-            border: none;
+            text-decoration: none;
             border-radius: 12px;
             padding: 11px 14px;
             font-size: 13px;
             font-weight: 900;
-            cursor: pointer;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            white-space: nowrap;
         }
 
         .sheet-backdrop {
@@ -628,30 +615,29 @@
 
     <div class="flash-strip">
         <span class="live-dot"></span>
-        <span>📍 VIZCAÍNO, B.C.S. • ENVÍO $10 • GRATIS SOLO EN COL. PARAÍSO 2</span>
+        <span>ENVÍO GRATIS EN PARAÍSO 2 Y CAMPO 8 • $10 OTRAS ZONAS</span>
     </div>
 
     <div class="container">
         <header class="store-header">
             <div class="store-brand">
-                <h1>Sabor Tradicional</h1>
-                <p>Antojitos Paraíso 2 • Vizcaíno, B.C.S.</p>
+                <h1>Antojitos Paraíso 2</h1>
                 <p>Recién hecho • WA 615 104 4351</p>
-                <p class="visit-badge">🫔 Hecho hoy • Pide fácil por WhatsApp</p>
+                <p class="visit-badge" id="visitCounter">Aperturas en este dispositivo: 0</p>
             </div>
             <button type="button" class="theme-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
         </header>
 
         <section class="promo-banner">
             <div class="promo-top">
-                <span class="pill-gold">Envío Gratis: Solo Col. Paraíso 2</span>
+                <span class="pill-gold">Envío Gratis: Paraíso 2 y Campo 8</span>
                 <span class="pill-red">Otras zonas: $10</span>
             </div>
-            <h2 class="promo-title">Tamales en hoja de plátano con hierba santa</h2>
-            <p class="promo-sub">Agrega lo que quieras y manda tu pedido directo por WhatsApp. También puedes pasar a recoger.</p>
+            <h2 class="promo-title">Tamales y Champurrado calientitos</h2>
+            <p class="promo-sub">Arma tu pedido en segundos y envíalo directo por WhatsApp. También puedes pasar a recoger.</p>
             <div class="promo-actions">
                 <a href="https://maps.google.com/?q=27.648561,-113.405907" target="_blank" rel="noopener noreferrer" class="map-chip">
-                    📍 Vizcaíno, B.C.S. — Col. Paraíso 2, poste 11 mano izq.
+                    📍 Col. Paraíso 2, poste 11 mano izq.
                 </a>
             </div>
         </section>
@@ -667,7 +653,9 @@
             </div>
             <div class="dock-actions">
                 <button type="button" class="btn-cart-open" id="openBagBtn">🛒 Ver pedido</button>
-                <button type="button" class="btn-wa-direct" id="quickWaBtn">WhatsApp</button>
+                <a href="https://wa.me/526151044351?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20tamales%20o%20champurrado" target="_blank" rel="noopener noreferrer" class="btn-wa-direct">
+                    WhatsApp
+                </a>
             </div>
         </div>
     </div>
@@ -685,7 +673,7 @@
                 <span class="zone-label">Entrega o recogida</span>
                 <label class="zone-option">
                     <input type="radio" name="zone" value="gratis" checked>
-                    <span>Envío GRATIS — Solo Col. Paraíso 2 ($0)</span>
+                    <span>Envío GRATIS — Col. Paraíso 2 y Campo 8 ($0)</span>
                 </label>
                 <label class="zone-option">
                     <input type="radio" name="zone" value="otra">
@@ -701,8 +689,8 @@
                     <button type="button" class="btn-gps" id="gpsBtn">
                         📍 Adjuntar mi ubicación actual (GPS)
                     </button>
-                    <div class="loc-status" id="locStatus">Si falla el GPS, escribe tu calle y referencia abajo o envíala directo al abrir WhatsApp.</div>
-                    <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Paraíso 2, casa azul)...">
+                    <div class="loc-status" id="locStatus">Si falla en el navegador de Facebook, escribe tu calle y referencia abajo o envíala directo al abrir WhatsApp.</div>
+                    <input type="text" class="address-input" id="addressInput" placeholder="Calle, número o referencia (ej. Campo 8, casa azul)...">
                 </div>
             </div>
 
@@ -719,42 +707,6 @@
 
     <script>
         (function() {
-            const WA_NUMBER = '526151044351';
-            const DEFAULT_MENU = [
-                {
-                    id: 'tamales',
-                    nombre: '🫔 Tamales en hoja de plátano',
-                    precioTexto: '$25 c/u',
-                    precioSecundario: '3 por $75',
-                    badgePromo: '🔥 HOY',
-                    chipExtra: '$25 c/u',
-                    descripcion: 'Con hierba santa y salsa roja especial • Hechos hoy • GRATIS solo Col. Paraíso 2 ($10 otras zonas)',
-                    imagen: 'tamales-platano.jpg',
-                    emoji: '🫔',
-                    disponible: true,
-                    variantes: [
-                        { label: '+ 1 Tamal · $25', nombreCarrito: 'Tamal', precio: 25 },
-                        { label: '+ 3 Tamales · $75', nombreCarrito: '3 Tamales', precio: 75 }
-                    ]
-                },
-                {
-                    id: 'champurrado',
-                    nombre: '☕ Champurrado Tradicional',
-                    precioTexto: '$25',
-                    precioSecundario: 'Litro $45',
-                    badgePromo: '⚡ CALIENTITO',
-                    chipExtra: '12 oz y Litro',
-                    descripcion: 'Chocolate y masa, recién hecho • Vizcaíno, B.C.S. • GRATIS solo Col. Paraíso 2 ($10 otras zonas)',
-                    imagen: 'champurrado.jpg',
-                    emoji: '☕',
-                    disponible: true,
-                    variantes: [
-                        { label: '+ 12 oz · $25', nombreCarrito: 'Champurrado (12 oz)', precio: 25 },
-                        { label: '+ Litro · $45', nombreCarrito: 'Champurrado (Litro)', precio: 45 }
-                    ]
-                }
-            ];
-
             const themeBtn = document.getElementById('themeBtn');
             if (localStorage.getItem('ap2_theme') === 'dark') {
                 document.documentElement.setAttribute('data-theme', 'dark');
@@ -865,14 +817,10 @@
                 const bagTotal = document.getElementById('bagTotal');
                 const zoneBox = document.getElementById('zoneBox');
                 const sendBtn = document.getElementById('sendOrderBtn');
-                const openBagBtn = document.getElementById('openBagBtn');
-                const quickWaBtn = document.getElementById('quickWaBtn');
 
                 if (dockCount) dockCount.textContent = totalUnits + (totalUnits === 1 ? ' producto' : ' productos');
                 if (dockTotal) dockTotal.textContent = '$' + grandTotal;
                 if (bagTotal) bagTotal.textContent = '$' + grandTotal;
-                if (openBagBtn) openBagBtn.textContent = '🛒 Ver pedido (' + totalUnits + ')';
-                if (quickWaBtn) quickWaBtn.textContent = bag.length > 0 ? 'Enviar pedido' : 'WhatsApp';
 
                 if (!bagItems || !zoneBox || !sendBtn) return;
                 bagItems.innerHTML = '';
@@ -934,53 +882,6 @@
                 });
             });
 
-            function buildOrderUrl() {
-                if (bag.length === 0) {
-                    const msg = 'Hola Sabor Tradicional, quiero hacer un pedido de tamales. ¿Me pasan disponibilidad?';
-                    return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
-                }
-
-                const selected = document.querySelector('input[name="zone"]:checked');
-                const zoneVal = selected ? selected.value : 'gratis';
-                const manualAddr = addressInput ? addressInput.value.trim() : '';
-
-                let deliveryNote = 'Entrega: Envío GRATIS (Solo Col. Paraíso 2)';
-                let fee = 0;
-
-                if (zoneVal === 'otra') {
-                    deliveryNote = 'Entrega: Envío a domicilio (+$10)';
-                    fee = 10;
-                } else if (zoneVal === 'recoger') {
-                    deliveryNote = 'Entrega: Paso a recoger (Col. Paraíso 2, poste 11 mano izq.)';
-                }
-
-                let subtotal = 0;
-                const lines = ['Hola Sabor Tradicional, quiero pedir:', ''];
-
-                bag.forEach(function(item) {
-                    const sub = item.price * item.qty;
-                    subtotal += sub;
-                    lines.push('• ' + item.qty + 'x ' + item.name + ' ($' + sub + ')');
-                });
-
-                const total = subtotal + fee;
-                lines.push('');
-                lines.push(deliveryNote);
-
-                if (zoneVal !== 'recoger') {
-                    if (gpsLink) {
-                        lines.push('Ubicación GPS: ' + gpsLink);
-                    }
-                    if (manualAddr) {
-                        lines.push('Dirección / Referencia: ' + manualAddr);
-                    }
-                }
-
-                lines.push('Total: $' + total);
-
-                return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
-            }
-
             function renderMenu(items) {
                 const grid = document.getElementById('menuGrid');
                 if (!grid) return;
@@ -996,13 +897,6 @@
                     const img = document.createElement('img');
                     img.src = prod.imagen;
                     img.alt = prod.nombre;
-                    img.onerror = function() {
-                        img.style.display = 'none';
-                        const fallback = document.createElement('div');
-                        fallback.className = 'thumb-fallback';
-                        fallback.textContent = prod.emoji || '🫔';
-                        thumb.appendChild(fallback);
-                    };
                     thumb.appendChild(img);
 
                     if (prod.disponible && prod.badgePromo) {
@@ -1093,15 +987,10 @@
                     if (!r.ok) throw new Error('Error menu.json');
                     return r.json();
                 })
-                .then(function(data) {
-                    if (Array.isArray(data) && data.length > 0) {
-                        renderMenu(data);
-                    } else {
-                        renderMenu(DEFAULT_MENU);
-                    }
-                })
+                .then(renderMenu)
                 .catch(function() {
-                    renderMenu(DEFAULT_MENU);
+                    const grid = document.getElementById('menuGrid');
+                    if (grid) grid.innerHTML = '<p style="text-align:center;">Cargando menú...</p>';
                 });
 
             const bagSheet = document.getElementById('bagSheet');
@@ -1124,17 +1013,66 @@
             if (sendOrderBtn) {
                 sendOrderBtn.addEventListener('click', function() {
                     if (bag.length === 0) return;
-                    window.location.href = buildOrderUrl();
+
+                    const selected = document.querySelector('input[name="zone"]:checked');
+                    const zoneVal = selected ? selected.value : 'gratis';
+                    const manualAddr = addressInput ? addressInput.value.trim() : '';
+
+                    let deliveryNote = 'Entrega: Envío GRATIS (Col. Paraíso 2 y Campo 8)';
+                    let fee = 0;
+
+                    if (zoneVal === 'otra') {
+                        deliveryNote = 'Entrega: Envío a domicilio (+$10)';
+                        fee = 10;
+                    } else if (zoneVal === 'recoger') {
+                        deliveryNote = 'Entrega: Paso a recoger (Col. Paraíso 2, poste 11 mano izq.)';
+                    }
+
+                    let subtotal = 0;
+                    const lines = ['Hola Antojitos Paraíso 2, quiero pedir:', ''];
+
+                    bag.forEach(function(item) {
+                        const sub = item.price * item.qty;
+                        subtotal += sub;
+                        lines.push('• ' + item.qty + 'x ' + item.name + ' ($' + sub + ')');
+                    });
+
+                    const total = subtotal + fee;
+                    lines.push('');
+                    lines.push(deliveryNote);
+
+                    if (zoneVal !== 'recoger') {
+                        if (gpsLink) {
+                            lines.push('Ubicación GPS: ' + gpsLink);
+                        }
+                        if (manualAddr) {
+                            lines.push('Dirección / Referencia: ' + manualAddr);
+                        }
+                    }
+
+                    lines.push('Total: $' + total);
+
+                    const url = 'https://wa.me/526151044351?text=' + encodeURIComponent(lines.join('\n'));
+                    window.location.href = url;
                 });
             }
 
-            const quickWaBtn = document.getElementById('quickWaBtn');
-            if (quickWaBtn) {
-                quickWaBtn.addEventListener('click', function() {
-                    window.location.href = buildOrderUrl();
-                });
+            function initLocalVisitCounter() {
+                const key = 'ap2_aperturas_dispositivo';
+                let count = 0;
+                try {
+                    count = (Number(localStorage.getItem(key)) || 0) + 1;
+                    localStorage.setItem(key, String(count));
+                } catch (e) {
+                    count = 1;
+                }
+                const el = document.getElementById('visitCounter');
+                if (el) {
+                    el.textContent = 'Aperturas en este dispositivo: ' + count;
+                }
             }
 
+            initLocalVisitCounter();
             renderBag();
         })();
     </script>
