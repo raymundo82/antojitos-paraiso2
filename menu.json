@@ -1,5 +1,19 @@
 [
   {
+    "id": "empanadas",
+    "nombre": "🥟 Empanadas de pollo",
+    "precioTexto": "$60",
+    "precioSecundario": "Recién hechas",
+    "badgePromo": "🔥 HOY",
+    "chipExtra": "Pollo",
+    "descripcion": "Calientitas y recién hechas • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "empanadas.jpg",
+    "disponible": true,
+    "variantes": [
+      { "label": "+ 1 Orden · $60", "nombreCarrito": "Empanadas de pollo", "precio": 60 }
+    ]
+  },
+  {
     "id": "tamales",
     "nombre": "🫔 Tamales",
     "precioTexto": "$25 c/u",
