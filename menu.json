@@ -1,46 +1,17 @@
 [
   {
-    "id": "empanadas",
-    "nombre": "🥟 Empanadas de pollo",
-    "precioTexto": "$60",
-    "precioSecundario": "Recién hechas",
+    "id": "pozole",
+    "nombre": "🍲 Pozole",
+    "precioTexto": "$100",
+    "precioSecundario": "Litro • Pollo o puerco",
     "badgePromo": "🔥 HOY",
-    "chipExtra": "Pollo",
-    "descripcion": "Calientitas y recién hechas • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "empanadas.jpg",
+    "chipExtra": "1 Litro",
+    "descripcion": "Calientito y recién hecho • Elige de pollo o de puerco • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "pozole-rojo.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ 1 Orden · $60", "nombreCarrito": "Empanadas de pollo", "precio": 60 }
-    ]
-  },
-  {
-    "id": "tamales",
-    "nombre": "🫔 Tamales",
-    "precioTexto": "$25 c/u",
-    "precioSecundario": "3 por $75",
-    "badgePromo": "🔥 HOY",
-    "chipExtra": "$25 cada uno",
-    "descripcion": "Calientitos y recién hechos • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "tamales-platano.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 1 Tamal · $25", "nombreCarrito": "Tamal", "precio": 25 },
-      { "label": "+ 3 Tamales · $75", "nombreCarrito": "3 Tamales", "precio": 75 }
-    ]
-  },
-  {
-    "id": "champurrado",
-    "nombre": "☕ Champurrado Tradicional",
-    "precioTexto": "$25",
-    "precioSecundario": "Litro $45",
-    "badgePromo": "⚡ CALIENTITO",
-    "chipExtra": "12 oz y Litro",
-    "descripcion": "Calientito y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "champurrado.jpg",
-    "disponible": true,
-    "variantes": [
-      { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
-      { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
+      { "label": "+ Pollo · $100", "nombreCarrito": "Pozole de pollo (Litro)", "precio": 100 },
+      { "label": "+ Puerco · $100", "nombreCarrito": "Pozole de puerco (Litro)", "precio": 100 }
     ]
   }
 ]
