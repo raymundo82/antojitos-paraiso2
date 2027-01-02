@@ -1,17 +1,17 @@
 [
   {
-    "id": "pozole",
-    "nombre": "🍲 Pozole",
-    "precioTexto": "$80",
-    "precioSecundario": "Pollo $80 • Puerco $100",
-    "badgePromo": "🔥 HOY",
-    "chipExtra": "1 Litro",
-    "descripcion": "Calientito y recién hecho • Elige de pollo ($80) o de puerco ($100) • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
-    "imagen": "pozole-rojo.jpg",
+    "id": "champurrado",
+    "nombre": "☕ Champurrado Tradicional",
+    "precioTexto": "$25",
+    "precioSecundario": "Litro $45",
+    "badgePromo": "⚡ CALIENTITO",
+    "chipExtra": "12 oz y Litro",
+    "descripcion": "Calientito y recién hecho • Envío GRATIS en Paraíso 2 y Campo 8 ($10 otras zonas)",
+    "imagen": "champurrado.jpg",
     "disponible": true,
     "variantes": [
-      { "label": "+ Pollo · $80", "nombreCarrito": "Pozole de pollo (Litro)", "precio": 80 },
-      { "label": "+ Puerco · $100", "nombreCarrito": "Pozole de puerco (Litro)", "precio": 100 }
+      { "label": "+ 12 oz · $25", "nombreCarrito": "Champurrado (12 oz)", "precio": 25 },
+      { "label": "+ Litro · $45", "nombreCarrito": "Champurrado (Litro)", "precio": 45 }
     ]
   }
 ]
